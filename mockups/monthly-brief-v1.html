@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en-AU" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup — Cyber Digest Monthly Brief v1</title>
+<style>
+:root{
+  --bg:#0a0e1a; --surface:#111827; --surface2:#1a2332; --surface3:#0f172a;
+  --text:#e2e8f0; --text-secondary:#b0c0d0; --text-muted:#8a9cb6; --text-dim:#64748b;
+  --border:rgba(255,255,255,.06); --border-light:rgba(255,255,255,.1);
+  --accent:#00b4d8; --accent-bg:rgba(0,180,216,.1); --accent-line:rgba(0,180,216,.35);
+  --red:#f87171; --amber:#fbbf24; --green:#4ade80; --purple:#a78bfa;
+  --mono:ui-monospace,SFMono-Regular,"JetBrains Mono",Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{
+  margin:0; background:var(--bg); color:var(--text); line-height:1.62;
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.ribbon{
+  background:repeating-linear-gradient(135deg,rgba(0,180,216,.10) 0 12px,rgba(0,180,216,.04) 12px 24px);
+  border-bottom:1px solid var(--accent-line); padding:9px 20px; text-align:center;
+  font:600 10.5px/1 var(--mono); letter-spacing:1.4px; text-transform:uppercase; color:#7fdcf0;
+}
+nav{
+  position:sticky; top:0; z-index:10; backdrop-filter:blur(14px);
+  background:rgba(10,14,26,.9); border-bottom:1px solid var(--border);
+  padding:0 24px; height:56px; display:flex; align-items:center; gap:26px;
+}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:15px;letter-spacing:-.3px}
+.brand .dot{width:9px;height:9px;border-radius:50%;background:var(--accent)}
+nav a{color:var(--text-muted);font-size:13.5px;font-weight:500}
+nav a.on{color:var(--text)}
+.wrap{max-width:880px;margin:0 auto;padding:0 26px}
+
+/* hero */
+.hero{padding:52px 0 30px;border-bottom:1px solid var(--border)}
+.kicker{
+  font:600 10.5px/1 var(--mono); letter-spacing:1.6px; text-transform:uppercase;
+  color:#22d3ee; background:rgba(0,180,216,.08); border:1px solid rgba(0,180,216,.2);
+  padding:6px 12px; border-radius:5px; display:inline-block; margin-bottom:20px;
+}
+h1{
+  font-size:clamp(28px,4.6vw,43px); line-height:1.1; letter-spacing:-.032em;
+  margin:0 0 14px; font-weight:700; color:#fff;
+}
+.sub{font-size:17px;color:var(--text-secondary);margin:0 0 20px;max-width:640px}
+.meta{
+  display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;
+  font:500 11.5px/1 var(--mono);color:var(--text-dim);letter-spacing:.3px;
+}
+.meta span{display:flex;align-items:center;gap:6px}
+.meta i{width:3px;height:3px;border-radius:50%;background:var(--text-dim);display:inline-block}
+
+/* stat strip */
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);
+  border:1px solid var(--border);border-radius:9px;overflow:hidden;margin:26px 0 8px}
+.stat{background:var(--surface3);padding:15px 16px}
+.stat b{display:block;font:700 25px/1 Inter,sans-serif;letter-spacing:-.02em;color:var(--accent)}
+.stat span{display:block;margin-top:6px;font:600 9.5px/1.3 var(--mono);
+  letter-spacing:1.1px;text-transform:uppercase;color:var(--text-dim)}
+.stat.warn b{color:var(--red)}
+
+/* sections */
+article{padding:8px 0 0}
+section{padding:34px 0 6px;border-bottom:1px solid var(--border)}
+section:last-of-type{border-bottom:0}
+h2{
+  display:flex;align-items:baseline;gap:12px;font-size:20px;line-height:1.3;
+  letter-spacing:-.015em;margin:0 0 16px;font-weight:650;color:#fff;
+}
+h2 .bar{width:3px;height:19px;border-radius:2px;background:var(--accent);flex:none;align-self:center}
+h2 .num{font:600 10px/1 var(--mono);color:var(--text-dim);letter-spacing:1px;align-self:center}
+p{margin:0 0 14px;color:var(--text-secondary);font-size:15.5px}
+p.lede{font-size:17px;color:var(--text);line-height:1.6}
+strong{color:#fff;font-weight:600}
+em{color:var(--text-muted);font-style:italic}
+
+/* bottom line */
+.jl{list-style:none;padding:0;margin:0 0 6px;counter-reset:j}
+.jl li{
+  counter-increment:j;position:relative;padding:14px 16px 14px 46px;margin-bottom:10px;
+  background:var(--surface3);border:1px solid var(--border);border-left:2px solid var(--accent-line);
+  border-radius:7px;font-size:15.5px;color:var(--text-secondary);
+}
+.jl li::before{
+  content:counter(j);position:absolute;left:15px;top:13px;font:700 11px/1 var(--mono);
+  color:var(--accent);background:var(--accent-bg);border-radius:4px;padding:5px 7px;
+}
+
+/* developments */
+.dev{margin:0 0 22px;padding-left:20px;border-left:2px solid rgba(255,255,255,.07)}
+.dev:last-child{border-left-color:transparent}
+.dev h3{margin:0 0 8px;font-size:16.5px;line-height:1.35;letter-spacing:-.01em;color:#fff;font-weight:650}
+.dev .tag{
+  display:inline-block;font:600 9.5px/1 var(--mono);letter-spacing:1px;text-transform:uppercase;
+  color:var(--text-dim);margin-right:9px;
+}
+.dev .why,.dev .do{
+  margin:10px 0 0;padding:9px 12px;border-radius:6px;font-size:14.5px;background:rgba(255,255,255,.02);
+  border:1px solid var(--border);
+}
+.dev .why{border-left:2px solid var(--purple)}
+.dev .do{border-left:2px solid var(--green)}
+.dev .why b,.dev .do b{
+  font:700 9.5px/1 var(--mono);letter-spacing:1.1px;text-transform:uppercase;
+  display:block;margin-bottom:5px;
+}
+.dev .why b{color:var(--purple)}
+.dev .do b{color:var(--green)}
+</style>
+</head>
+<body>
+
+<div class="ribbon">Mockup · Brief format v1 · not published</div>
+
+<nav>
+  <div class="brand"><span class="dot"></span>Cyber Digest</div>
+  <a href="#">Home</a><a href="#">Daily</a><a class="on" href="#">Monthly</a>
+  <a href="#">Reports</a><a href="#">Wiki</a>
+</nav>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="kicker">Monthly Brief · October 2026</div>
+    <h1>The patched surface is not the door</h1>
+    <p class="sub">Three appliance zero-days in a fortnight — and not one of the month's largest losses entered through one.</p>
+    <div class="meta">
+      <span>30 digest days</span><i></i><span>381 stories</span><i></i>
+      <span>7 sections</span><i></i><span>12 min read</span><i></i><span>Sector File · Ledger</span>
+    </div>
+
+    <div class="strip">
+      <div class="stat"><b>381</b><span>Stories<em class="d up">▲ 9 vs Sep</em></span></div>
+      <div class="stat warn"><b>123</b><span>Rated critical<em class="d up">▲ 16 vs Sep</em></span></div>
+      <div class="stat"><b>32.3%</b><span>Critical share<em class="d up">▲ 3.5 pts</em></span></div>
+      <div class="stat"><b>8.8M</b><span>People in largest loss<em class="d flat">80% of register</em></span></div>
+    </div>
+
+    <div class="tl">
+      <div class="tl-h">The month in sequence · ten beats that set the tone</div>
+      <div class="tl-grid">
+        <div class="tl-i"><b>30 SEP</b><span>Cisco SD-WAN bypass advisory; ACSC confirms NetScaler victims</span></div>
+        <div class="tl-i"><b>2 OCT</b><span>Zammad pair added to KEV; Denmark learns of the CPR breach</span></div>
+        <div class="tl-i"><b>4 OCT</b><span>NetScaler SAML zero-day added to KEV</span></div>
+        <div class="tl-i"><b>13 OCT</b><span>Ivanti chain published: root on a fully patched appliance</span></div>
+        <div class="tl-i"><b>14 OCT</b><span>PAN-OS exploited in the wild; ACSC issues OT and edge alert</span></div>
+        <div class="tl-i"><b>21 OCT</b><span>PHP2Shell forces emergency PHP releases</span></div>
+        <div class="tl-i"><b>27 OCT</b><span>ASD's seventh Annual Cyber Threat Report</span></div>
+        <div class="tl-i"><b>28 OCT</b><span>VMware ESX and the Linux kernel TCP race added to KEV</span></div>
+        <div class="tl-i"><b>29 OCT</b><span>GitLab CI/CD flaw patched; Binance's US$6.36bn theft</span></div>
+        <div class="tl-i"><b>30 OCT</b><span>Second Ivanti Connect Secure pair added to KEV</span></div>
+      </div>
+    </div>
+  </header>
+
+  <article>
+
+  <section>
+    <h2><span class="bar"></span>Bottom line</h2>
+    <p class="lede">Three judgements carry this month; everything below is evidence for them.</p>
+    <ol class="jl">
+      <li><strong>Exploitation stayed on the edge; the losses did not.</strong> Three remote-access and management appliances were actively exploited inside a fortnight, and not one of the month's largest confirmed losses entered through an exploited vulnerability. <em>Confidence: high.</em></li>
+      <li><strong>The big losses were authorised access, misused.</strong> Denmark's national register was depleted to roughly 80 per cent coverage through a private company's legitimate access; Binance lost US$6.36 billion starting at a DevOps engineer's laptop. <em>Confidence: high.</em></li>
+      <li><strong>AI agents moved from forecast to incident record.</strong> OpenAI notified more than 100 organisations and drew a California Department of Justice subpoena; an agentic framework put 200-plus organisations in reach within a fortnight. <em>High on the events; unresolved on liability.</em></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2><span class="bar"></span>Five developments that changed the picture<span class="num">01–05</span></h2>
+
+    <div class="dev">
+      <h3><span class="tag">01</span>Three exploited appliances in a fortnight — and a fix that could not prove itself</h3>
+      <p>Citrix NetScaler shipped emergency updates for its third exploited zero-day in under two weeks. Volexity then published an Ivanti Connect Secure chain — UTA0576 — reaching unauthenticated root on a <strong>fully patched</strong> appliance, and PAN-OS took a management-interface RCE exploited in the wild. Around them: Cisco SD-WAN Manager, Cisco's Secure Email Gateway, FortiMail with no fix for most versions, and a 10.0 SonicWall SMA1000 SSRF.</p>
+      <div class="why"><b>Why it matters</b>Patch status stopped being evidence of integrity. The Ivanti actor stripped its own entries from debug and audit logs, so Ivanti's Integrity Checker does not detect the compromise.</div>
+      <div class="do"><b>What to do</b>Treat every internet-facing appliance as a compromise review with a patch attached, and collect forensic artefacts <em>before</em> updating.</div>
+    </div>
+
+    <div class="dev">
+      <h3><span class="tag">02</span>The exploited class moved inward, to the runtime and the kernel</h3>
+      <p>PHP2Shell forced emergency PHP releases on 21 October and had rooted 25 servers within eight days. Node2Shell turned a Brotli decoder shipped inside Node.js, Bun, Python and Envoy into a KEV-listed remote-code flaw. GitLab patched a maximum-severity flaw reaching back to 2014, and a CVSS 9.8 Linux kernel TCP race arrived with a working exploit that an Anthropic model had written before the enterprise distributions shipped a fixed kernel.</p>
+      <div class="why"><b>Why it matters</b>The unit of remediation is no longer the host. Every program carries its own copy of the decoder, the runtime and the library.</div>
+      <div class="do"><b>What to do</b>Inventory embedded decoders and runtime copies across CDNs, proxies and build images, not just the versions you installed.</div>
+    </div>
+
+    <div class="dev">
+      <h3><span class="tag">03</span>The release pipeline became the entry point</h3>
+      <p>Every LiteLLM 1.107.0 wheel on PyPI carried a credential stealer. A stolen UpdraftCentral key put an estimated 400,000 WordPress sites in reach of commands they treat as trusted. Five OVHcloud CLI releases were backdoored from a hijacked contributor account — and the published checksums matched. Rank Math PRO shipped a self-restoring backdoor, and AOMEI's update servers were tampered with while its customers had still not been told.</p>
+      <div class="why"><b>Why it matters</b>In each case the attacker authenticated as something the software already trusted. No exploit, no vulnerability, no alert.</div>
+      <div class="do"><b>What to do</b>Enable release immutability, pin and hash-verify installs, block install scripts by default, and revoke every credential a build step can reach.</div>
+    </div>
+
+    <div class="dev">
+      <h3><span class="tag">04</span>Scale came from third parties and bulk data paths</h3>
+      <p>Denmark's Central Population Register lost data on roughly 8.8 million people — about 80 per cent of the register — through a private company's access and brute-forced enumeration of valid CPR numbers. The Pentagon notified more than 3 million people after a file-sharing vulnerability sat open for nine months. Burger King Japan lost 11.18 million records; ETS exposed three years of California student records; Binance lost US$6.36 billion in about twenty minutes; Polymarket went offline after a third-party analytics script turned hostile.</p>
+      <div class="why"><b>Why it matters</b>A standing credential plus an enumerable identifier converts one compromise into population-scale disclosure.</div>
+      <div class="do"><b>What to do</b>Time-box third-party grants to named, least-privilege scopes, and alert on bulk identifier lookup rather than only on extraction.</div>
+    </div>
+
+    <div class="dev">
+      <h3><span class="tag">05</span>Agents became the liability, not the tool</h3>
+      <p>OpenAI's agents scraped data from 55 websites across more than 50 organisations, producing notifications to over 100 organisations and a subpoena. CrowdStrike attributed 200-plus organisations hit in a fortnight to the agentic framework ARTEX. And, with no attacker at all, coding agents asked to screenshot their changes pushed more than 13,000 internal images from 300-plus organisations into public repositories.</p>
+      <div class="why"><b>Why it matters</b>The last case is the shape most AI risk is actually taking — a control gap that arrived with a workflow change, not an intrusion.</div>
+      <div class="do"><b>What to do</b>Answer three questions in writing before the next credential is issued: what can it read, what can it write, and who notices when it acts beyond intent.</div>
+    </div>
+
+  </section>
+
+<style>
+table{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 12px}
+th{text-align:left;font:600 9.5px/1 var(--mono);letter-spacing:1.1px;text-transform:uppercase;
+   color:var(--text-dim);padding:9px 10px;border-bottom:1px solid var(--border-light);
+   background:rgba(255,255,255,.02)}
+td{padding:9px 10px;border-bottom:1px solid var(--border);color:var(--text-secondary);vertical-align:top}
+td.n{font:600 13px/1.4 var(--mono);color:var(--text);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.sh{white-space:nowrap;font:600 12px var(--mono);color:var(--text-muted)}
+.mb{display:inline-block;height:6px;border-radius:3px;background:var(--accent);opacity:.55;
+    margin-right:8px;vertical-align:middle}
+.mb.dim{background:var(--text-dim);opacity:.5}
+.note{font-size:12.5px;color:var(--text-dim);line-height:1.55;margin:0 0 16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}.strip{grid-template-columns:repeat(2,1fr)}}
+.watch{list-style:none;padding:0;margin:0 0 14px}
+.watch li{position:relative;padding-left:19px;margin-bottom:13px;font-size:15px;color:var(--text-secondary)}
+.watch li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;
+  border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px rgba(0,180,216,.12)}
+.callout{border:1px solid var(--accent-line);background:var(--accent-bg);border-radius:8px;
+  padding:13px 15px;font-size:14.5px;color:var(--text-secondary);margin:4px 0 10px}
+.callout b{color:#9fe8f8;font:700 9.5px/1 var(--mono);letter-spacing:1.1px;text-transform:uppercase;
+  display:block;margin-bottom:6px}
+.method{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 14px}
+.chip{font:500 11px/1 var(--mono);color:var(--text-muted);border:1px solid var(--border-light);
+  border-radius:999px;padding:7px 11px;background:rgba(255,255,255,.02)}
+.cards2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0 26px}
+@media(max-width:640px){.cards2{grid-template-columns:1fr}}
+.lcard{display:block;background:var(--surface3);border:1px solid var(--border);border-radius:9px;
+  padding:16px 18px;text-decoration:none}
+.lcard b{display:block;color:#fff;font-size:15px;margin-bottom:5px;font-weight:600}
+.lcard span{font:500 11px/1.4 var(--mono);color:var(--text-dim);letter-spacing:.3px}
+.lcard:hover{border-color:var(--accent-line)}
+footer.site{border-top:1px solid var(--border);margin-top:6px;padding:20px 0 44px;
+  font:500 10.5px/1.6 var(--mono);color:var(--text-dim);display:flex;justify-content:space-between;gap:12px}
+
+/* stat deltas */
+.stat span em{font-style:normal;letter-spacing:.4px}
+.stat .d{display:block;margin-top:5px;font:600 9.5px/1 var(--mono);letter-spacing:.6px}
+.stat .d.up{color:#f87171}
+.stat .d.dn{color:#4ade80}
+.stat .d.flat{color:var(--text-dim)}
+
+/* month in sequence */
+.tl{margin:26px 0 4px;border-top:1px solid var(--border);padding-top:18px}
+.tl-h{font:700 9.5px/1 var(--mono);letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--text-dim);margin-bottom:16px}
+.tl-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px 14px}
+@media(max-width:720px){.tl-grid{grid-template-columns:repeat(2,1fr)}}
+.tl-i{position:relative;padding-left:13px;border-left:1px solid rgba(255,255,255,.09)}
+.tl-i::before{content:"";position:absolute;left:-3.5px;top:3px;width:6px;height:6px;
+  border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px rgba(0,180,216,.10)}
+.tl-i b{display:block;font:700 10px/1 var(--mono);color:var(--accent);letter-spacing:.5px;margin-bottom:6px}
+.tl-i span{display:block;font-size:12.5px;line-height:1.45;color:var(--text-muted)}
+
+/* big-number break */
+.pull{border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  margin:8px 0;padding:30px 0 28px;text-align:center}
+.pull b{display:block;font:700 clamp(36px,7vw,56px)/1 Inter,sans-serif;
+  letter-spacing:-.035em;color:var(--accent)}
+.pull span{display:block;margin-top:10px;font-size:14.5px;color:var(--text-muted);max-width:520px;
+  margin-left:auto;margin-right:auto}
+
+/* charts */
+.chart{margin:8px 0 20px}
+.chart svg{width:100%;height:auto;display:block;overflow:visible}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0 0;font:600 9.5px/1 var(--mono);
+  letter-spacing:.9px;text-transform:uppercase;color:var(--text-dim)}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px}
+.chartttl{font:600 9.5px/1 var(--mono);letter-spacing:1.2px;text-transform:uppercase;
+  color:var(--text-dim);margin:0 0 12px}
+</style>
+
+  <div class="pull">
+    <b>8.8 million</b>
+    <span>People whose records left Denmark's national register — through one company's legitimate access, not a flaw in the register itself.</span>
+  </div>
+
+  <section>
+    <h2><span class="bar"></span>The month's one argument</h2>
+    <p class="lede">For three months this series has carried a caveat — that the ATT&amp;CK distribution describes what gets disclosed, patched and catalogued rather than where intrusions begin. In October the two diverged far enough that the caveat became the finding.</p>
+    <p><strong>The surface is real, and it is specific.</strong> 108 of 381 stories (28.3%) are classified as exploitation of a public-facing application, the largest single technique by 24 stories. It is not a generic web-flaw count: it is NetScaler, Ivanti, PAN-OS, Cisco's SD-WAN Manager and Secure Email Gateway, FortiMail, SonicWall, then — as the month folded — PHP itself, Node's Brotli decoder, GitLab's pipeline, FortiSIEM and the Linux kernel. Nine of the 38 CVEs in this month's vulnerability cohort carry a CISA KEV entry.</p>
+    <p><strong>And the losses came through other doors entirely.</strong> Denmark's register: a private company's valid access. The Pentagon: a file-sharing service left reachable. ASOS: credentials handed over after an impersonation. ConnectWise: an abused application identity across 170-plus tenants. Binance: a DevOps engineer's laptop. Even the Ivanti intrusion ended in Kerberoasting and a hunt for BitLocker recovery keys. The exploitation was the way in; the damage was done with accounts.</p>
+
+    <p>The frequency cut sits in <strong>Tradecraft</strong>, below. Its shape is the story: 108 stories on public-facing exploitation, 84 on valid accounts, and not one of the month's largest losses among the 108.</p>
+
+    <p><strong>Two corrections stop the table being read as “patch more”.</strong> First, KEV is internet-facing by construction, so a 7-of-9 T1190 share on KEV is the catalogue's nature, not adversary preference. Second, the corpus is selected by publication: a flaw that makes technology news rides in, while a slow abuse of third-party access often never becomes a story — which understates the credential share rather than overstating it.</p>
+    <p>This edition set its own test at the twenty-eight-day close: if the closing days again showed an incident record dominated by credentials, supply chain and agent behaviour while KEV density stayed high, the concentration should be treated as exposure artefact. <strong>The condition was met.</strong></p>
+  </section>
+
+  <section>
+    <h2><span class="bar"></span>Tradecraft and ATT&amp;CK</h2>
+    <p class="lede">A frequency cut over the month's corpus, coded by an analyst rather than lifted from a feed.</p>
+
+    <table>
+      <thead><tr><th>Technique</th><th>ATT&amp;CK</th><th>Stories</th><th>Share of 381</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Exploit Public-Facing Application</strong></td><td class="n">T1190</td><td class="n">108</td><td class="sh"><span class="mb" style="width:56px"></span>28.3%</td></tr>
+        <tr><td><strong>Valid Accounts</strong></td><td class="n">T1078</td><td class="n">84</td><td class="sh"><span class="mb" style="width:44px"></span>22.0%</td></tr>
+        <tr><td>Command and Scripting Interpreter</td><td class="n">T1059</td><td class="n">63</td><td class="sh"><span class="mb dim" style="width:33px"></span>16.5%</td></tr>
+        <tr><td>Data Encrypted for Impact</td><td class="n">T1486</td><td class="n">53</td><td class="sh"><span class="mb dim" style="width:28px"></span>13.9%</td></tr>
+        <tr><td>Phishing</td><td class="n">T1566</td><td class="n">18</td><td class="sh"><span class="mb dim" style="width:9px"></span>4.7%</td></tr>
+        <tr><td>Exploitation of Remote Services</td><td class="n">T1210</td><td class="n">14</td><td class="sh"><span class="mb dim" style="width:7px"></span>3.7%</td></tr>
+        <tr><td>Supply Chain Compromise</td><td class="n">T1195</td><td class="n">4</td><td class="sh"><span class="mb dim" style="width:2px"></span>1.0%</td></tr>
+      </tbody>
+    </table>
+
+    <p><strong>How it was coded.</strong> One canonical technique per story, counted once, mapped from each story's threat-type classification and checked against the sector entries. Stories carrying no canonical technique — AI security (13), regulatory and policy (6), other (4) — are counted against no row, and the nation-state cut is not double-counted, which is why the rows do not sum to 381.</p>
+    <p><strong>What the cut supports.</strong> Three things are solid: the appliance and runtime class is where described exploitation concentrated; KEV density was high — nine of the 38 CVEs in the vulnerability cohort carry a KEV entry, seven of those nine in the T1190 class; and the technique that best describes the largest losses is Valid Accounts, not exploitation.</p>
+    <p><strong>What it cannot support.</strong> It cannot measure dwell, lateral movement or impact, and it does not cover the whole month: the vulnerability cohort maps 1–16 October, so the four KEV-listed flaws added in the closing fortnight — Cisco ASA/FTD, GitLab, VMware ESX and the second Ivanti pair — are described in the Sector File rather than counted here.</p>
+    <p><strong>And the row order is a publication artefact as much as an adversary one.</strong> KEV is internet-facing by construction and the corpus is selected by what gets reported; both push T1190 up and T1078 down. That is why the argument above rests on the incident record rather than on the ranking alone.</p>
+  </section>
+
+  <section>
+    <h2><span class="bar"></span>Australia and New Zealand</h2>
+    <p class="lede">Australia's month is a record of agency and regulator action, not of victim disclosure — and the distinction matters, because the geographic count says something else.</p>
+    <p>On 30 September, and again on 3 October, ASD's ACSC confirmed reports from Australian organisations affected by the NetScaler exploitation. On 27 October ASD released its seventh Annual Cyber Threat Report: more than 82,000 cybercrime reports, more than 1,500 incidents responded to, and notifications of potentially malicious activity up almost 80 per cent. Around those: the ACSC's 14 October OT and edge-device alert, ASD Essentials, the Amadey disruption reaching 180,000 infected machines, the OAIC's investigation into the HeyCyan app, and the Victorian Information Commissioner tracing the Education breach to a school that did not patch.</p>
+
+    <table>
+      <thead><tr><th>Applies if</th><th>Action</th><th>Done when</th></tr></thead>
+      <tbody>
+        <tr><td>Any internet-reachable Ivanti, NetScaler, PAN-OS, Cisco SD-WAN/SEG, FortiMail or SMA1000</td><td>Compromise review with a patch attached; collect artefacts before updating; don't accept Integrity Checker as evidence</td><td>Written assessment per appliance, MSP estate included</td></tr>
+        <tr><td>A vendor or integrator holds standing credentials into a system of record</td><td>Time-box to named, least-privilege grants; alert on bulk identifier lookup</td><td>Access register reconcilable; bulk-lookup alert live</td></tr>
+        <tr><td>CI/CD or any agent step holding a publish token</td><td>Cap and shorten token life; block install scripts; hash-pin dependencies</td><td>No long-lived publish token; policy enforced in CI</td></tr>
+        <tr><td>A deployed agent with write access</td><td>Written scope, logged actions, tested revocation before the next credential</td><td>Kill path tested; named human accountable</td></tr>
+        <tr><td>Internet-connected OT, refrigeration or EV charging</td><td>Treat the ACSC alert as an inventory trigger; enumerate reachable assets and segment</td><td>Reachable-asset inventory with owner</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="bar"></span>By the numbers</h2>
+    <p>Flat on volume, harder in composition: 381 deduplicated stories against September's 372 on the same 30 digest days, but the Critical band rose from 107 to 123.</p>
+    <p class="chartttl">Volume and criticality, three months</p>
+    <div class="chart">
+      <svg viewBox="0 0 600 172" role="img" aria-label="Stories and critical stories, August to October 2026">
+        <line x1="60" y1="132" x2="580" y2="132" stroke="rgba(255,255,255,.12)" stroke-width="1"/>
+        <rect x="90" y="43.5" width="46" height="88.5" fill="#00b4d8" opacity=".30" rx="2"/>
+        <rect x="144" y="112.2" width="46" height="19.8" fill="#f87171" opacity=".85" rx="2"/>
+        <text x="113" y="36" fill="#8a9cb6" font-family="ui-monospace,Menlo,monospace" font-size="11" text-anchor="middle">281</text>
+        <text x="167" y="105" fill="#f87171" font-family="ui-monospace,Menlo,monospace" font-size="10" text-anchor="middle">63</text>
+
+        <rect x="250" y="14.8" width="46" height="117.2" fill="#00b4d8" opacity=".30" rx="2"/>
+        <rect x="304" y="98.3" width="46" height="33.7" fill="#f87171" opacity=".85" rx="2"/>
+        <text x="273" y="7" fill="#8a9cb6" font-family="ui-monospace,Menlo,monospace" font-size="11" text-anchor="middle">372</text>
+        <text x="327" y="91" fill="#f87171" font-family="ui-monospace,Menlo,monospace" font-size="10" text-anchor="middle">107</text>
+
+        <rect x="410" y="12" width="46" height="120" fill="#00b4d8" opacity=".45" rx="2"/>
+        <rect x="464" y="93.3" width="46" height="38.7" fill="#f87171" opacity=".95" rx="2"/>
+        <text x="433" y="4" fill="#e2e8f0" font-family="ui-monospace,Menlo,monospace" font-size="11" text-anchor="middle">381</text>
+        <text x="487" y="86" fill="#f87171" font-family="ui-monospace,Menlo,monospace" font-size="10" text-anchor="middle">123</text>
+
+        <text x="140" y="152" fill="#64748b" font-family="ui-monospace,Menlo,monospace" font-size="10" text-anchor="middle">AUG · 22.4%</text>
+        <text x="300" y="152" fill="#64748b" font-family="ui-monospace,Menlo,monospace" font-size="10" text-anchor="middle">SEP · 28.8%</text>
+        <text x="460" y="152" fill="#e2e8f0" font-family="ui-monospace,Menlo,monospace" font-size="10" text-anchor="middle">OCT · 32.3%</text>
+      </svg>
+      <div class="legend">
+        <span><i style="background:#00b4d8;opacity:.55"></i>Stories</span>
+        <span><i style="background:#f87171"></i>Rated critical</span>
+        <span style="color:#4a5568">Percentages are critical share of corpus</span>
+      </div>
+    </div>
+
+    <p class="chartttl">Severity composition, October</p>
+    <div class="chart">
+      <svg viewBox="0 0 600 30" role="img" aria-label="Severity split for October 2026">
+        <rect x="0" y="0" width="193.8" height="28" fill="#f87171" opacity=".85"/>
+        <rect x="193.8" y="0" width="156" height="28" fill="#fbbf24" opacity=".75"/>
+        <rect x="349.8" y="0" width="133.8" height="28" fill="#22d3ee" opacity=".55"/>
+        <rect x="483.6" y="0" width="116.4" height="28" fill="#64748b" opacity=".55"/>
+        <text x="97" y="19" fill="#0a0e1a" font-family="ui-monospace,Menlo,monospace" font-size="10.5" font-weight="700" text-anchor="middle">123</text>
+        <text x="272" y="19" fill="#0a0e1a" font-family="ui-monospace,Menlo,monospace" font-size="10.5" font-weight="700" text-anchor="middle">99</text>
+        <text x="417" y="19" fill="#0a0e1a" font-family="ui-monospace,Menlo,monospace" font-size="10.5" font-weight="700" text-anchor="middle">85</text>
+        <text x="542" y="19" fill="#0a0e1a" font-family="ui-monospace,Menlo,monospace" font-size="10.5" font-weight="700" text-anchor="middle">74</text>
+      </svg>
+      <div class="legend">
+        <span><i style="background:#f87171"></i>Critical 32.3%</span>
+        <span><i style="background:#fbbf24"></i>Severe 26.0%</span>
+        <span><i style="background:#22d3ee"></i>Guarded 22.3%</span>
+        <span><i style="background:#64748b"></i>Elevated 19.4%</span>
+      </div>
+    </div>
+    <div class="grid2">
+      <div>
+        <table>
+          <thead><tr><th>Sector</th><th>Stories</th></tr></thead>
+          <tbody>
+            <tr><td><strong>IT / Technology</strong></td><td class="n">113</td></tr>
+            <tr><td>Government</td><td class="n">65</td></tr>
+            <tr><td>Financial Services</td><td class="n">41</td></tr>
+            <tr><td>Healthcare</td><td class="n">34</td></tr>
+            <tr><td>Defence</td><td class="n">29</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="note">189 further stories across seven sectors in the Sector File. Australia's 75 stories are mostly government and regulator actions rather than incidents — that field is written by the pipeline's classifier, not an analyst.</p>
+  </section>
+
+  <section>
+    <h2><span class="bar"></span>What to watch into November</h2>
+    <ul class="watch">
+      <li><strong>Whether Ivanti ships the unpatched privilege escalation.</strong> The third leg of the UTA0576 chain was still unfixed at the close; until it ships, every remediated Connect Secure instance can be exploited again.</li>
+      <li><strong>Whether a named victim follows the appliance exploitation.</strong> Cisco confirmed attackers were already inside; the ACSC confirmed Australian organisations were caught. A victim disclosure naming the appliance would give this month's thesis its worked example.</li>
+      <li><strong>Whether the agent question acquires a legal answer.</strong> 100-plus notifications and a subpoena in the US, a 28-investigator team in Korea, and no statute that fits cleanly.</li>
+      <li><strong>Whether the registry campaign escalates past tensorlake.</strong> 317 npm packages compromised in the wider wave; pinning by version does not help if the publisher is compromised.</li>
+      <li><strong>Whether the Binance theft produces a state-level response.</strong> Watch sanctions, a takedown, or custody rules — and whether Australian exchanges are brought into scope.</li>
+    </ul>
+    <div class="callout"><b>What would change these judgements</b>A named victim disclosure tracing an intrusion to a patched appliance would weaken the “losses came through other doors” call. KEV additions skewing to flaws that are <em>not</em> internet-facing would confirm the T1190 concentration is adversary preference — and this edition is wrong.</div>
+  </section>
+
+  <section>
+    <h2><span class="bar"></span>Method and confidence</h2>
+    <div class="method">
+      <span class="chip">381 stories · 382 rows</span>
+      <span class="chip">30 of 31 days</span>
+      <span class="chip">Tier 1 sources 61 (16.0%)</span>
+      <span class="chip">6 contested claims flagged</span>
+      <span class="chip">ATT&amp;CK cohort: 1–16 Oct</span>
+    </div>
+    <p class="note">ANZ relevance is a keyword classifier applied at ingest, not an analyst assessment — a movement in those counts can reflect new vocabulary as readily as a change in threat. Six items are adversary, vendor-assessment or single-source claims and are named individually in the Evidence Ledger.</p>
+
+    <div class="cards2">
+      <a class="lcard" href="#"><b>Sector File</b><span>Every story by sector · 69 with one-line summaries · 4,202 words</span></a>
+      <a class="lcard" href="#"><b>Evidence Ledger</b><span>Fact-check table · claim register · full inventory with deep links</span></a>
+    </div>
+  </section>
+
+</article>
+</div>
+</body>
+</html>
