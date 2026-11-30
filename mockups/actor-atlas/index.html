@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Actor Atlas — mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="atlas.css?v=2">
+</head>
+<body>
+
+<header>
+  <div class="brand"><span class="glyph"><b></b><i></i><i></i><i></i></span> Actor Atlas
+    <span class="tag-mock">MOCKUP</span></div>
+  <div class="search">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" placeholder="Search actor, alias, G-ID or technique…" autocomplete="off">
+    <kbd>/</kbd>
+  </div>
+  <div class="tabs">
+    <button data-mode="map" class="on">Map</button>
+    <button data-mode="table">Actors</button>
+    <button data-mode="compare">Compare</button>
+    <button data-mode="register">Merge</button>
+  </div>
+  <div class="hdr-actions">
+    <button class="icon-btn" id="aboutbtn">Method</button>
+    <button class="icon-btn" id="exportbtn">Export ▾</button>
+  </div>
+</header>
+
+<div class="app">
+  <aside class="rail" id="rail"></aside>
+
+  <main class="stage">
+    <div id="cy"></div>
+
+    <div class="view" id="view-table"></div>
+    <div class="view" id="view-compare"></div>
+    <div class="view" id="view-register"></div>
+
+    <div class="hidden-note" id="hidden-note"></div>
+
+    <div class="legend map-only">
+      <h5>Edges</h5>
+      <div class="row"><span class="sw solid"></span> documented — cited in an incident record</div>
+      <div class="row"><span class="sw dash"></span> computed — shared rare TTPs / tooling</div>
+      <div class="row" style="opacity:.55"><span class="sw dash"></span> faint = commodity overlap only</div>
+      <h5 style="margin-top:9px">Nodes</h5>
+      <div class="row"><span class="shp hex"></span> state &nbsp;<span class="shp rr"></span> criminal &nbsp;<span class="shp el"></span> unknown</div>
+      <div class="row" style="margin-top:4px">size = ATT&amp;CK techniques mapped</div>
+    </div>
+
+    <div class="zoomctl map-only">
+      <button id="zoomin" title="Zoom in">+</button>
+      <button id="zoomout" title="Zoom out">−</button>
+      <button id="zoomfit" title="Fit">⤢</button>
+    </div>
+  </main>
+
+  <aside class="drawer" id="drawer"></aside>
+</div>
+
+<footer class="status" id="status"></footer>
+
+<div class="menu" id="exportmenu">
+  <button id="exp-png">Map as PNG (2×)</button>
+  <button id="exp-csv">Actor register as CSV</button>
+  <button id="exp-json">Current view as JSON</button>
+  <button id="exp-link">Copy permalink</button>
+</div>
+
+<div class="modal" id="method">
+  <div class="sheet">
+    <button class="btn close" id="method-close">Close</button>
+    <div class="kick mono" style="font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:#4a5a70">Method</div>
+    <h2>How the map is built</h2>
+    <p>Two data sources, joined on MITRE ATT&amp;CK group IDs: this wiki's <code>entities/*.md</code> frontmatter, and the pinned ATT&amp;CK Enterprise bundle (187 active groups). Nothing is fetched at runtime.</p>
+
+    <h3>1 · Resolution</h3>
+    <p>An entity joins the graph if it carries an <code>attack_id</code> or its title matches an ATT&amp;CK alias exactly. Revoked ATT&amp;CK groups are dropped before matching — that alone resolves nine of the eleven alias collisions in the corpus. The remainder go to the merge register, where a human decides.</p>
+
+    <h3>2 · Edge weight</h3>
+    <p>Similarity is IDF-weighted Jaccard over technique IDs: <code>Σ w(t) for shared ÷ Σ w(t) for union</code>, with <code>w(t) = ln(187 ÷ df)</code>. A technique used by 90 groups contributes almost nothing; one used by two contributes a lot. Unweighted Jaccard over the same 33 actors produces 295 edges — a hairball. Weighted, then trimmed to each actor's three strongest neighbours with a floor of <code>0.07</code>, it produces <span id="m-edges">72</span>.</p>
+
+    <h3>3 · Signal</h3>
+    <p>Each edge carries a rarity count: how many of its shared techniques are used by eight or fewer ATT&amp;CK groups. Edges with none are drawn faint and flagged in the detail panel. This is the honest measure of whether a line means anything.</p>
+
+    <h3>4 · Documented edges</h3>
+    <p>Solid amber edges come from incident pages that cite both actors. There is currently <span id="m-doc">one</span>. That is not a bug — it is the state of the corpus, and the number to watch as coverage improves.</p>
+
+    <h3>What it is not</h3>
+    <ul>
+      <li>Not an attribution claim. Sponsor colour is derived from ATT&amp;CK description text by keyword, and it is wrong often enough that you should check it.</li>
+      <li>Not exhaustive. Twenty actor-tagged pages have no ATT&amp;CK entry; one actor on the map (APT-C-23) is isolated because ATT&amp;CK publishes no techniques for it.</li>
+      <li>Not temporal. A relationship that decayed two years ago looks identical to one seen last month, because neither source carries relationship dates.</li>
+      <li>Not a claim that shared tooling means shared tasking. Commodity overlap is down-weighted, not eliminated.</li>
+    </ul>
+
+    <h3>What would improve it</h3>
+    <p>Corpus co-occurrence is the missing signal: four of 1,156 incident pages cite two actors. Digest tagging that captured "actor A and actor B in one story" would grow documented edges faster than any visual change.</p>
+    <p style="color:#64748b;font-size:11.5px;margin-top:18px">Mockup · built 2026-11-30 · Cytoscape.js 3.35 + fCoSE, vendored · nothing published.</p>
+  </div>
+</div>
+
+<script src="vendor/cytoscape.min.js"></script>
+<script src="vendor/layout-base.js"></script>
+<script src="vendor/cose-base.js"></script>
+<script src="vendor/cytoscape-fcose.js"></script>
+<script src="data.js?v=2"></script>
+<script>
+  window.addEventListener('error', function (e) {
+    var d = document.createElement('div');
+    d.style.cssText = 'position:fixed;bottom:30px;left:0;right:0;background:#7f1d1d;color:#fff;font:12px monospace;padding:8px;z-index:9999';
+    d.textContent = 'ERROR: ' + e.message + ' @ ' + e.filename + ':' + e.lineno;
+    document.body.appendChild(d);
+  });
+</script>
+<script src="app.js?v=2"></script>
+</body>
+</html>
