@@ -124,7 +124,11 @@ function showList({kind, tag, raw, sector}){
   }
   if (raw !== undefined) syncQuery(raw || '');
   const sorted = sortList(items, listState.sort);
-  listState = {items:sorted, shown:PAGE, sort:listState.sort, title, kick, sub};
+  // keep the unsorted base: re-sorting on a <select> change must start from the
+  // original order (relevance for a search, build order for a family), not from
+  // the array the last sort left behind.
+  listState = {items:sorted, base:items, shown:PAGE, sort:listState.sort, title, kick, sub};
+  el('sort').value = listState.sort;
   el('listKick').textContent = kick;
   el('listTitle').textContent = title;
   el('listSub').textContent = sub;
@@ -585,6 +589,7 @@ if (sortSel){
   sortSel.addEventListener('change', () => {
     listState.sort = sortSel.value;
     listState.shown = PAGE;
+    listState.items = sortList(listState.base || listState.items, listState.sort);
     drawList();
   });
 }

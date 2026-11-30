@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://cyber.peterjaycox.com/wiki/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://cyber.peterjaycox.com/wiki/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/concepts/ai-uplift.html</loc><lastmod>2026-09-10</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/concepts/bit2watt.html</loc><lastmod>2026-08-30</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/concepts/car.html</loc><lastmod>2026-08-30</lastmod></url>
@@ -29,6 +29,8 @@
   <url><loc>https://cyber.peterjaycox.com/wiki/entities/apt28.html</loc><lastmod>2026-09-23</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/entities/apt29.html</loc><lastmod>2026-09-23</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/entities/apt38.html</loc><lastmod>2026-09-23</lastmod></url>
+  <url><loc>https://cyber.peterjaycox.com/wiki/entities/apt41.html</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://cyber.peterjaycox.com/wiki/entities/apt42.html</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/entities/blackcat-alphv.html</loc><lastmod>2026-08-30</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/entities/contagious-interview.html</loc><lastmod>2026-09-23</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/entities/cse-canada.html</loc><lastmod>2026-08-30</lastmod></url>
@@ -51,9 +53,11 @@
   <url><loc>https://cyber.peterjaycox.com/wiki/entities/magic-hound.html</loc><lastmod>2026-09-23</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/entities/modbeacon-rat.html</loc><lastmod>2026-08-30</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/entities/msarat.html</loc><lastmod>2026-08-17</lastmod></url>
+  <url><loc>https://cyber.peterjaycox.com/wiki/entities/muddywater.html</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/entities/mustang-panda.html</loc><lastmod>2026-09-23</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/entities/n0n.html</loc><lastmod>2026-11-15</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/entities/nadmesh-botnet.html</loc><lastmod>2026-08-30</lastmod></url>
+  <url><loc>https://cyber.peterjaycox.com/wiki/entities/nimbus-manticore.html</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/entities/nsa-tao.html</loc><lastmod>2026-08-30</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/entities/o-unc-066.html</loc><lastmod>2026-08-30</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/entities/play.html</loc><lastmod>2026-09-23</lastmod></url>
@@ -70,13 +74,16 @@
   <url><loc>https://cyber.peterjaycox.com/wiki/entities/silence.html</loc><lastmod>2026-09-23</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/entities/silver-fox.html</loc><lastmod>2026-09-08</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/entities/smartloader.html</loc><lastmod>2026-08-30</lastmod></url>
+  <url><loc>https://cyber.peterjaycox.com/wiki/entities/star-blizzard.html</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/entities/teampcp.html</loc><lastmod>2026-08-30</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/entities/the-gentlemen.html</loc><lastmod>2026-08-30</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/entities/transparent-tribe.html</loc><lastmod>2026-09-23</lastmod></url>
+  <url><loc>https://cyber.peterjaycox.com/wiki/entities/turla.html</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/entities/uat-7810.html</loc><lastmod>2026-08-30</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/entities/unc3886.html</loc><lastmod>2026-09-23</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/entities/uta0533.html</loc><lastmod>2026-08-17</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/entities/uta0560.html</loc><lastmod>2026-09-09</lastmod></url>
+  <url><loc>https://cyber.peterjaycox.com/wiki/entities/volt-typhoon.html</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/entities/wp-shellstorm.html</loc><lastmod>2026-08-30</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/entities/zirconium.html</loc><lastmod>2026-09-23</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/101-npm-packages-joined-developers-whatsapp-accounts-to-attacker-controlled-grou.html</loc><lastmod>2026-09-29</lastmod></url>
