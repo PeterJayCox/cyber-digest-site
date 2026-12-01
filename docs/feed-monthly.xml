@@ -6,7 +6,14 @@
 <description>Aggregated, source-rated monthly analysis of global cybersecurity developments with sector, threat and AU/NZ breakdowns.</description>
   <language>en-au</language>
   <atom:link href="https://cyber.peterjaycox.com/feed-monthly.xml" rel="self" type="application/rss+xml"/>
-  <lastBuildDate>Sat, 31 Oct 2026 00:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Mon, 30 Nov 2026 00:00:00 GMT</lastBuildDate>
+<item>
+  <title>Cyber Digest — November 2026</title>
+  <link>https://cyber.peterjaycox.com/monthly/2026-11.html</link>
+  <guid isPermaLink="true">https://cyber.peterjaycox.com/monthly/2026-11.html</guid>
+  <pubDate>Mon, 30 Nov 2026 00:00:00 GMT</pubDate>
+  <description>&lt;p&gt;&amp;gt; November 2026 belongs to the agent and the supply chain, with exploitation still at the edge. Twenty-nine digest days...&lt;/p&gt;</description>
+</item>
 <item>
   <title>Cyber Digest — October 2026</title>
   <link>https://cyber.peterjaycox.com/monthly/2026-10.html</link>
