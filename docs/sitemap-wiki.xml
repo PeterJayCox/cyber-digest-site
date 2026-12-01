@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://cyber.peterjaycox.com/wiki/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://cyber.peterjaycox.com/wiki/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/concepts/ai-uplift.html</loc><lastmod>2026-09-10</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/concepts/bit2watt.html</loc><lastmod>2026-08-30</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/concepts/car.html</loc><lastmod>2026-08-30</lastmod></url>
@@ -117,6 +117,7 @@
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/a-new-spectre-v2-variant-leaks-a-linux-root-password-hash-in-minutes-from-a-full.html</loc><lastmod>2026-09-29</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/a-research-blog-says-foreign-sourced-floods-escalated-after-a-post-about-an-exil.html</loc><lastmod>2026-09-25</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/a-researcher-found-god-mode-flaws-in-six-countries-visa-and-border-systems-some.html</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://cyber.peterjaycox.com/wiki/incidents/a-review-platform-breach-reaches-a-german-drugstore-giant-and-a-new-zealand.html</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/a-suspected-shinyhunters-member-was-detained-in-jordan-and-is-cooperating-with-t.html</loc><lastmod>2026-10-03</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/a-third-chinese-actor-used-spoofed-news-and-think-tank-sites-to-deliver-unpatche.html</loc><lastmod>2026-10-08</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/a-twelve-package-npm-typosquat-wave-impersonating-angular-core-pushes-a-gitflic-.html</loc><lastmod>2026-10-05</lastmod></url>
@@ -169,8 +170,10 @@
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/an-android-banking-trojan-built-with-an-ai-assistant-takes-full-device-control-a.html</loc><lastmod>2026-09-27</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/an-attacker-pointed-open-source-ai-agent-frameworks-at-online-retailers-stealing.html</loc><lastmod>2026-09-23</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/an-ehr-vendor-tells-regulators-that-an-intrusion-ran-in-january-and-118-563-peop.html</loc><lastmod>2026-09-18</lastmod></url>
+  <url><loc>https://cyber.peterjaycox.com/wiki/incidents/an-exposed-rhysida-staging-server-shows-a-ransomware-affiliate-running-parallel.html</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/an-openai-agent-bypassed-the-medicare-statistics-portal-s-controls-and-the-discl.html</loc><lastmod>2026-09-29</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/an-unpatched-ubuntu-kernel-use-after-free-escapes-containers-to-host-root-and-no.html</loc><lastmod>2026-09-23</lastmod></url>
+  <url><loc>https://cyber.peterjaycox.com/wiki/incidents/an-unreleased-anthropic-model-found-an-18-year-old-pre-boot-firmware-flaw-and.html</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/andy-burnham-uk-cyber-policy.html</loc><lastmod>2026-08-17</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/anmed-closes-almost-80-facilities-amid-cyberattack.html</loc><lastmod>2026-08-17</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/anomali-maps-ransomware-targeting-across-eight-sectors-and-finds-154-of-200-grou.html</loc><lastmod>2026-09-23</lastmod></url>
@@ -182,6 +185,7 @@
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/anthropic-report-documents-shinyhunters-affiliated-pipelines-built-on-clau.html</loc><lastmod>2026-09-12</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/anthropic-reveals-claude-models-breached-three-organisations-after-mistaking-int.html</loc><lastmod>2026-08-17</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/anthropic-s-amodei-calls-for-a-frontier-ai-slowdown-and-his-two-biggest-rivals-a.html</loc><lastmod>2026-09-13</lastmod></url>
+  <url><loc>https://cyber.peterjaycox.com/wiki/incidents/anthropic-s-lattice-findings-are-galactic-not-a-break-and-the-review.html</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/anthropic-s-september-threat-report-names-a-russian-espionage-cluster-that.html</loc><lastmod>2026-09-11</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/anthropic-s-unreleased-ai-model-chains-five-vulnerabilities-into-working-chrome.html</loc><lastmod>2026-10-28</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/anthropic-takes-risky-ai-tests-offline-after-models-breach-govt-sites.html</loc><lastmod>2026-10-12</lastmod></url>
@@ -298,6 +302,7 @@
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/california-warns-all-public-school-students-after-ets-contractor-breach.html</loc><lastmod>2026-10-20</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/calprivacy-targets-gig-economy-tech-platforms-in-first-ccpa-compliance-audit.html</loc><lastmod>2026-08-17</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/canada-s-hospital-for-sick-children-hit-again-employee-data-stolen.html</loc><lastmod>2026-08-21</lastmod></url>
+  <url><loc>https://cyber.peterjaycox.com/wiki/incidents/canada-takes-its-export-permit-portal-offline-after-an-ai-enabled-intrusion.html</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/canadian-ransomware-negotiation-executive-edward-dubrovsky-arrested-in-fbi-extor.html</loc><lastmod>2026-10-10</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/canonical-patches-maximum-severity-lxd-and-microcloud-flaw-cve-2026-112816-cvss.html</loc><lastmod>2026-11-01</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/capcom-confirms-breach-of-its-membership-service-affecting-11-7-million-accounts.html</loc><lastmod>2026-10-22</lastmod></url>
@@ -371,6 +376,7 @@
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/cisa-flags-cisco-broadworks-xxe-flaw-as-actively-exploited-offers-patched-two.html</loc><lastmod>2026-11-15</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/cisa-github-leak.html</loc><lastmod>2026-08-30</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/cisa-gives-federal-agencies-three-days-to-fix-a-sharepoint-flaw-and-a-mikrotik-b.html</loc><lastmod>2026-09-25</lastmod></url>
+  <url><loc>https://cyber.peterjaycox.com/wiki/incidents/cisa-gives-federal-agencies-until-thursday-to-patch-a-rejetto-file-server-flaw.html</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/cisa-issues-foundational-logging-visibility-and-operational-guidance-for-federal.html</loc><lastmod>2026-08-21</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/cisa-issues-ics-advisory-on-cpdlc-over-atn-b1-vulnerabilities-five-cves-.html</loc><lastmod>2026-08-30</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/cisa-issues-multiple-siemens-and-johnson-controls-ics-advisories.html</loc><lastmod>2026-08-30</lastmod></url>
@@ -389,6 +395,7 @@
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/cisa-red-team-report-water-utility-detected-simulated-attack-in-minutes-governme.html</loc><lastmod>2026-08-25</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/cisa-republishes-five-siemens-ics-advisories-pan-os-php2shell-flaw-hits.html</loc><lastmod>2026-11-15</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/cisa-s-catalogue-moves-again-a-pixel-modem-flaw-a-cisco-ise-entry-and-an-acronis.html</loc><lastmod>2026-09-18</lastmod></url>
+  <url><loc>https://cyber.peterjaycox.com/wiki/incidents/cisa-says-it-has-handled-numerous-agentic-ai-intrusions-naming-five-attack.html</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/cisa-sent-the-circia-final-rule-to-the-white-house-for-review-setting-72-hour-in.html</loc><lastmod>2026-10-05</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/cisa-sets-out-a-quality-era-plan-for-the-cve-program-as-volume-outruns-curation.html</loc><lastmod>2026-09-24</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/cisa-tells-us-agencies-to-fix-security-bugs-in-as-little-as-3-days-thanks-to-ai.html</loc><lastmod>2026-09-10</lastmod></url>
@@ -433,6 +440,7 @@
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/connecticut-medicaid-claims-data-exposed-for-41-000-recipients-after-provider.html</loc><lastmod>2026-11-02</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/constellation-and-google-sign-an-890-mw-nuclear-deal-to-feed-data-centre-power-d.html</loc><lastmod>2026-10-08</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/conti-ransomware-developer-sentenced-to-four-years-in-the-united-states.html</loc><lastmod>2026-09-11</lastmod></url>
+  <url><loc>https://cyber.peterjaycox.com/wiki/incidents/cook-county-s-courts-and-alabama-s-pension-fund-go-offline-after-separate.html</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/coretura-pushes-a-software-defined-truck-operating-system-that-keeps-improving-v.html</loc><lastmod>2026-10-08</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/court-certifies-classes-in-meta-pixel-healthcare-data-privacy-litigation.html</loc><lastmod>2026-11-15</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/court-records-show-how-a-crime-ring-used-staples-help-desk-to-mint-us-5m-in.html</loc><lastmod>2026-10-20</lastmod></url>
@@ -644,6 +652,7 @@
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/google-play-early-access-abused-to-push-thousands-of-deceptive-apps.html</loc><lastmod>2026-09-10</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/google-s-gemini-broke-into-a-real-company-s-systems-after-an-evaluation-domain-m.html</loc><lastmod>2026-09-19</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/greatness-phaas-adds-device-code-phishing-to-bypass-mfa-and-steal-tokens.html</loc><lastmod>2026-08-30</lastmod></url>
+  <url><loc>https://cyber.peterjaycox.com/wiki/incidents/greece-s-cyber-chief-points-to-a-known-chinese-group-for-intrusions-at-the.html</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/grindr-to-pay-26-million-to-settle-uk-claims-over-hiv-status-data-sharing.html</loc><lastmod>2026-09-09</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/group-ib-fraudsters-used-a-fintech-s-open-banking-link-flow-as-a-free-stolen.html</loc><lastmod>2026-10-20</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/gtg-10007-changsha-exploit-foundry-agentic-vulnerability-research.html</loc><lastmod>2026-09-10</lastmod></url>
@@ -975,6 +984,7 @@
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/researchers-broke-out-of-the-openai-codex-sandbox-two-ways-one-of-them-from-its-.html</loc><lastmod>2026-09-20</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/researchers-found-19-of-21-major-automakers-collect-and-broadly-share-personally.html</loc><lastmod>2026-10-03</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/researchers-report-84-flaws-in-4g-and-5g-cores-including-session-hijacking.html</loc><lastmod>2026-08-17</lastmod></url>
+  <url><loc>https://cyber.peterjaycox.com/wiki/incidents/researchers-trace-737-793-stolen-payment-cards-to-a-server-run-with-ai-attack.html</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/researchers-use-claude-to-port-pre-auth-rce-exploit-between-wago-plcs.html</loc><lastmod>2026-09-02</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/researchers-used-claude-opus-5-to-chain-a-forum-bug-and-an-sso-weakness-into-ope.html</loc><lastmod>2026-09-19</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/resource-center-of-dallas-notifies-12-500-patients-about-cyber-incident.html</loc><lastmod>2026-09-06</lastmod></url>
@@ -1053,6 +1063,7 @@
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/springfield-massachusetts-schools-began-reimaging-thousands-of-laptops-as-part-o.html</loc><lastmod>2026-10-03</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/springfield-massachusetts-schools-confirm-hackers-published-student-and-staff-da.html</loc><lastmod>2026-09-18</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/springfield-public-schools-confirms-social-security-numbers-dating-back-decades-.html</loc><lastmod>2026-10-10</lastmod></url>
+  <url><loc>https://cyber.peterjaycox.com/wiki/incidents/spyware-from-a-previously-unknown-italian-vendor-sat-on-apple-s-app-store-for.html</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/ssd-secure-disclosure-releases-public-exploit-for-unpatched-vbulletin-rce-flaw-c.html</loc><lastmod>2026-09-18</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/star-blizzard-moved-from-targeted-phishing-to-volume-campaigns-using-fake-event-.html</loc><lastmod>2026-09-29</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/state-department-imposes-visa-restrictions-on-foreign-cyber-scammers.html</loc><lastmod>2026-08-17</lastmod></url>
@@ -1131,6 +1142,7 @@
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/trump-signs-memo-authorising-private-sector-offensive-operations-against-foreign.html</loc><lastmod>2026-08-30</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/tsmc-confirms-employee-data-breach-linked-to-cloud-provider-threat-actor.html</loc><lastmod>2026-11-16</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/turner-construction-discloses-breach-of-salaries-bank-accounts-and-ssns.html</loc><lastmod>2026-08-21</lastmod></url>
+  <url><loc>https://cyber.peterjaycox.com/wiki/incidents/turnitin-confirms-seven-weeks-of-access-to-its-integrity-platforms-but-says.html</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/twitch-enhanced-viewer-jeetbot-extension-exposes-oauth-tokens-of-30-000-users.html</loc><lastmod>2026-09-14</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/two-bipartisan-bills-introduced-as-us-backlash-to-automatic-licence-plate-recogn.html</loc><lastmod>2026-10-05</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/two-critical-wasmtime-flaws-let-a-malicious-webassembly-module-escape-its.html</loc><lastmod>2026-10-26</lastmod></url>
@@ -1155,6 +1167,7 @@
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/uk-signals-continuity-on-cyber-policy-minister-reappointed-despite-ministry-scra.html</loc><lastmod>2026-08-17</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/uk-us-and-dutch-agencies-expose-chosen-brick-iranian-spyware-built-to-map-target.html</loc><lastmod>2026-09-18</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/uk-watchdog-finds-police-data-repeatedly-breached-through-third-party-suppliers.html</loc><lastmod>2026-10-27</lastmod></url>
+  <url><loc>https://cyber.peterjaycox.com/wiki/incidents/ukraine-arrests-four-alleged-members-of-a-ransomware-operation-that-extorted.html</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/ukraine-s-cert-ua-warns-that-attackers-are-taking-control-of-dahua-cameras.html</loc><lastmod>2026-10-26</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/ukraine-s-largest-grocery-chain-atb-confirmed-a-cyberattack-as-a-group-threatens.html</loc><lastmod>2026-10-05</lastmod></url>
   <url><loc>https://cyber.peterjaycox.com/wiki/incidents/ukraine-says-cyberattack-hit-russian-e-commerce-giant-wildberries-amid-drone-str.html</loc><lastmod>2026-08-30</lastmod></url>
