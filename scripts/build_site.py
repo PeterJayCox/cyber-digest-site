@@ -292,6 +292,13 @@ def _nav_reports_children():
     if _NAV_REPORTS_CACHE is not None:
         return _NAV_REPORTS_CACHE
     _NAV_REPORTS_CACHE = [
+        # "Latest" is the redirect stub (/latest/), not a page of its own: it
+        # resolves to whichever daily edition is newest. First in the group
+        # because it is the entry most readers actually want, and it costs no
+        # extra width at the top level — see the measured breakpoint note in
+        # site.css (a 7th -> 8th top-level item would push the row past the
+        # 990px mobile cutover and wrap).
+        ("latest/", "Latest edition", "🆕", "Jump straight to the newest daily digest."),
         ("daily/", "Daily", "🗓️", "Daily digests, newest first, grouped by month."),
         ("monthly/index.html", "Monthly", "📅", "Monthly editions with sector and threat breakdowns."),
         ("reports/index.html", "Sector reviews", "📄",
@@ -308,7 +315,7 @@ NAV_ITEMS = [
     # sections, so a daily/monthly/report page still shows its parent active.
     {"group": "reports", "href": "reports/index.html", "label": "Reports", "icon": "📑",
      "children": _nav_reports_children,
-     "prefixes": ("daily/", "monthly/", "reports/")},
+     "prefixes": ("daily/", "monthly/", "reports/", "latest/")},
     {"href": "wiki/index.html",     "label": "Wiki",       "icon": "🧠"},
     # Flashcards is a child of Tools, not a top-level item (user decision
     # 2026-09-18) — its URL is unchanged; `prefixes` keeps the trigger lit on it.
@@ -585,6 +592,7 @@ def foot():
 <div class="footer">
   <div class="links">
     <a href="https://cyber.peterjaycox.com/index.html">Home</a>
+    <a href="https://cyber.peterjaycox.com/latest/">Latest edition</a>
     <a href="https://cyber.peterjaycox.com/stories.html">Story DB</a>
     <!-- Daily + Monthly are dropped from the footer to mirror the toolbar, where
          both now live inside the Reports group (user decision 2026-09-18). -->
