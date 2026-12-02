@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="en" data-theme="dark"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Latest Cyber Digest</title>
+<noscript><meta http-equiv="refresh" content="0; url=daily/2026-12-03.html"></noscript>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.loc{position:fixed;inset:0;display:grid;place-items:center;padding:24px;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;text-align:center}
+.loc h1{font-size:19px;font-weight:700;margin:0 0 8px}
+.loc p{font-size:13.5px;color:var(--text-secondary);margin:0 0 16px}
+.loc .sp{width:26px;height:26px;margin:0 auto 18px;border-radius:50%;border:2px solid var(--border);border-top-color:var(--accent);animation:spin .8s linear infinite}
+.loc a{color:var(--accent);font-weight:600;font-size:13.5px}
+.loc .arch{display:block;margin-top:12px;font-weight:500;color:var(--text-dim)}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+<script>
+(function(){
+  var BAKED="2026-12-03", BASE="daily/", done=false;
+  function go(d){
+    // shape check only (YYYY-MM-DD) — no regex, and nothing that could carry a
+    // user-controlled path segment into the redirect target
+    if(!(d&&d.length===10&&d.charAt(4)==="-"&&d.charAt(7)==="-")){d=BAKED;}
+    location.replace(BASE+d+".html");
+  }
+  // Baked date is correct as of this build; data/latest.json overrides it if a
+  // newer edition has been published since (or if this page came from cache).
+  var timer=setTimeout(function(){ if(!done){done=true;go(BAKED);} },1400);
+  function settle(d){ if(done)return; done=true; clearTimeout(timer); go(d); }
+  try{
+    fetch("data/latest.json",{cache:"no-store"})
+      .then(function(r){ return r.ok?r.json():null; })
+      .then(function(j){ settle((j&&j.date&&j.date>BAKED)?j.date:BAKED); })
+      .catch(function(){ settle(BAKED); });
+  }catch(e){ settle(BAKED); }
+})();
+</script></head><body>
+<div class="loc"><div><div class="sp"></div>
+<h1>Opening the latest edition</h1>
+<p>3 December 2026</p>
+<a href="daily/2026-12-03.html">Continue to 3 December 2026 &rarr;</a>
+<a class="arch" href="daily/index.html">All daily editions</a>
+</div></div>
+</body></html>

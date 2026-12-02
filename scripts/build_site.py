@@ -2534,6 +2534,89 @@ def build_daily(days):
     GEN_CSS["daily"] = css_extra
     open(os.path.join(DOCS,"daily","index.html"),"w",encoding="utf-8").write(html)
 
+
+# ---------------- /latest — stable pointer to the newest edition ----------------
+_LATEST_BODY = '''<!DOCTYPE html><html lang="en" data-theme="dark"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Latest Cyber Digest</title>
+<noscript><meta http-equiv="refresh" content="0; url=__PREFIX__daily/__LATEST__.html"></noscript>
+<link rel="icon" type="image/png" sizes="32x32" href="__PREFIX__assets/img/favicon-32.png">
+<link rel="stylesheet" href="__PREFIX__assets/site.css">
+<style>
+.loc{position:fixed;inset:0;display:grid;place-items:center;padding:24px;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;text-align:center}
+.loc h1{font-size:19px;font-weight:700;margin:0 0 8px}
+.loc p{font-size:13.5px;color:var(--text-secondary);margin:0 0 16px}
+.loc .sp{width:26px;height:26px;margin:0 auto 18px;border-radius:50%;border:2px solid var(--border);border-top-color:var(--accent);animation:spin .8s linear infinite}
+.loc a{color:var(--accent);font-weight:600;font-size:13.5px}
+.loc .arch{display:block;margin-top:12px;font-weight:500;color:var(--text-dim)}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+<script>
+(function(){
+  var BAKED="__LATEST__", BASE="__PREFIX__daily/", done=false;
+  function go(d){
+    // shape check only (YYYY-MM-DD) — no regex, and nothing that could carry a
+    // user-controlled path segment into the redirect target
+    if(!(d&&d.length===10&&d.charAt(4)==="-"&&d.charAt(7)==="-")){d=BAKED;}
+    location.replace(BASE+d+".html");
+  }
+  // Baked date is correct as of this build; data/latest.json overrides it if a
+  // newer edition has been published since (or if this page came from cache).
+  var timer=setTimeout(function(){ if(!done){done=true;go(BAKED);} },1400);
+  function settle(d){ if(done)return; done=true; clearTimeout(timer); go(d); }
+  try{
+    fetch("__PREFIX__data/latest.json",{cache:"no-store"})
+      .then(function(r){ return r.ok?r.json():null; })
+      .then(function(j){ settle((j&&j.date&&j.date>BAKED)?j.date:BAKED); })
+      .catch(function(){ settle(BAKED); });
+  }catch(e){ settle(BAKED); }
+})();
+</script></head><body>
+<div class="loc"><div><div class="sp"></div>
+<h1>Opening the latest edition</h1>
+<p>__LATEST_LABEL__</p>
+<a href="__PREFIX__daily/__LATEST__.html">Continue to __LATEST_LABEL__ &rarr;</a>
+<a class="arch" href="__PREFIX__daily/index.html">All daily editions</a>
+</div></div>
+</body></html>'''
+
+
+def build_latest(days):
+    """Emit /latest/ and /latest.html — a permanent entry point that lands on
+    whichever daily edition is newest.
+
+    GitHub Pages has no server-side redirects, so this is a client-side hop with
+    two layers:
+      1. fetch data/latest.json — one date string rewritten every build. Correct
+         even when the page itself is served from cache, and if only the JSON
+         was refreshed since this build.
+      2. the same date baked into the markup for the no-fetch case (JS off,
+         fetch blocked, offline): a <noscript> meta refresh plus a visible link.
+    The date comes from `days`, never the clock, so a no-op rebuild stays
+    byte-identical. noindex: a redirect stub has no content of its own and would
+    otherwise compete in search with the edition it points at.
+    """
+    if not days:
+        return
+    latest = days[0][0]                      # days is newest-first (build_index)
+    label = datetime.strptime(latest,"%Y-%m-%d").strftime("%-d %B %Y")
+    os.makedirs(os.path.join(DOCS,"data"),exist_ok=True)
+    with open(os.path.join(DOCS,"data","latest.json"),"w",encoding="utf-8") as f:
+        json.dump({"date":latest,"url":f"{SITE_BASE}/daily/{latest}.html"},
+                  f,separators=(",",":"))
+        f.write("\n")
+    # /latest/ (dir index) and /latest.html (root file) resolve to the same page;
+    # each needs its own relative prefix.
+    os.makedirs(os.path.join(DOCS,"latest"),exist_ok=True)
+    for path,prefix in ((os.path.join(DOCS,"latest","index.html"),"../"),
+                        (os.path.join(DOCS,"latest.html"),"")):
+        page=(_LATEST_BODY.replace("__PREFIX__",prefix)
+                          .replace("__LATEST_LABEL__",label)
+                          .replace("__LATEST__",latest))
+        open(path,"w",encoding="utf-8").write(page)
+
+
 def build_monthly(months, stories):
     os.makedirs(os.path.join(DOCS,"monthly"),exist_ok=True)
     monthly_src=os.path.join(VAULT,"Cyber Digest","Monthly")
@@ -4054,6 +4137,7 @@ def main():
     days,months=build_index(stories)
     build_stories(stories)
     build_daily(days)
+    build_latest(days)
     build_monthly(months, stories)
     build_methodology()
     build_reports(reports)
