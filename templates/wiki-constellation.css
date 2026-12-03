@@ -168,3 +168,7 @@
 .wx .mk{position:fixed;right:14px;bottom:14px;z-index:70;font:600 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);background:var(--surface);border:1px solid var(--border2);padding:7px 11px;border-radius:999px}
 @media (max-width:1080px){  .wx .mapgrid,.wx .agrid{grid-template-columns:minmax(0,1fr)}
   .wx .rail{position:static}}
+
+/* `hidden` must beat display:block above — otherwise the "Show N more" button
+   renders on any list shorter than one page, with a negative count. */
+.wx .more[hidden]{display:none}

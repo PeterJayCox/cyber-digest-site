@@ -235,8 +235,10 @@ function route(){
   const c = h.match(/^#\/c\/(\w+)$/);
   const t = h.match(/^#\/t\/(.+)$/);
   const q = h.match(/^#\/q\/(.*)$/);
+  const d = h.match(/^#\/d$/);
   closeResults();
   if (m)            { showPage(m[1]); return; }
+  if (d)            { showList({tier:'dossier'}); return; }
   if (c)            { showList({kind:c[1]}); return; }
   if (t)            { showList({tag:t[1]}); return; }
   if (q)            { showList({raw:q[1]}); return; }
@@ -254,9 +256,14 @@ function showHome(){
 }
 
 /* ---------------- list ---------------- */
-function showList({kind, tag, raw, sector}){
+function showList({kind, tag, raw, sector, tier}){
   let items, title, kick, sub;
-  if (kind){
+  if (tier){
+    items = D.items.filter(p => p.tier === tier);
+    title = tier === 'dossier' ? 'Dossiers' : 'Briefings';
+    kick = '// depth';
+    sub = `${items.length} page${items.length === 1 ? '' : 's'} backed by a full-length briefing — long-form treatment, cited sources, published separately.`;
+  } else if (kind){
     items = D.items.filter(p => p.k === kind);
     title = KINDPL[kind] || kind; kick = '// family'; sub = `${D.counts[kind]} pages filed under this family.`;
   } else if (tag){
@@ -599,7 +606,16 @@ function drawGraph(){
 function renderFams(){
   el('famTitle').textContent = 'Families';
   el('famCount').textContent = D.total;
-  el('famList').innerHTML = FAM.map(f => `
+  // Depth tier row: the only filter that answers "what here is worth reading
+  // properly", as opposed to "what here matches a keyword".
+  const dz = (D.tiers && D.tiers.dossier) || 0;
+  const drow = dz ? `
+    <div class="hit" data-tier="dossier" style="cursor:pointer">
+      <span class="dotnode" style="width:8px;height:8px;border-radius:50%;background:var(--accent)"></span>
+      <a href="#/d">Dossiers</a>
+      <span class="m">${dz}</span>
+    </div>` : '';
+  el('famList').innerHTML = drow + FAM.map(f => `
     <div class="hit" data-kind="${f}" style="cursor:pointer">
       <span class="dotnode" style="width:8px;height:8px;border-radius:50%;background:${COL[f]}"></span>
       <a href="#/c/${f}">${KINDPL[f]}</a>
@@ -607,6 +623,8 @@ function renderFams(){
     </div>`).join('');
   el('famList').querySelectorAll('[data-kind]').forEach(r =>
     r.addEventListener('click', () => go('#/c/' + r.dataset.kind)));
+  el('famList').querySelectorAll('[data-tier]').forEach(r =>
+    r.addEventListener('click', () => go('#/d')));
 }
 
 function renderTags(){

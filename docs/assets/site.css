@@ -759,6 +759,10 @@ a.actorpill:hover{border-color:currentColor}
 @media (max-width:1080px){  .wx .mapgrid,.wx .agrid{grid-template-columns:minmax(0,1fr)}
   .wx .rail{position:static}}
 
+/* `hidden` must beat display:block above — otherwise the "Show N more" button
+   renders on any list shorter than one page, with a negative count. */
+.wx .more[hidden]{display:none}
+
 /* Non-JS fallback list on the wiki browse page (see build_wiki_constellation_index) */
 .wx-noscript{margin:34px 0}
 .wx-noscript h2{font-size:20px;margin-bottom:8px}
