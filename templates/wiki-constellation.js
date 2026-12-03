@@ -157,6 +157,7 @@ function drawList(){
           <span class="k k-${p.k}">${KIND[p.k]}</span>
           ${p.tags.slice(0,4).map(t => `<span class="chip" data-tag="${esc(t)}">${esc(t)}</span>`).join('')}
           ${p.au ? '<span class="chip" style="color:#a5f3fc;border-color:rgba(0,180,216,.4)">AU</span>' : ''}
+          ${p.tier === 'dossier' ? '<span class="chip" style="color:#06121a;background:var(--accent);border-color:var(--accent);font-weight:700">dossier</span>' : ''}
         </div>
       </div>
       <div class="rt">
@@ -197,6 +198,7 @@ function showPage(slug){
           ${p.tags.slice(0,6).map(t => `<a class="chip" href="#/t/${encodeURIComponent(t)}">#${esc(t)}</a>`).join('')}
           ${p.au ? '<span class="chip" style="color:#a5f3fc;border-color:rgba(0,180,216,.4)">Australian impact</span>' : ''}
           ${p.severity ? `<span class="chip p-${esc(p.severity)}">${esc(p.severity)}</span>` : ''}
+          ${p.tier === 'dossier' ? '<span class="chip" style="color:#06121a;background:var(--accent);border-color:var(--accent);font-weight:700">dossier</span>' : ''}
         </div>
         <div class="body" id="body"><p style="color:var(--dim)">Loading the full entry…</p></div>
         <div id="srcblock"></div>

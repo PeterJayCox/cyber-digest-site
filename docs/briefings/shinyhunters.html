@@ -1,0 +1,1656 @@
+<!DOCTYPE html><html lang="en" data-theme="dark"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+(function(){var d=document.documentElement;
+function sys(){try{return (window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}catch(e){return 'dark';}}
+function saved(){try{var s=localStorage.getItem('cd-theme2');return (s==='light'||s==='dark')?s:null;}catch(e){return null;}}
+function mode(){return saved()||'auto';}
+function save(m){try{if(m==='auto'){localStorage.removeItem('cd-theme2');}else{localStorage.setItem('cd-theme2',m);}}catch(e){}}
+function label(m){var b=document.querySelector('.theme-toggle');if(!b){return;}
+var t={auto:'Appearance: auto — follows your system ('+sys()+'). Click to cycle auto → light → dark.',
+light:'Appearance: light (pinned). Shift-click to follow your system again.',
+dark:'Appearance: dark (pinned). Shift-click to follow your system again.'}[m];
+if(t){b.setAttribute('title',t);b.setAttribute('aria-label',t);}}
+function apply(){var m=mode();d.setAttribute('data-theme',m==='auto'?sys():m);d.setAttribute('data-theme-mode',m);label(m);}
+/* Cycle visits all three states, always flipping away from what is on screen
+   first: auto -> a pin (the opposite of the current look) -> the other pin ->
+   auto. shiftKey jumps straight back to auto. */
+function cycle(ev){var m=mode();
+if(ev&&ev.shiftKey){save('auto');}
+else if(m==='auto'){save(sys()==='dark'?'light':'dark');}
+else if(m===sys()){save('auto');}
+else{save(m==='light'?'dark':'light');}
+apply();}
+function followSystem(){if(!saved()){apply();}}
+try{localStorage.removeItem('cd-theme');}catch(e){}
+window.__cdSysTheme=sys;
+window.__cdTheme={cycle:cycle,apply:apply,mode:mode,setAuto:function(){save('auto');apply();}};
+apply();
+try{var mq=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)');
+if(mq&&mq.addEventListener){mq.addEventListener('change',followSystem);}}catch(e){}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',apply);}
+})();
+</script>
+<title>ShinyHunters — threat actor dossier</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+<link rel="icon" type="image/x-icon" href="../assets/img/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Cyber Digest" href="https://cyber.peterjaycox.com/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="Cyber Digest — Monthly Editions" href="https://cyber.peterjaycox.com/feed-monthly.xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ShinyHunters — threat actor dossier">
+<meta property="og:description" content="Curated sector-by-sector roundup of global cybersecurity developments with source-reliability indexing, AU/NZ context, and searchable knowledge base.">
+<meta property="og:url" content="https://cyber.peterjaycox.com/">
+<meta property="og:image" content="https://cyber.peterjaycox.com/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"Cyber Digest","alternateName":"Cyber Digest — public site","url":"https://cyber.peterjaycox.com/","description":"Curated, source-rated roundup of global cybersecurity developments with AU/NZ context.","inLanguage":"en-AU","publisher":{"@type":"Organization","name":"Cyber Digest","url":"https://cyber.peterjaycox.com/"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://cyber.peterjaycox.com/stories.html?q={search_term_string}"},"query-input":"required name=search_term_string"}}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css?v=4908038d5e"><style>/* Dossier stylesheet — generated from the approved ShinyHunters prototype.
+   Class names are namespaced d-* so nothing collides with site.css, and the
+   colour variables re-point at site tokens so light/dark come for free. */
+
+:root{
+  --d-bg:#0a0d12; --d-bg2:#0c1118; --d-panel:#111721; --d-panel2:#0e141c;
+  --d-line:#1d2734; --d-line2:#2a3849;
+  --d-text:#dde5ef; --d-muted:#8a9bb0; --d-dim:#64748b;
+  --d-amber:#e0a94a; --d-amber-dim:#8a6a2e;
+  --d-teal:#52c7bd; --d-red:#d95c5c; --d-violet:#9b8cd8;
+  --d-serif:"Fraunces",ui-serif,Georgia,"Times New Roman",serif;
+  --d-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --d-sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --d-maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{
+  margin:0;background:var(--d-bg);color:var(--d-text);
+  font-family:var(--d-sans);font-size:16.5px;line-height:1.68;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(900px 500px at 78% -8%, rgba(224,169,74,.07), transparent 60%),
+    radial-gradient(700px 420px at 8% 6%, rgba(82,199,189,.05), transparent 62%);
+  background-repeat:no-repeat;
+}
+::selection{background:rgba(224,169,74,.28);color:var(--d-head)}
+
+/* ---------- shell ---------- */
+.d-shell{max-width:var(--d-maxw);margin:0 auto;padding:0 26px;display:grid;grid-template-columns:1fr;gap:0}
+@media(min-width:1080px){
+  .d-shell{grid-template-columns:206px minmax(0,1fr);column-gap:52px}
+}
+@media(min-width:1080px){
+}
+main{min-width:0;padding-bottom:90px}
+
+/* ---------- hero ---------- */
+.d-hero{position:relative;padding:64px 0 34px;border-bottom:1px solid var(--d-line);overflow:hidden}
+.d-hero svg.d-field{position:absolute;inset:0;width:100%;height:100%;opacity:.5;pointer-events:none}
+.d-hero .d-inner{position:relative}
+.d-eyebrow{font-family:var(--d-mono);font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--d-amber);margin-bottom:22px}
+h1{font-family:var(--d-serif);font-weight:300;font-size:clamp(48px,8.2vw,92px);line-height:.94;letter-spacing:-.03em;margin:0 0 6px;color:var(--d-head)}
+h1 em{font-style:normal;color:var(--d-amber)}
+.d-dek{font-family:var(--d-serif);font-weight:300;font-size:clamp(19px,2.4vw,25px);line-height:1.35;color:var(--d-muted);max-width:36ch;margin:16px 0 0}
+.d-metaline{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:30px;font-family:var(--d-mono);font-size:11px;letter-spacing:.09em;color:var(--d-dim);text-transform:uppercase}
+.d-metaline b{color:var(--d-text);font-weight:500}
+
+/* ---------- kpi strip ---------- */
+.d-kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--d-line);border:1px solid var(--d-line);margin:34px 0 0}
+@media(min-width:720px){.d-kpis{grid-template-columns:repeat(4,1fr)}}
+.d-kpi{background:var(--d-panel2);padding:18px 16px}
+.d-kpi .d-n{font-family:var(--d-serif);font-size:clamp(26px,3.4vw,34px);font-weight:500;color:var(--d-amber);line-height:1;letter-spacing:-.02em}
+.d-kpi .d-l{font-family:var(--d-mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--d-dim);margin-top:9px;line-height:1.5}
+
+/* ---------- sections ---------- */
+section{padding:54px 0 8px;border-top:1px solid var(--d-line)}
+section:first-of-type{border-top:0}
+.d-sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+.d-secnum{font-family:var(--d-mono);font-size:11px;color:var(--d-amber);letter-spacing:.14em;padding-top:6px}
+h2{font-family:var(--d-serif);font-weight:300;font-size:clamp(27px,3.6vw,36px);line-height:1.14;letter-spacing:-.015em;margin:0;color:var(--d-head)}
+h3{font-family:var(--d-sans);font-weight:600;font-size:15px;letter-spacing:.01em;margin:32px 0 10px;color:var(--d-amber)}
+h4{font-family:var(--d-mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--d-muted);margin:24px 0 8px}
+p{margin:0 0 15px}
+.d-lead{font-size:18px;color:var(--d-muted);line-height:1.62}
+a{color:var(--d-teal);text-decoration:none;border-bottom:1px solid rgba(82,199,189,.28)}
+a:hover{color:#7ee0d7;border-bottom-color:var(--d-teal)}
+strong{color:var(--d-head);font-weight:600}
+ul,ol{margin:0 0 16px;padding-left:20px}
+li{margin-bottom:7px}
+li::marker{color:var(--d-amber-dim)}
+
+/* ---------- components ---------- */
+.d-chip{display:inline-block;font-family:var(--d-mono);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;padding:2.5px 7px;border:1px solid var(--d-line2);border-radius:2px;color:var(--d-muted);vertical-align:1px;white-space:nowrap}
+.d-chip.d-high{color:#8ee6a8;border-color:#2f5c3f;background:rgba(60,160,90,.09)}
+.d-chip.d-mod{color:var(--d-amber);border-color:var(--d-amber-dim);background:rgba(224,169,74,.08)}
+.d-chip.d-low{color:#e58c8c;border-color:#6b3535;background:rgba(217,92,92,.08)}
+
+.d-judge{list-style:none;padding:0;margin:22px 0 0;counter-reset:j}
+.d-judge li{counter-increment:j;position:relative;padding:15px 0 15px 46px;border-top:1px solid var(--d-line);margin:0}
+.d-judge li:last-child{border-bottom:1px solid var(--d-line)}
+.d-judge li::before{content:counter(j,decimal-leading-zero);position:absolute;left:0;top:16px;font-family:var(--d-mono);font-size:10.5px;color:var(--d-amber);letter-spacing:.1em}
+.d-judge .d-k{color:var(--d-head);font-weight:600}
+
+.d-panel{background:var(--d-panel);border:1px solid var(--d-line);padding:20px 22px;margin:22px 0}
+.d-panel.d-tight{padding:16px 18px}
+.d-panel h4{margin-top:0}
+.d-callout{border-left:2px solid var(--d-amber);background:linear-gradient(90deg,rgba(224,169,74,.07),rgba(224,169,74,0) 70%);padding:16px 20px;margin:22px 0}
+.d-callout.d-red{border-left-color:var(--d-red);background:linear-gradient(90deg,rgba(217,92,92,.08),rgba(217,92,92,0) 70%)}
+.d-callout .d-lbl{font-family:var(--d-mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--d-amber);margin-bottom:7px}
+.d-callout.d-red .d-lbl{color:var(--d-red)}
+.d-callout p:last-child{margin-bottom:0}
+
+table{width:100%;border-collapse:collapse;margin:20px 0;font-size:13.5px;line-height:1.5}
+th{font-family:var(--d-mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--d-dim);text-align:left;font-weight:500;padding:9px 11px;border-bottom:1px solid var(--d-line2);vertical-align:bottom}
+td{padding:10px 11px;border-bottom:1px solid var(--d-line);vertical-align:top;color:#c3cfdd}
+tr:hover td{background:rgba(255,255,255,.014)}
+td strong{color:var(--d-head)}
+.d-tbl-wrap{overflow-x:auto;margin:20px 0;border:1px solid var(--d-line)}
+.d-tbl-wrap table{margin:0;min-width:620px}
+.d-tbl-wrap th{background:var(--d-panel2)}
+.d-tbl-wrap td{padding:11px 12px}
+
+figure{margin:26px 0;border:1px solid var(--d-line);background:var(--d-panel2)}
+figure img{display:block;width:100%;height:auto;filter:saturate(.96)}
+figcaption{padding:12px 16px;font-size:12px;color:var(--d-muted);border-top:1px solid var(--d-line);line-height:1.55}
+figcaption b{font-family:var(--d-mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--d-amber);display:block;margin-bottom:5px;font-weight:500}
+
+.d-grid2{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:760px){.d-grid2{grid-template-columns:1fr 1fr}}
+
+.d-stat{background:var(--d-panel2);border:1px solid var(--d-line);padding:15px 16px}
+.d-stat .d-n{font-family:var(--d-serif);font-size:26px;color:var(--d-amber);line-height:1.05}
+.d-stat .d-l{font-family:var(--d-mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--d-dim);margin-top:7px}
+
+/* timeline */
+.d-tl{position:relative;margin:26px 0 10px;padding-left:0}
+.d-tl .d-era{font-family:var(--d-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--d-amber);margin:26px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--d-line)}
+.d-tl .d-row{display:grid;grid-template-columns:78px 1fr;gap:16px;padding:11px 0;border-bottom:1px solid rgba(29,39,52,.6)}
+.d-tl .d-row:last-child{border-bottom:0}
+.d-tl .d-d{font-family:var(--d-mono);font-size:11px;color:var(--d-amber);letter-spacing:.04em;padding-top:2px}
+.d-tl .d-c{font-size:14px;color:#c3cfdd;line-height:1.55}
+.d-tl .d-c b{color:var(--d-head)}
+
+/* lifecycle */
+.d-flow{margin:24px 0;display:grid;gap:1px;background:var(--d-line);border:1px solid var(--d-line)}
+.d-flow .d-step{background:var(--d-panel2);padding:14px 18px;display:grid;grid-template-columns:34px 1fr;gap:14px;align-items:start}
+.d-flow .d-step .d-i{font-family:var(--d-mono);font-size:10px;color:var(--d-amber);padding-top:3px;letter-spacing:.08em}
+.d-flow .d-step .d-t{font-weight:600;color:var(--d-head);font-size:14px;margin-bottom:3px}
+.d-flow .d-step .d-x{font-size:13px;color:var(--d-muted);line-height:1.5}
+
+footer{border-top:1px solid var(--d-line);margin-top:60px;padding:34px 0 60px;font-size:12.5px;color:var(--d-dim)}
+footer .d-row{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;font-family:var(--d-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+
+.d-srcs{list-style:none;padding:0;margin:18px 0;counter-reset:s var(--srcstart,0);font-size:13.5px}
+.d-srcs li{counter-increment:s;position:relative;padding:9px 0 9px 38px;border-bottom:1px solid rgba(29,39,52,.65);line-height:1.5}
+.d-srcs li::before{content:"[" counter(s) "]";position:absolute;left:0;top:9px;font-family:var(--d-mono);font-size:10px;color:var(--d-amber-dim)}
+.d-srcs .d-pub{color:var(--d-dim);font-size:11.5px}
+
+/* profile cards */
+.d-profile{border:1px solid var(--d-line);background:var(--d-panel2);margin:26px 0;position:relative}
+.d-profile .d-phead{padding:16px 20px 14px;border-bottom:1px solid var(--d-line);background:linear-gradient(90deg,rgba(224,169,74,.05),transparent 60%)}
+.d-profile .d-pname{font-family:var(--d-serif);font-size:23px;font-weight:500;color:var(--d-head);line-height:1.15;margin:0}
+.d-profile .d-palias{font-family:var(--d-mono);font-size:11px;letter-spacing:.06em;color:var(--d-amber);margin-top:6px}
+.d-profile .d-pmeta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:11px;font-family:var(--d-mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--d-dim)}
+.d-profile .d-pmeta b{color:var(--d-muted);font-weight:500}
+.d-profile .d-pbody{padding:16px 20px 6px}
+.d-profile .d-pbody p{font-size:14.5px;line-height:1.62}
+.d-profile .d-pbody p:last-child{margin-bottom:10px}
+.d-profile .d-plabel{font-family:var(--d-mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--d-dim);display:block;margin-bottom:4px}
+.d-profile.d-denied{border-left:2px solid var(--d-red)}
+.d-profile.d-admitted{border-left:2px solid var(--d-teal)}
+.d-profile.d-charged{border-left:2px solid var(--d-violet)}
+
+.d-keystat{display:inline-flex;align-items:center;gap:6px;font-family:var(--d-mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border:1px solid var(--d-line2);color:var(--d-muted)}
+.d-keystat.d-red{color:#e58c8c;border-color:#6b3535;background:rgba(217,92,92,.08)}
+.d-keystat.d-teal{color:#7ee0d7;border-color:#2a5a56;background:rgba(82,199,189,.08)}
+.d-keystat.d-amber{color:var(--d-amber);border-color:var(--d-amber-dim);background:rgba(224,169,74,.08)}
+
+/* photo gallery */
+.d-gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--d-line);border:1px solid var(--d-line);margin:26px 0}
+@media(min-width:700px){.d-gallery{grid-template-columns:repeat(3,1fr)}}
+.d-shot{background:var(--d-panel2);display:flex;flex-direction:column}
+.d-shot .d-frame{position:relative;background:#080b10;overflow:hidden}
+.d-shot img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center top;display:block;filter:grayscale(.12)}
+.d-shot .d-none{aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;
+  background:repeating-linear-gradient(135deg,#0d1219,#0d1219 9px,#0a0e14 9px,#0a0e14 18px)}
+.d-shot .d-none span{font-family:var(--d-mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--d-dim);line-height:1.9;border:1px solid var(--d-line2);padding:8px 10px;background:rgba(10,13,18,.75)}
+.d-shot .d-cap{padding:11px 13px 14px;border-top:1px solid var(--d-line)}
+.d-shot .d-nm{font-weight:600;color:var(--d-head);font-size:13.5px;line-height:1.25}
+.d-shot .d-rl{font-family:var(--d-mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--d-amber);margin-top:5px;line-height:1.5}
+.d-shot .d-cr{font-size:10.5px;color:var(--d-dim);margin-top:7px;line-height:1.45}
+
+@media print{
+  body{background:#fff !important;color:#111 !important;font-size:10.5pt;background-image:none !important}
+  .d-shell{display:block;max-width:none;padding:0}
+  main{padding-bottom:0}
+  section{page-break-inside:auto;border-top:1px solid #ccc;padding:24px 0 6px}
+  .d-hero{padding:0 0 20px !important;border-bottom:1px solid #ccc}
+  .d-hero svg.d-field{display:none !important}
+  h1 em{color:#000 !important}
+  .d-kpis{background:#bbb !important;border-color:#bbb !important}
+  .d-kpi{background:#fff !important}
+  h1,h2,h3,h4,strong,.d-profile .d-pname,.d-kpi .d-n,.d-stat .d-n,.d-tl .d-d,.d-tl .d-c b,.d-flow .d-step .d-t{color:#000 !important}
+  p,li,td,th,figcaption,.d-lead,.d-dek,.d-metaline,.d-metaline b,.d-profile .d-pbody p,
+  .d-profile .d-palias,.d-profile .d-pmeta,.d-profile .d-pmeta b,.d-callout p,.d-panel p,
+  .d-srcs li,.d-srcs .d-pub,.d-judge li,.d-judge .d-k,.d-kpi .d-l,.d-stat .d-l{color:#1a1a1a !important}
+  a{color:#000 !important;border:0 !important;text-decoration:none}
+  figure,.d-panel,.d-callout,.d-profile,.d-tbl-wrap,.d-flow,.d-flow .d-step,.d-kpi,.d-stat,.d-tl .d-row,
+  .d-profile .d-phead,figure figcaption,th{background:#fff !important;border-color:#bbb !important}
+  figure,.d-panel,.d-callout,.d-profile,.d-flow,.d-stat,.d-kpi{break-inside:avoid}
+  .d-callout,.d-profile.d-denied,.d-profile.d-admitted,.d-profile.d-charged{border-left:2px solid #555 !important}
+  .d-chip,.d-keystat{color:#333 !important}
+  .d-secnum{color:#8a6a2e !important}
+  .d-gallery{background:#bbb !important;border-color:#bbb !important}
+  .d-shot{background:#fff !important;border-color:#bbb !important}
+  .d-shot .d-nm{color:#000 !important}
+  .d-shot .d-rl,.d-shot .d-cr{color:#333 !important}
+  .d-shot .d-none{background:#f4f4f4 !important}
+  .d-shot .d-none span{color:#555 !important;border-color:#bbb !important;background:#fff !important}
+  svg{background:transparent !important}
+  figure svg{background:#0d131b !important}
+  footer{border-top:1px solid #ccc}
+}
+
+/* ===== site reconciliation: tokens, radii, type, figures ===== */
+:root{
+  --d-bg:var(--bg);
+  --d-bg2:var(--surface2,#0e1522);
+  --d-panel:var(--surface);
+  --d-panel2:var(--surface2,#0e1522);
+  --d-line:var(--border);
+  --d-line2:var(--border-light);
+  --d-text:var(--text);
+  --d-head:var(--text);
+  --d-muted:var(--text-secondary);
+  --d-dim:var(--text-muted);
+  --d-amber:var(--accent);
+  --d-amber-dim:color-mix(in srgb, var(--accent) 62%, transparent);
+  --d-teal:var(--tag-blue-text);
+  --d-red:var(--red);
+  --d-violet:var(--purple);
+  --d-serif:var(--font-body, Inter),-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --d-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --d-sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+body{
+  background-image:
+    radial-gradient(900px 500px at 78% -8%, rgba(0,180,216,.07), transparent 60%),
+    radial-gradient(700px 420px at 8% 6%, rgba(34,211,238,.05), transparent 62%);
+  font-size:16.5px;
+}
+::selection{background:rgba(0,180,216,.28);color:#fff}
+
+/* serif -> Inter: weights have to come up or the page reads as hairline */
+.d-hero h1,.dossier h1{font-weight:800;letter-spacing:-.028em;line-height:.98}
+.d-hero .d-dek{font-weight:400;font-size:clamp(17px,1.9vw,21px);line-height:1.5;color:var(--d-muted);max-width:52ch}
+.dossier h2{font-weight:700;letter-spacing:-.02em}
+.d-kpi .d-n,.d-stat .d-n{font-weight:700;letter-spacing:-.01em}
+.d-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;width:100%}
+.d-hero .d-inner{padding-bottom:0}
+.d-hero .d-kpis{margin:26px 0 0;width:auto}
+.d-profile .d-pname{font-weight:600}
+.d-dossier h1 em,.dossier h1 em{font-style:normal;color:var(--accent)}
+
+/* radii */
+.d-panel,.d-callout,.d-profile,.d-tbl-wrap,.d-gallery,.d-shot,.d-flow,.d-flow .d-step,
+.d-kpi,.d-stat,.d-judge li,.d-srcs li,figure,.d-hero .d-inner{border-radius:12px}
+.d-shot{border-radius:12px;overflow:hidden}
+.d-chip,.d-keystat,.d-tag{border-radius:999px}
+.d-hero .d-inner{border:1px solid var(--d-line);padding:clamp(26px,4vw,46px);background:var(--surface)}
+
+/* figures: recolour inline SVG presentation attributes to site tokens */
+svg [fill="#e0a94a"]{fill:var(--accent)}
+svg [fill="#52c7bd"]{fill:var(--tag-blue-text)}
+svg [fill="#d95c5c"]{fill:var(--red)}
+svg [fill="#8a6bb0"]{fill:var(--purple)}
+svg [fill="#111721"]{fill:var(--surface)}
+svg [fill="#0c1118"]{fill:var(--bg)}
+svg [fill="#dde5ef"]{fill:var(--text)}
+svg [fill="#c3cfdd"]{fill:var(--text-secondary)}
+svg [fill="#8a9bb0"]{fill:var(--text-muted)}
+svg [stroke="#e0a94a"]{stroke:var(--accent)}
+svg [stroke="#52c7bd"]{stroke:var(--tag-blue-text)}
+svg [stroke="#d95c5c"]{stroke:var(--red)}
+svg [stroke="#1d2734"]{stroke:var(--border-light)}
+svg [stroke="#2a3849"]{stroke:var(--border-light)}
+svg stop[stop-color="#e0a94a"]{stop-color:var(--accent)}
+svg stop[stop-color="#52c7bd"]{stop-color:var(--tag-blue-text)}
+
+/* the report's decorative hero field: keep, but soften for the site */
+.d-hero .d-field{opacity:.5}
+.d-hero{position:relative;padding:34px 0 8px}
+.d-hero .d-inner{position:relative}
+
+/* section rhythm */
+.dossier .d-section{border-top:1px solid var(--d-line)}
+.dossier .d-secnum{color:var(--accent)}
+
+/* TOC strip */
+.d-tocstrip{display:flex;flex-wrap:wrap;gap:7px;margin:22px 0 6px}
+.d-tocstrip a{font-family:var(--d-mono);font-size:10.5px;letter-spacing:.05em;text-decoration:none;
+  color:var(--text-secondary);background:var(--surface);border:1px solid var(--border);
+  padding:5px 11px;border-radius:999px;transition:all .14s}
+.d-tocstrip a:hover{color:var(--accent);border-color:var(--accent)}
+.d-tocstrip a b{color:var(--accent);font-weight:600;margin-right:5px}
+
+/* dossier flag */
+.d-flag{display:inline-flex;align-items:center;gap:8px;font-family:var(--d-mono);font-size:10px;
+  letter-spacing:.14em;text-transform:uppercase;color:#06121a;background:var(--accent);
+  padding:4px 11px;border-radius:4px;font-weight:700;margin-bottom:16px}
+
+@media print{.d-tocstrip{display:none}}
+
+/* phones: let wide tables wrap instead of forcing a horizontal scroll */
+.d-tbl-wrap{max-width:100%}
+.d-section,.d-hero{overflow-x:clip}
+@media (max-width:640px){
+  .d-tbl-wrap table{min-width:0;width:100%}
+  .d-tbl-wrap td,.d-tbl-wrap th{white-space:normal}
+  .d-kpis{grid-template-columns:repeat(2,1fr)!important}
+  .d-hero .d-inner{padding:22px 18px}
+}
+
+[data-theme="light"] .d-hero .d-inner{background:var(--surface)}
+[data-theme="light"] .d-shot .d-none{background:repeating-linear-gradient(135deg,#eef1f5,#eef1f5 9px,#e6ebf1 9px,#e6ebf1 18px)}
+[data-theme="light"] .d-shot .d-none span{background:rgba(255,255,255,.85)}
+[data-theme="light"] svg [fill="#dde5ef"]{fill:#0f172a}
+[data-theme="light"] svg [fill="#c3cfdd"]{fill:#334155}
+[data-theme="light"] svg [fill="#8a9bb0"]{fill:#475569}
+[data-theme="light"] .d-flag{color:#fff}
+[data-theme="light"] .d-chip{background:#f6f8fa;border-color:#cbd5e1;color:#334155}
+[data-theme="light"] .d-chip.d-high{color:#0f766e;border-color:#99f6e4;background:#f0fdfa}
+[data-theme="light"] .d-chip.d-moderate{color:#92400e;border-color:#fde68a;background:#fffbeb}
+[data-theme="light"] .d-chip.d-low{color:#9f1239;border-color:#fecdd3;background:#fff1f2}
+[data-theme="light"] .d-keystat{background:#f6f8fa;border-color:#cbd5e1;color:#334155}
+[data-theme="light"] .d-hero{background:none}
+</style>
+</head><body>
+<nav class="topnav"><div class="inner"><a class="brand" href="https://cyber.peterjaycox.com/index.html"><span class="brand-logo" aria-hidden="true"></span> Cyber&nbsp;Digest<small>public site</small></a><div class="navlinks"><a href="https://cyber.peterjaycox.com/index.html"><span class="t">🏠 Home</span></a><a href="https://cyber.peterjaycox.com/stories.html"><span class="t">📚 Story DB</span></a><a href="https://cyber.peterjaycox.com/globe.html"><span class="t">🌍 Globe</span></a><div class="navgrp active"><button type="button" class="navdrop" aria-haspopup="true" aria-expanded="false" aria-controls="cdnav-reports"><span class="t">📑 Reports</span><span class="caret" aria-hidden="true">▾</span></button><ul class="navmenu" id="cdnav-reports" hidden><li><a href="https://cyber.peterjaycox.com/latest/"><span class="t">🆕 Latest edition</span></a></li><li><a href="https://cyber.peterjaycox.com/daily/"><span class="t">🗓️ Daily</span></a></li><li><a href="https://cyber.peterjaycox.com/monthly/index.html"><span class="t">📅 Monthly</span></a></li><li><a href="https://cyber.peterjaycox.com/reports/index.html"><span class="t">📄 Sector reviews</span></a></li><li><a href="https://cyber.peterjaycox.com/briefings/index.html"><span class="t">🗂️ Briefings</span></a></li></ul></div><a href="https://cyber.peterjaycox.com/wiki/index.html"><span class="t">🧠 Wiki</span></a><div class="navgrp"><button type="button" class="navdrop" aria-haspopup="true" aria-expanded="false" aria-controls="cdnav-tools"><span class="t">🧰 Tools</span><span class="caret" aria-hidden="true">▾</span></button><ul class="navmenu" id="cdnav-tools" hidden><li><a href="https://cyber.peterjaycox.com/tools/cve-attack-matrix.html"><span class="t">🛰️ CVE × MITRE ATT&amp;CK / D3FEND matrix</span></a></li><li><a href="https://cyber.peterjaycox.com/flashcards.html"><span class="t">🗂️ Flashcards</span></a></li><li><a href="https://cyber.peterjaycox.com/tools/drafts/index.html"><span class="t">🧪 Drafts</span></a></li></ul></div><a href="https://peterjaycox.com"><span class="t">🏡 Hub</span></a></div><noscript><style>.navgrp{display:none!important}.navmob{display:block!important}</style></noscript><details class="navmob"><summary aria-label="Open site menu"><span aria-hidden="true">☰</span><span class="t">Menu</span></summary><div class="navmob-panel"><ul class="navmob-list"><li><a href="https://cyber.peterjaycox.com/index.html"><span class="t">🏠 Home</span></a></li><li><a href="https://cyber.peterjaycox.com/stories.html"><span class="t">📚 Story DB</span></a></li><li><a href="https://cyber.peterjaycox.com/globe.html"><span class="t">🌍 Globe</span></a></li><li><details class="navmob-grp"><summary class="active"><span class="t">📑 Reports</span></summary><ul><li><a href="https://cyber.peterjaycox.com/latest/"><span class="t">🆕 Latest edition</span></a></li><li><a href="https://cyber.peterjaycox.com/daily/"><span class="t">🗓️ Daily</span></a></li><li><a href="https://cyber.peterjaycox.com/monthly/index.html"><span class="t">📅 Monthly</span></a></li><li><a href="https://cyber.peterjaycox.com/reports/index.html"><span class="t">📄 Sector reviews</span></a></li><li><a href="https://cyber.peterjaycox.com/briefings/index.html"><span class="t">🗂️ Briefings</span></a></li></ul></details></li><li><a href="https://cyber.peterjaycox.com/wiki/index.html"><span class="t">🧠 Wiki</span></a></li><li><details class="navmob-grp"><summary class=""><span class="t">🧰 Tools</span></summary><ul><li><a href="https://cyber.peterjaycox.com/tools/cve-attack-matrix.html"><span class="t">🛰️ CVE × MITRE ATT&amp;CK / D3FEND matrix</span></a></li><li><a href="https://cyber.peterjaycox.com/flashcards.html"><span class="t">🗂️ Flashcards</span></a></li><li><a href="https://cyber.peterjaycox.com/tools/drafts/index.html"><span class="t">🧪 Drafts</span></a></li></ul></details></li><li><a href="https://peterjaycox.com"><span class="t">🏡 Hub</span></a></li></ul></div></details><div class="theme-toggle" role="button" tabindex="0" aria-label="Appearance" title="Appearance" onclick="window.__cdTheme.cycle(event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.__cdTheme.cycle(event)}"><span class="tt-auto" aria-hidden="true">🌗</span><span class="tt-light" aria-hidden="true">☀️</span><span class="tt-dark" aria-hidden="true">🌙</span></div></div></nav><main class="container">
+
+<header class="d-hero">
+  <svg class="d-field" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#e0a94a" stop-opacity="0.16"/>
+        <stop offset="100%" stop-color="#e0a94a" stop-opacity="0"/>
+      </linearGradient>
+      <radialGradient id="glow" cx="50%" cy="0%" r="70%">
+        <stop offset="0%" stop-color="#e0a94a" stop-opacity="0.20"/>
+        <stop offset="100%" stop-color="#e0a94a" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect width="1200" height="420" fill="url(#glow)"/>
+    <g stroke="#1d2734" stroke-width="0.6" opacity="0.55">
+      <path d="M0 90 H1200 M0 150 H1200 M0 210 H1200 M0 270 H1200 M0 330 H1200 M0 390 H1200"/>
+      <path d="M100 0 V420 M220 0 V420 M340 0 V420 M460 0 V420 M580 0 V420 M700 0 V420 M820 0 V420 M940 0 V420 M1060 0 V420"/>
+    </g>
+    <path d="M600 0 L760 420 L440 420 Z" fill="url(#cone)"/>
+    <g fill="#52c7bd" opacity="0.5">
+      <circle cx="176" cy="128" r="1.7"/><circle cx="318" cy="286" r="1.4"/><circle cx="902" cy="182" r="1.8"/>
+      <circle cx="1032" cy="316" r="1.3"/><circle cx="742" cy="88" r="1.2"/><circle cx="482" cy="352" r="1.5"/>
+    </g>
+    <g fill="#e0a94a" opacity="0.45">
+      <circle cx="600" cy="46" r="2.1"/><circle cx="96" cy="330" r="1.6"/><circle cx="1120" cy="96" r="1.5"/>
+    </g>
+  </svg>
+  <div class="d-inner">
+    <span class="d-flag">Dossier · full assessment</span><div class="d-eyebrow">Threat Actor Briefing · 28 November 2026</div>
+    <h1>Shiny<em>Hunters</em></h1>
+    <p class="d-dek">A data-theft and extortion brand that has outlived three arrest waves — and rebuilt itself around identity, SaaS platforms and the people who hold the keys.</p>
+    <div class="d-metaline">
+      <span>Actor type <b>Financially motivated cybercrime</b></span>
+      <span>State sponsor <b>None assessed</b></span>
+      <span>Tracking <b>MITRE G1057</b></span>
+      <span>Status <b>Active · re-branded</b></span>
+    </div>
+    <div class="d-kpis">
+      <div class="d-kpi"><div class="d-n">140+</div><div class="d-l">Organisations breached since 2025 — FBI, Sept 2026</div></div>
+      <div class="d-kpi"><div class="d-n">US$70m+</div><div class="d-l">Extortion payments attributed by the FBI</div></div>
+      <div class="d-kpi"><div class="d-n">1.5bn</div><div class="d-l">Salesforce records claimed from Drift OAuth theft</div></div>
+      <div class="d-kpi"><div class="d-n">3</div><div class="d-l">Arrest waves survived since 2022</div></div>
+    </div>
+  </div>
+</header>
+<div class="d-tocstrip"><a href="#bluf"><b>01</b>Key judgements</a><a href="#profile"><b>02</b>Actor profile</a><a href="#evolution"><b>03</b>Origin and evolution</a><a href="#structure"><b>04</b>Structure and attribution</a><a href="#tradecraft"><b>05</b>Tradecraft</a><a href="#attack"><b>06</b>MITRE ATT&amp;CK mapping</a><a href="#campaigns"><b>07</b>Campaign ledger</a><a href="#scale"><b>08</b>Scale and impact</a><a href="#disruption"><b>09</b>Disruption and law enforcement</a><a href="#people"><b>10</b>The arrested: individual profiles</a><a href="#lapsus"><b>11</b>LAPSUS$ and the talent pipeline</a><a href="#status"><b>12</b>Current status — November 2026</a><a href="#outlook"><b>13</b>Outlook to end-2027</a><a href="#australia"><b>14</b>Implications for Australian organisations</a><a href="#defence"><b>15</b>Defensive posture</a><a href="#detection"><b>16</b>Detection opportunities</a><a href="#gaps"><b>17</b>Intelligence gaps</a><a href="#sources"><b>18</b>Sources</a></div>
+
+<section id="bluf">
+  <div class="d-sechead"><div class="d-secnum">01</div><h2>Key judgements</h2></div>
+  <p class="d-lead">ShinyHunters is best understood as a <strong>monetisation brand</strong> rather than a fixed organisation. The name is used by several distinct intrusion clusters and by actors who may never have met. Judgements about "what ShinyHunters did" should therefore be decomposed into three separate questions: who gained access, who took the data, and who ran the extortion.</p>
+
+  <ol class="d-judge">
+    <li><span class="d-k">The brand is the capability, not the crew.</span> ShinyHunters operates as a shared identity under which multiple clusters intrude, exfiltrate and extort. Google tracks at least five distinct clusters behind 2025–2026 activity, and MITRE's group entry carries two associated labels. This modularity — social engineers for access, specialists for collection, a branded extortion arm for pressure — explains why arrests have repeatedly removed individuals without degrading tempo. <span class="d-chip d-high">High confidence</span></li>
+    <li><span class="d-k">The centre of gravity has moved from data theft to identity compromise.</span> Since mid-2025 the group's access model has been voice phishing into single sign-on, then abuse of OAuth consent and integration tokens to reach SaaS data directly. The actor rarely needs malware; it needs a helpdesk that will believe a caller and an authorisation prompt that a user will approve. <span class="d-chip d-high">High confidence</span></li>
+    <li><span class="d-k">The platform multiplier is the strategic innovation.</span> By targeting shared platforms — Salesforce tenants, the Canvas LMS, Oracle PeopleSoft — one weakness yields hundreds or thousands of victims. The actor is not attacking the hardest target; it is attacking the target whose compromise is inherited by everyone downstream. <span class="d-chip d-high">High confidence</span></li>
+    <li><span class="d-k">2026 marked a genuine capability step-change into exploitation.</span> The May–June 2026 PeopleSoft campaign used CVE-2026-35273 as a zero-day against more than 100 organisations, 68 per cent of them in higher education. That is a different skill set from vishing, and it broadens the addressable target set to any organisation running unpatched enterprise software. <span class="d-chip d-mod">Moderate confidence</span></li>
+    <li><span class="d-k">Arrests produce a dip, not a discontinuity.</span> The September–October 2026 arrests coincided with a measurable fall in new phishing-domain registrations and the disappearance of the leak site for roughly eight weeks. Activity resumed in November under new branding with consistent infrastructure and tradecraft. Expect the brand to survive the people. <span class="d-chip d-mod">Moderate confidence</span></li>
+    <li><span class="d-k">The operation is now trading as INCEPTION.</span> Okta observed targets of the same intrusion cluster appearing on a new leak site branded INCEPTION from 16 November 2026; a relaunched ShinyHunters Tor site appeared on 23 November authenticated with 2020-vintage PGP keys. Whether this is the original leadership, a successor crew, or an impostor with stolen keys is unresolved — and largely beside the point for defenders, because the tradecraft is unchanged. <span class="d-chip d-mod">Moderate confidence</span></li>
+    <li><span class="d-k">Australian exposure is material and already realised.</span> Qantas lost data on 5.7 million customers, about 5.12 million of them Australian, through a single helpdesk call to a Manila contact centre. The OAIC closed its inquiries in July 2026 without regulatory action. Australian organisations are in the target set for the same reason everyone else is: they hold large customer datasets behind SaaS platforms with delegated authorisation. <span class="d-chip d-high">High confidence</span></li>
+    <li><span class="d-k">The arrested are a small, young network — not a hierarchy.</span> The most connected figure in the ecosystem is a teenager in Amman who simultaneously administered the SLSH brand, BreachForums and a ransomware group's leak site. Trustwave assesses that SLSH presents as roughly 30 members but is probably five people running multiple personas. This is why arrests of individuals produce a dip rather than a collapse, and why cooperation — not detention — is the disruption mechanism that matters. <span class="d-chip d-high">High confidence</span></li>
+    <li><span class="d-k">The most consequential 2026 arrest was not a hacker.</span> Edward Dubrovsky, a Canadian ransomware negotiator, is accused of working for the threat actors while representing their victims. If proven, it is a direct attack on the trust model of the incident-response industry — and a warning that the advisory layer around extortion is now itself part of the attack surface. <span class="d-chip d-mod">Moderate confidence</span></li>
+  </ol>
+
+  <div class="d-panel d-tight">
+    <h4>How to read this document</h4>
+    <p style="margin-bottom:8px">Every judgement carries a confidence label using the standard estimative scale: <span class="d-chip d-high">High</span> roughly 80–95 per cent, multiple corroborating sources; <span class="d-chip d-mod">Moderate</span> roughly 55–80 per cent, some corroboration with gaps; <span class="d-chip d-low">Low</span> below 55 per cent, single-source or untested. Where a figure originates from the actor itself it is marked <em>claimed</em> and should be treated as a negotiating position, not a measurement.</p>
+    <p style="margin-bottom:0">This is an open-source product. It draws on vendor threat intelligence, national authority advisories, court records, regulatory findings and contemporaneous reporting. No classified or proprietary collection was used.</p>
+  </div>
+
+  <h3>Arrests at a glance</h3>
+  <div class="d-tbl-wrap">
+  <table>
+    <thead><tr><th style="width:110px">Date</th><th style="width:250px">Individual</th><th style="width:140px">Where</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>15 Sep 2026</td><td><strong>Pepijn van der Stap</strong> ("Umbreon"), 24, Dutch</td><td>Amsterdam</td><td>Detained; 90-day remand; FBI describes him as an alleged leader. ShinyHunters denies any association.</td></tr>
+      <tr><td>29 Sep 2026</td><td><strong>Saif al-Din Khader</strong> ("Rey"), ~16, Jordanian</td><td>Jordan</td><td>Detained; cooperating with the FBI; no public charges.</td></tr>
+      <tr><td>8 Oct 2026</td><td><strong>Edward Dubrovsky</strong>, 54, Canadian</td><td>Philadelphia</td><td>Charged with extortion conspiracy and Hobbs Act extortion; in custody; complaint sealed.</td></tr>
+      <tr><td>Sept–Oct 2026</td><td><strong>Unnamed others</strong></td><td>Multiple</td><td>The FBI confirms "multiple" further arrests and says more are expected.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p style="font-size:13px;color:var(--muted)">Full profiles, photographs and the evidence behind each association: <a href="#people">Section 10</a>. The UK LAPSUS$ arrests: <a href="#lapsus">Section 11</a>.</p>
+</section>
+
+<section id="profile">
+  <div class="d-sechead"><div class="d-secnum">02</div><h2>Actor profile</h2></div>
+
+  <div class="d-tbl-wrap">
+  <table>
+    <tbody>
+      <tr><th style="width:180px">Primary names</th><td><strong>ShinyHunters</strong>, Shiny Hunters, ShinyCorp (persona), ShinySp1d3r / Sp1d3rHunters (overlapping personas), "Scattered LAPSUS$ Hunters" / SLSH (collective membership)</td></tr>
+      <tr><th>Classification</th><td>Financially motivated cybercrime — data theft and extortion. No state sponsorship assessed by any government or vendor.</td></tr>
+      <tr><th>First observed</th><td>At least 2019 (MITRE ATT&amp;CK); public emergence spring 2020. The actor states it previously operated as "GnosticPlayers".</td></tr>
+      <tr><th>Structure</th><td>Decentralised network of clusters operating under a shared brand, with a rough division of labour between access, collection and monetisation. Membership count unknown and probably unknowable.</td></tr>
+      <tr><th>Motivation</th><td>Financial. Revenue from extortion payments, data resale, and — in earlier years — repeated resale of the same dataset to multiple buyers.</td></tr>
+      <tr><th>Tracking designations</th><td>MITRE <strong>G1057</strong>; Mandiant / Google Threat Intelligence <strong>UNC6240</strong> (extortion), <strong>UNC6040</strong> (Salesforce vishing), <strong>UNC6395</strong> (Salesloft Drift), <strong>UNC6661</strong> and <strong>UNC6671</strong> (2026 SSO vishing); Palo Alto Unit 42 <strong>Bling Libra</strong>; Microsoft <strong>Storm-3138</strong> (Klue intrusion); Okta <strong>O-UNC-053</strong></td></tr>
+      <tr><th>Preferred sectors</th><td>Technology and SaaS, higher education, financial services and insurance, retail and luxury goods, airlines and hospitality, healthcare and biotechnology, telecommunications, gaming, legal and private equity (2026 expansion)</td></tr>
+      <tr><th>Primary data targets</th><td>Customer and prospect records, employee and applicant data, student and faculty records, internal messages, source code, cloud credentials and API tokens</td></tr>
+      <tr><th>Notable trademarks</th><td>"Pay or leak" ultimatums; the Umbreon Pokémon ASCII motif and "rooting your systems since '19 ;)" tagline on defaced pages; PGP-signed communications; leak-site branding that changes with the business cycle</td></tr>
+      <tr><th>Status at 28 Nov 2026</th><td><strong>Active.</strong> Original ShinyHunters leak site offline since 30 September 2026; successor INCEPTION leak site observed from 16 November; relaunched ShinyHunters Tor site from 23 November</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>On the name</h3>
+  <p>The handle derives from "shiny hunting" — the Pokémon practice of repeatedly searching for a rare colour variant. The group's own branding leans into it: an Umbreon silhouette in ASCII art has appeared on defaced victim pages, on the Clop leak site it hijacked, and on the FBI jobs portal. The name is now less a callsign than a <em>franchise</em>: it carries recognition with victims, journalists and negotiators, and that recognition is itself an extortion asset.</p>
+  <p>MITRE's group entry was created in July 2026 and carries two associated labels, UNC6240 and Bling Libra — an acknowledgement that the analytic community cannot map a single roster onto the activity. The more useful framing, and the one this briefing adopts, is that "ShinyHunters" names a <strong>business model</strong> — steal data at platform scale, then sell the avoidance of its publication.</p>
+
+  <div class="d-callout">
+    <div class="d-lbl">Analytic caution</div>
+    <p>A claim of ShinyHunters involvement is not evidence of it. In April 2026 an entity claiming the name breached Vercel; the group's own leadership denied involvement. In May 2025, extortion emails to individual US school districts were attributed by the group's spokesperson to an affiliate impersonating them. The brand is easy to borrow and the incentive to borrow it is obvious: it raises the perceived credibility of a threat.</p>
+  </div>
+</section>
+
+<section id="evolution">
+  <div class="d-sechead"><div class="d-secnum">03</div><h2>Origin and evolution</h2></div>
+  <p class="d-lead">Six years of activity resolves into four distinct business models. Each transition was driven by the same logic: when a source of data gets harder to reach, find the next platform where access is cheaper.</p>
+
+  <div class="d-tl">
+    <div class="d-era">Era 1 · 2019–2021 — The data broker</div>
+    <div class="d-row"><div class="d-d">2020</div><div class="d-c"><b>Mass credential and database theft.</b> Misconfigured cloud storage, credential stuffing and secrets left in code repositories. In a two-week burst in May 2020 the group advertised more than 200 million records, including <b>Tokopedia</b> (91 million accounts) and India's Unacademy. <b>Wattpad</b> followed with 270 million records; Microsoft confirmed the theft of source code from a private GitHub repository.</div></div>
+    <div class="d-row"><div class="d-d">2020–21</div><div class="d-c"><b>Consumer platforms at volume.</b> Mathway, Pixlr, Mashable, Animal Jam, Pluto TV, Bonobos, Nitro PDF (77 million records released free), Aditya Birla Fashion. AT&amp;T subscriber data was offered for sale in 2021 — AT&amp;T did not acknowledge the breach until 2024.</div></div>
+    <div class="d-row"><div class="d-d">2022</div><div class="d-c"><b>First arrest wave.</b> Sébastien Raoult, a French national, is arrested in Morocco in May 2022 and extradited to the United States.</div></div>
+
+    <div class="d-era">Era 2 · 2022–2024 — BreachForums and the cloud pivot</div>
+    <div class="d-row"><div class="d-d">2022–23</div><div class="d-c"><b>Forum infrastructure.</b> The group is tied to the administration of BreachForums, the principal English-language venue for trading stolen data — a distribution channel as much as a marketplace.</div></div>
+    <div class="d-row"><div class="d-d">Jan 2024</div><div class="d-c"><b>Raoult sentenced</b> in Seattle to three years' imprisonment and ordered to pay about US$5 million. The Department of Justice says the crew hit more than 60 companies worldwide. Court filings reveal the economics: one victim's data was sold <em>thirteen separate times</em> at US$5,000 each, and ransoms reached US$425,000.</div></div>
+    <div class="d-row"><div class="d-d">Mid 2024</div><div class="d-c"><b>The Snowflake campaign.</b> Credentials harvested by infostealer malware are used against Snowflake customer tenants that lack MFA. Up to 165 organisations are potentially exposed. Confirmed or claimed victims include <b>Ticketmaster</b> (560 million records), <b>Santander</b> (30 million customers), <b>AT&amp;T</b> (call and text records for about 109 million customers; a US$370,000 payment was reported), <b>Neiman Marcus</b>, Advance Auto Parts and the Los Angeles Unified School District.</div></div>
+    <div class="d-row"><div class="d-d">Dec 2024</div><div class="d-c"><b>PowerSchool.</b> A contractor account is used to exfiltrate data on 62.4 million students and 9.5 million teachers. A US$2.85 million ransom is paid. A 19-year-old Massachusetts man later pleads guilty and is sentenced to four years.</div></div>
+    <div class="d-row"><div class="d-d">2024–25</div><div class="d-c"><b>Attribution caveat.</b> The Snowflake intrusions are tracked separately as UNC5537; the individuals charged are not the historic ShinyHunters core. "ShinyHunters" here functions as brand, broker and megaphone over someone else's intrusion — the pattern that defines everything after.</div></div>
+
+    <div class="d-era">Era 3 · 2025 — Identity-first SaaS extortion</div>
+    <div class="d-row"><div class="d-d">Oct 2024 →</div><div class="d-c"><b>Salesforce voice phishing (UNC6040).</b> Callers impersonate IT support, cite an "auto-generated ticket", and walk staff through authorising a modified Salesforce Data Loader connected app. Bulk API queries follow. Extortion arrives days to months later, often from a different cluster.</div></div>
+    <div class="d-row"><div class="d-d">Aug 2025</div><div class="d-c"><b>Scattered LAPSUS$ Hunters is declared.</b> A Telegram channel merges the branding of Scattered Spider, LAPSUS$ and ShinyHunters. Within days the tradecraft shifts from phishing individuals to compromising the <em>vendors</em> that already hold OAuth grants into those individuals' systems.</div></div>
+    <div class="d-row"><div class="d-d">Aug 2025</div><div class="d-c"><b>Salesloft Drift (UNC6395).</b> A GitHub compromise in March 2025 leads to AWS access and the theft of OAuth and refresh tokens for the Drift integration. More than 700 organisations' Salesforce environments are queried, including Cloudflare, Zscaler, Tenable, CyberArk, Proofpoint and Palo Alto Networks. The actor later claims 1.5 billion records from 760 companies.</div></div>
+    <div class="d-row"><div class="d-d">Oct 2025</div><div class="d-c"><b>First dedicated leak site.</b> 39–40 brands are listed, including Qantas, FedEx, Disney, Google, Cisco, Toyota, Adidas, Chanel and IKEA, with a 10 October deadline. Salesforce refuses to negotiate. BreachForums is seized by the FBI and international partners days later.</div></div>
+
+    <div class="d-era">Era 4 · 2026 — Industrialisation and exploitation</div>
+    <div class="d-row"><div class="d-d">Jan 2026</div><div class="d-c"><b>SSO vishing at scale.</b> New clusters (UNC6661, UNC6671) run look-alike Okta and Microsoft pages, capture MFA codes, register their own devices and raid Microsoft 365, Salesforce, Google Workspace and DocuSign. Victims include Panera Bread, Grubhub and Wynn Resorts.</div></div>
+    <div class="d-row"><div class="d-d">Mar 2026</div><div class="d-c"><b>Salesforce Experience Cloud scanning.</b> A modified version of Mandiant's open-source AuraInspector is used to find Experience Cloud sites with over-permissive guest-user profiles, then exfiltrate records without authentication. The actor claims about 400 victim companies, including Snowflake, Okta, LastPass and Salesforce itself. Telus is claimed at 700 terabytes.</div></div>
+    <div class="d-row"><div class="d-d">Apr 2026</div><div class="d-c"><b>Rockstar Games.</b> A third-party analytics integration (Anodot) provides a path into Snowflake. The actor claims nearly 80 million records and leaks internal analytics after a deadline passes. Separately, an entity claiming the ShinyHunters name breaches Vercel — a claim the group's leadership denies.</div></div>
+    <div class="d-row"><div class="d-d">Apr–May 2026</div><div class="d-c"><b>Instructure / Canvas.</b> The Free-for-Teacher programme is abused to reach the Canvas LMS. The actor claims 3.65 TB and about 275 million records across roughly 8,800 institutions. After Instructure patches rather than negotiates, the actor re-enters through a second flaw, defaces about 330 school login portals during end-of-year exams, and takes Canvas offline. Instructure reaches an "agreement" on 11 May; the data is returned with claimed destruction logs.</div></div>
+    <div class="d-row"><div class="d-d">May–Jun 2026</div><div class="d-c"><b>Oracle PeopleSoft zero-day.</b> CVE-2026-35273 (CVSS 9.8, unauthenticated RCE in the Environment Management component) is exploited from 27 May, nine days before Oracle's advisory. More than 100 organisations are notified; 68 per cent are higher-education institutions. Custom MeshCentral agents, a lateral-movement script and a defacement marker file are recovered from exposed staging servers.</div></div>
+    <div class="d-row"><div class="d-d">Sep 2026</div><div class="d-c"><b>Gang war, then the FBI.</b> On 18 September the group hijacks Clop's leak site via an unpatched Grav CMS flaw, defaces it and demands an eight-figure payment. On 21 September it defaces <em>apply.fbijobs.gov</em> and claims 2–3 TB of agent and applicant data, framed as retaliation for the FBI's May advisory.</div></div>
+    <div class="d-row"><div class="d-d">Sep–Oct 2026</div><div class="d-c"><b>Second and third arrest waves.</b> Dutch police arrest a 24-year-old Amsterdam man on 15 September; Jordanian authorities detain a suspect known as "Rey"; a Canadian cyber-security executive is arrested in Pennsylvania. The leak site goes dark on 30 September and the group's spokesperson stops responding.</div></div>
+    <div class="d-row"><div class="d-d">Nov 2026</div><div class="d-c"><b>Re-brand and return.</b> A leak site branded INCEPTION appears on 16 November carrying targets of the same intrusion cluster. On 23 November a new ShinyHunters Tor site announces a return, authenticated with PGP keys from 2020 and denouncing a detained former member.</div></div>
+  </div>
+</section>
+
+<section id="structure">
+  <div class="d-sechead"><div class="d-secnum">04</div><h2>Structure and attribution</h2></div>
+  <p class="d-lead">The most consequential analytic error available here is to treat "ShinyHunters" as a single actor. The evidence points to a three-layer arrangement in which access, collection and monetisation are performed by different people, sometimes unknowingly, under one recognisable name.</p>
+
+  <figure style="border:0;background:transparent;margin:28px 0 8px">
+    <svg viewBox="0 0 1000 470" width="100%" role="img" aria-label="Diagram: three-layer structure of access, collection and monetisation sitting on The Com substrate, under a single brand">
+      <defs>
+        <marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L7,3 z" fill="#8a6a2e"/>
+        </marker>
+        <marker id="ar2" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L7,3 z" fill="#2a3849"/>
+        </marker>
+      </defs>
+
+      <text x="20" y="16" fill="#8a6bb0" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="2">LAYER 1 · ACCESS</text>
+      <text x="355" y="16" fill="#52c7bd" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="2">LAYER 2 · COLLECTION</text>
+      <text x="690" y="16" fill="#e0a94a" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="2">LAYER 3 · MONETISATION</text>
+
+      <rect x="20" y="30" width="290" height="212" fill="#111721" stroke="#2a3849"/>
+      <text x="38" y="58" fill="#dde5ef" font-family="Inter, sans-serif" font-size="13.5" font-weight="600">Social engineers</text>
+      <text x="38" y="78" fill="#8a9bb0" font-family="Inter, sans-serif" font-size="11.5">Voice phishing, helpdesk impersonation,</text>
+      <text x="38" y="94" fill="#8a9bb0" font-family="Inter, sans-serif" font-size="11.5">AiTM phishing kits, MFA capture</text>
+      <line x1="38" y1="112" x2="292" y2="112" stroke="#1d2734"/>
+      <text x="38" y="136" fill="#dde5ef" font-family="Inter, sans-serif" font-size="13.5" font-weight="600">Consent and token brokers</text>
+      <text x="38" y="156" fill="#8a9bb0" font-family="Inter, sans-serif" font-size="11.5">Malicious connected apps, OAuth grants,</text>
+      <text x="38" y="172" fill="#8a9bb0" font-family="Inter, sans-serif" font-size="11.5">integration credentials</text>
+      <line x1="38" y1="190" x2="292" y2="190" stroke="#1d2734"/>
+      <text x="38" y="214" fill="#dde5ef" font-family="Inter, sans-serif" font-size="13.5" font-weight="600">Exploit operators</text>
+      <text x="38" y="232" fill="#8a9bb0" font-family="Inter, sans-serif" font-size="11.5">Zero-days, edge appliances, guest-user abuse</text>
+
+      <rect x="355" y="30" width="290" height="212" fill="#111721" stroke="#2a3849"/>
+      <text x="373" y="58" fill="#dde5ef" font-family="Inter, sans-serif" font-size="13.5" font-weight="600">Bulk export</text>
+      <text x="373" y="78" fill="#8a9bb0" font-family="Inter, sans-serif" font-size="11.5">Salesforce API, Data Loader, CRM and</text>
+      <text x="373" y="94" fill="#8a9bb0" font-family="Inter, sans-serif" font-size="11.5">collaboration platforms</text>
+      <line x1="373" y1="112" x2="627" y2="112" stroke="#1d2734"/>
+      <text x="373" y="136" fill="#dde5ef" font-family="Inter, sans-serif" font-size="13.5" font-weight="600">Supply-chain pivots</text>
+      <text x="373" y="156" fill="#8a9bb0" font-family="Inter, sans-serif" font-size="11.5">Compromise the vendor that already</text>
+      <text x="373" y="172" fill="#8a9bb0" font-family="Inter, sans-serif" font-size="11.5">holds the customer's trust</text>
+      <line x1="373" y1="190" x2="627" y2="190" stroke="#1d2734"/>
+      <text x="373" y="214" fill="#dde5ef" font-family="Inter, sans-serif" font-size="13.5" font-weight="600">Staging and packaging</text>
+      <text x="373" y="232" fill="#8a9bb0" font-family="Inter, sans-serif" font-size="11.5">MeshCentral agents, zstd archives, CDN hosting</text>
+
+      <rect x="690" y="30" width="290" height="212" fill="#111721" stroke="#2a3849"/>
+      <text x="708" y="58" fill="#dde5ef" font-family="Inter, sans-serif" font-size="13.5" font-weight="600">Leak-site publication</text>
+      <text x="708" y="78" fill="#8a9bb0" font-family="Inter, sans-serif" font-size="11.5">Samples, countdowns, per-victim pages</text>
+      <line x1="708" y1="96" x2="962" y2="96" stroke="#1d2734"/>
+      <text x="708" y="120" fill="#dde5ef" font-family="Inter, sans-serif" font-size="13.5" font-weight="600">Pressure operations</text>
+      <text x="708" y="140" fill="#8a9bb0" font-family="Inter, sans-serif" font-size="11.5">Calls and texts to staff and relatives,</text>
+      <text x="708" y="156" fill="#8a9bb0" font-family="Inter, sans-serif" font-size="11.5">swatting, DDoS, defacement</text>
+      <line x1="708" y1="174" x2="962" y2="174" stroke="#1d2734"/>
+      <text x="708" y="198" fill="#dde5ef" font-family="Inter, sans-serif" font-size="13.5" font-weight="600">Leverage brokerage</text>
+      <text x="708" y="218" fill="#8a9bb0" font-family="Inter, sans-serif" font-size="11.5">Regulatory exposure, litigation, brand risk</text>
+
+      <line x1="312" y1="136" x2="350" y2="136" stroke="#8a6a2e" stroke-width="1.4" marker-end="url(#ar)"/>
+      <line x1="647" y1="136" x2="685" y2="136" stroke="#8a6a2e" stroke-width="1.4" marker-end="url(#ar)"/>
+
+      <rect x="20" y="272" width="960" height="74" fill="#0c1118" stroke="#1d2734" stroke-dasharray="4 4"/>
+      <text x="38" y="298" fill="#64748b" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="1.8">SUBSTRATE</text>
+      <text x="38" y="320" fill="#c3cfdd" font-family="Inter, sans-serif" font-size="12.5">The Com — a shared social and commercial substrate of overlapping membership, tooling, brokers and persona markets.</text>
+      <text x="38" y="336" fill="#8a9bb0" font-family="Inter, sans-serif" font-size="11.5">Not a command structure. A labour market with a shared culture and a common set of victims.</text>
+
+      <line x1="500" y1="346" x2="500" y2="382" stroke="#2a3849" marker-end="url(#ar2)"/>
+
+      <rect x="20" y="388" width="960" height="66" fill="#141b25" stroke="#e0a94a" stroke-opacity="0.45"/>
+      <text x="38" y="412" fill="#e0a94a" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="1.8">THE BRAND</text>
+      <text x="38" y="434" fill="#ffffff" font-family="Fraunces, Georgia, serif" font-size="17">ShinyHunters → INCEPTION</text>
+      <text x="300" y="434" fill="#8a9bb0" font-family="Inter, sans-serif" font-size="12">One name, rented by whoever needs a credible threat. Operators change; the brand persists.</text>
+    </svg>
+    <figcaption><b>Figure 1</b>Structural model of the ShinyHunters ecosystem. The three layers are frequently staffed by different people. Attribution to "ShinyHunters" should specify which layer is being described.</figcaption>
+  </figure>
+
+  <h3>Tracking designations, decoded</h3>
+  <p>The number of labels attached to this activity is not analytic noise — it is the finding. Each vendor has carved the ecosystem at a different joint.</p>
+
+  <div class="d-tbl-wrap">
+  <table>
+    <thead><tr><th>Label</th><th>Owner</th><th>What it actually covers</th></tr></thead>
+    <tbody>
+      <tr><td><strong>G1057</strong></td><td>MITRE ATT&amp;CK</td><td>The whole collective, active since at least 2019, under the ShinyCorp persona. Created 29 July 2026.</td></tr>
+      <tr><td><strong>UNC6240</strong></td><td>Mandiant / Google Threat Intelligence</td><td>The extortion arm that "consistently claims to be ShinyHunters". This is the cluster that runs demands, DDoS and leak-site publication.</td></tr>
+      <tr><td><strong>UNC6040</strong></td><td>Google / FBI</td><td>Salesforce vishing and data-theft intrusions, active since October 2024.</td></tr>
+      <tr><td><strong>UNC6395</strong></td><td>Google</td><td>The Salesloft Drift OAuth-token intrusions of August 2025. Google has not attributed these to ShinyHunters directly.</td></tr>
+      <tr><td><strong>UNC6661</strong></td><td>Mandiant</td><td>2026 SSO vishing cluster; UNC6240 handles the extortion that follows it.</td></tr>
+      <tr><td><strong>UNC6671</strong></td><td>Mandiant</td><td>Vishing and SaaS data theft with overlapping TTPs; later linked to the "BlackFile" operation and targeting of law firms, private equity and rating agencies.</td></tr>
+      <tr><td><strong>Bling Libra</strong></td><td>Palo Alto Unit 42</td><td>The group behind the brand, seen extorting AWS environments in 2024.</td></tr>
+      <tr><td><strong>Storm-3138</strong></td><td>Microsoft</td><td>The actor behind the June 2026 Klue intrusion, which reached 195 customer organisations through a dormant credential.</td></tr>
+      <tr><td><strong>O-UNC-053</strong></td><td>Okta Threat Intelligence</td><td>A vishing cluster active since March 2026 whose targets reliably appeared on the ShinyHunters leak site, and from November 2026 on INCEPTION.</td></tr>
+      <tr><td><strong>SLSH</strong></td><td>The actors themselves</td><td>"Scattered LAPSUS$ Hunters" — a declared merger of branding with Scattered Spider and LAPSUS$, announced 8 August 2025.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>The division of labour</h3>
+  <p>Sekoia and Beazley, in the most complete reconstruction published to date, describe a modular arrangement: <strong>Scattered Spider</strong> supplies initial access through helpdesk social engineering, <strong>LAPSUS$</strong> supplies amplification and insider recruitment, and <strong>ShinyHunters</strong> supplies exfiltration, extortion and leak-site branding. The merger announced in August 2025 made an existing pattern explicit rather than creating it.</p>
+  <p>This matters operationally. It means the actor who calls your service desk may have no idea who will extort you, and the actor who extorts you may never have touched your network. It also means the same intrusion can be monetised by more than one party — Google has noted extortion arriving <em>months</em> after the initial theft, consistent with access or data being passed to a second actor.</p>
+
+  <div class="d-callout">
+    <div class="d-lbl">Why arrests do not stop it</div>
+    <p>Three waves of detention — Raoult in 2022, four suspects in France in June 2025, and at least three individuals in September–October 2026 — have removed people without removing capability. The brand carries the reputational value; the labour is replaceable; and the infrastructure is cheap enough to rebuild. The correct inference is not that law enforcement is ineffective, but that <strong>disruption of individuals is a different objective from degradation of a business model</strong>.</p>
+  </div>
+</section>
+
+<section id="tradecraft">
+  <div class="d-sechead"><div class="d-secnum">05</div><h2>Tradecraft</h2></div>
+  <p class="d-lead">The intrusion lifecycle is short, quiet and almost entirely dependent on legitimate functionality. In a typical 2026 operation there is no malware on the endpoint at all: there is a phone call, an authorisation prompt, and then bulk API queries that look like a busy integration.</p>
+
+  <div class="d-flow">
+    <div class="d-step"><div class="d-i">01</div><div><div class="d-t">Target selection and reconnaissance</div><div class="d-x">Identify organisations whose staff can authorise SaaS connections, and whose data is worth extorting. Harvest names, roles, direct dials and org charts from LinkedIn, prior breaches and the target's own website. Search code repositories for secrets. Scan for over-permissive guest-user profiles on public-facing platforms.</div></div></div>
+    <div class="d-step"><div class="d-i">02</div><div><div class="d-t">Initial access</div><div class="d-x">Four interchangeable routes: voice phishing, adversary-in-the-middle phishing, OAuth consent abuse, or exploitation of an internet-facing application. The route chosen reflects what the target exposes, not what the actor prefers.</div></div></div>
+    <div class="d-step"><div class="d-i">03</div><div><div class="d-t">Foothold and expansion</div><div class="d-x">Register attacker devices against the compromised identity, enrol a remote management agent, enumerate the internal estate, and move laterally using reused credentials and trust relationships.</div></div></div>
+    <div class="d-step"><div class="d-i">04</div><div><div class="d-t">Collection and exfiltration</div><div class="d-x">Bulk export through the platform's own API. Package, compress and stage. Prefer channels that are already permitted: the CRM API, the collaboration platform, the vendor integration.</div></div></div>
+    <div class="d-step"><div class="d-i">05</div><div><div class="d-t">Extortion and pressure</div><div class="d-x">Email, then calls and texts, then a leak-site listing. Deadlines measured in days. Escalation to harassment, DDoS, defacement and regulator-facing threats if the victim stalls.</div></div></div>
+  </div>
+
+  <h3>A. Initial access</h3>
+
+  <h4>1. Voice phishing — the signature</h4>
+  <p>Since October 2024 the dominant access method has been a telephone call. The pattern is remarkably consistent across victims and continents:</p>
+  <ul>
+    <li>The caller claims to be from IT support, addressing an "enterprise-wide connectivity issue" or closing an "auto-generated ticket".</li>
+    <li>The target — usually a service-desk agent, sales operations staffer or IT administrator — is directed to a legitimate-looking page while still on the call.</li>
+    <li>In the Salesforce variant, they are walked to the connected-application setup page and told to enter an eight-digit "connection code". The code registers an attacker-controlled application disguised as Salesforce's own Data Loader.</li>
+    <li>In the SSO variant, they are sent to a look-alike Okta or Microsoft sign-in page hosted on a lookalike domain, then persuaded to read out a one-time passcode or approve a push notification.</li>
+  </ul>
+  <p>Two details make this more dangerous than generic phishing. First, the caller is <em>live</em> and can answer objections, escalate urgency and adapt. Second, the resulting access is legitimate: the attacker is authenticated, on a registered device, using a real session. Google's reporting notes the actor has used AI voice tooling (Bland AI) to build conversational pathways tailored to specific scenarios — reducing the cost of running many simultaneous calls.</p>
+  <p>Call infrastructure is proxied through commercial VPNs and Tor. The FBI's September 2025 flash records actors calling victims' <em>call centres</em> while posing as internal IT, and directing staff to phishing panels from either a mobile phone or a work computer.</p>
+
+  <h4>2. Adversary-in-the-middle phishing</h4>
+  <p>Where a call is not possible, the actor uses reverse-proxy phishing kits that sit between the user and the real identity provider. The kit harvests the username and password, then prompts for whatever second factor the organisation has configured — SMS code, authenticator code, or push — and relays it in real time. Okta's analysis of the O-UNC-053 cluster is blunt about the limit: the kit <strong>cannot bypass phishing-resistant methods</strong> such as FIDO2/WebAuthn passkeys or device-bound credentials.</p>
+  <p>Domain naming follows campaign themes that rotate roughly every four to six weeks. The November 2026 theme is legal-department pretexting: <code>legal-&lt;target&gt;.com</code>, <code>legaldept-&lt;target&gt;.com</code>, <code>&lt;target&gt;.legal</code>. Earlier themes have used payroll, HR and IT-helpdesk framing. Domains are typically registered within a day of the campaign starting — sometimes the same day a call was received.</p>
+
+  <h4>3. OAuth consent and token abuse</h4>
+  <p>This is the most efficient route the actor has found, because it converts a single user action into durable, password-less, MFA-exempt access. Three variants have been observed:</p>
+  <ul>
+    <li><strong>Consent phishing.</strong> The user authorises a malicious connected app. The app inherits the user's permissions and can query anything that user can see.</li>
+    <li><strong>Token theft from a vendor.</strong> The actor compromises an integration provider and steals the OAuth and refresh tokens it holds on behalf of hundreds of customers. The 2025 Salesloft Drift incident reached more than 700 organisations this way; the 2026 Klue incident reached 195 customer organisations through a test credential created four years earlier and never deactivated.</li>
+    <li><strong>Token theft from source code.</strong> Secrets committed to repositories, then harvested with tooling such as TruffleHog. The Drift intrusion began with access to Salesloft's GitHub account in March 2025, five months before the customer-facing theft.</li>
+  </ul>
+  <p>The defensive consequence is uncomfortable: revoking a user's password does nothing, because no password was used. The only reliable controls are inventory and consent governance — knowing which applications hold grants, and removing the ones that do not need them.</p>
+
+  <h4>4. Application exploitation</h4>
+  <p>2026 added a genuinely new capability. The PeopleSoft campaign exploited <strong>CVE-2026-35273</strong>, a CVSS 9.8 unauthenticated remote code execution flaw in the Environment Management component, from 27 May — nine days before Oracle's advisory, making it a true zero-day. More than 100 organisations were notified, 68 per cent of them universities and colleges.</p>
+  <p>Two other exploitation patterns are worth recording. In March 2026 the actor used a modified build of Mandiant's open-source AuraInspector to enumerate Salesforce Experience Cloud sites whose guest-user profiles granted excessive object and field access — then built a separate tool to bypass the platform's 2,000-record guest-user query limit and export everything reachable. In September 2026 it opportunistically exploited <strong>CVE-2026-42608</strong>, a path-traversal flaw in Grav CMS, to deface Clop's leak site — an attack on another criminal group rather than a victim.</p>
+
+  <h3>B. Foothold, discovery and lateral movement</h3>
+  <p>In the PeopleSoft intrusion, Mandiant recovered the actor's staging infrastructure from five sequential IP addresses (142.11.200.186–190) hosting Python SimpleHTTP servers on port 8888, with directory listings left open. The recovered command history is unusually instructive:</p>
+  <ul>
+    <li><strong>MeshCentral 1.1.59</strong> installed as the command-and-control server on 27 May 2026, with <code>acme-client</code> used to provision Let's Encrypt certificates for <code>azurenetfiles.net</code> — a domain chosen to resemble Microsoft Azure NetApp Files.</li>
+    <li>Windows agents staged as <code>meshagent32-azure-ops.exe</code>, <code>meshagent64-azure-ops.exe</code> and <code>meshagent64-v2.exe</code>, hardcoded to call <code>wss://azurenetfiles.net:443/agent.ashx</code>.</li>
+    <li>Discovery by reading <code>psappsrv.cfg</code> for hostnames and IP addresses, <code>config.xml</code> for WebLogic application servers, and <code>/etc/hosts</code> for internal subnets.</li>
+    <li>Lateral movement via a generated script, <code>[victim]_fanout.sh</code>, which sprays a hardcoded list of administrative and application usernames and passwords against internal hosts over SSH using <code>sshpass</code>, then drops a marker file named <code>README-IF-YOU-SEE-THIS-YOUVE-BEEN-HACKED.TXT</code> into the WebLogic and process-scheduler directories.</li>
+    <li>Exfiltration packaged with <code>pv | zstd -3 -T0</code>, then an outbound SSH session from the staging host to the IP hosting the group's clearnet leak-site mirror.</li>
+  </ul>
+  <p>Elsewhere the actor has used ConnectWise and other legitimate remote monitoring and management tools, which blend into managed-service traffic, and has abused software deployment tooling for lateral movement.</p>
+
+  <h3>C. Collection and exfiltration</h3>
+  <p>Collection is targeted at what can be sold or leveraged, not at everything. The recurring objects are customer and prospect records, employee records, student and applicant data, internal messages, and — critically — <em>credentials found inside the stolen data</em>. Google's reporting on the Drift campaign notes the actor hunting for AWS access keys, passwords and Snowflake tokens inside the Salesforce environments it queried, using one compromise to seed the next.</p>
+  <p>Volume claims should be treated sceptically. The actor told BleepingComputer it took 1.5 billion Salesforce records from 760 companies via the Drift tokens, breaking down to roughly 250 million Account, 579 million Contact, 171 million Opportunity, 60 million User and 459 million Case records. Those figures are the actor's own and have not been independently verified. Where independent verification exists, the numbers are smaller but still very large: Instructure confirmed the Canvas breach and the data categories but not the 275-million-record claim.</p>
+
+  <h3>D. Extortion and pressure</h3>
+  <p>The commercial model is "pay or leak", executed with a pressure ladder that escalates on a fixed clock:</p>
+  <div class="d-tbl-wrap">
+  <table>
+    <thead><tr><th style="width:150px">Rung</th><th>Method</th><th>Observed detail</th></tr></thead>
+    <tbody>
+      <tr><td><strong>First contact</strong></td><td>Email to executives and security contacts</td><td>Sent from tutanota and OnionMail addresses including <code>shinycorp@tuta.com</code>, <code>shinygroup@tuta.com</code> and <code>shinygroup@onionmail.com</code>. Demands typically allow 72 hours and specify Bitcoin.</td></tr>
+      <tr><td><strong>Proof</strong></td><td>Samples and screenshots</td><td>Small extracts published to a leak site or hosted on LimeWire; per-victim pages with record counts and countdowns.</td></tr>
+      <tr><td><strong>Escalation</strong></td><td>Calls and text messages to staff</td><td>The FBI's May 2026 advisory records threatening texts and calls to victims <em>and their family members</em>, and in some cases swatting.</td></tr>
+      <tr><td><strong>Disruption</strong></td><td>DDoS, defacement, service outage</td><td>Roughly 330 Canvas login portals defaced during end-of-year exams; the FBI jobs portal defaced; Clop's leak site seized.</td></tr>
+      <tr><td><strong>Third-party leverage</strong></td><td>Regulator and litigant pressure</td><td>The actor has explicitly threatened to help plaintiff law firms pursue civil claims, and to publicise GDPR exposure. In the Clop dispute it threatened to publish which companies paid and how much.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Negotiation runs over Tox and email, with PGP-signed messages used to prove continuity of identity. The FBI assesses the actor may exaggerate its access to personal information — a claim the group publicly disputes. Both things can be true: the actor inflates, and the data is still real.</p>
+
+  <h3>E. Operational security</h3>
+  <p>Infrastructure is deliberately cheap and disposable: Cloudflare-fronted phishing domains, privacy-redacted WHOIS, registrars including NICENIC, Spaceship, Tucows and NameSilo, and hosting that rotates between providers (1337 Services, Talon Ops, Internet Utilities Na). Themes and domains are replaced every four to six weeks. Communications infrastructure is compartmentalised — a Tor-hosted leak site, a clearnet mirror, separate email personas per campaign, and PGP keys that are rotated (and occasionally revoked and re-used) as personnel change.</p>
+
+  <div class="d-callout">
+    <div class="d-lbl">The OPSEC failure worth noting</div>
+    <p>For all that discipline, the PeopleSoft campaign was reconstructed in detail because the actor left five staging servers with directory listing enabled and a shared <code>.bash_history</code> file readable over HTTP. The same carelessness appears elsewhere: a dormant four-year-old credential at Klue, and a leak site running an unpatched CMS. This is a capable but not a meticulous adversary.</p>
+  </div>
+</section>
+
+<section id="attack">
+  <div class="d-sechead"><div class="d-secnum">06</div><h2>MITRE ATT&amp;CK mapping</h2></div>
+  <p class="d-lead">MITRE created group <strong>G1057</strong> in July 2026. The mapping below consolidates that entry with campaign <strong>C0059</strong> (Salesforce data exfiltration) and the 2026 PeopleSoft reporting. It is deliberately behavioural: it describes what defenders can see, not what the actor intended.</p>
+
+  <div class="d-tbl-wrap">
+  <table>
+    <thead><tr><th style="width:118px">Tactic</th><th style="width:92px">Technique</th><th>Observed behaviour</th></tr></thead>
+    <tbody>
+      <tr><td rowspan="3"><strong>Reconnaissance</strong></td><td>T1593.003</td><td>Searching code repositories for credentials, API keys and exploitable code paths</td></tr>
+      <tr><td>T1595.002</td><td>Scanning for vulnerable endpoints — PeopleSoft PSEMHUB, Salesforce Experience Cloud guest profiles</td></tr>
+      <tr><td>T1589.001</td><td>Harvesting employee identities, roles and contact details to support vishing</td></tr>
+
+      <tr><td rowspan="4"><strong>Resource development</strong></td><td>T1583.001</td><td>Registering lookalike domains — <code>azurenetfiles.net</code>, <code>trial-6857053.okta.com</code>, legal-themed pretext domains</td></tr>
+      <tr><td>T1583.004</td><td>Standing up staging servers; Python SimpleHTTP on port 8888 observed</td></tr>
+      <tr><td>T1587.004</td><td>Developing or acquiring exploits, including CVE-2026-35273 before public disclosure</td></tr>
+      <tr><td>T1588.002 / .007</td><td>Legitimate tools — MeshCentral, ConnectWise, WinSCP, S3 Browser, TruffleHog; AI voice tooling for vishing</td></tr>
+
+      <tr><td rowspan="3"><strong>Initial access</strong></td><td>T1598.004</td><td>Spearphishing voice — impersonating IT support and internal helpdesk</td></tr>
+      <tr><td>T1190</td><td>Exploiting internet-facing applications: PeopleSoft EMHub, Salesforce guest users, Grav CMS</td></tr>
+      <tr><td>T1078</td><td>Valid accounts — including cloud and domain accounts obtained through vishing or infostealer data</td></tr>
+
+      <tr><td rowspan="2"><strong>Execution</strong></td><td>T1059.007</td><td><code>meshctrl.js</code> and npm used to drive compromised endpoints</td></tr>
+      <tr><td>T1059.009</td><td>AWS CLI and Salesforce API calls — <code>ListBuckets</code>, <code>CreateBucket</code>, <code>DeleteBucket</code></td></tr>
+
+      <tr><td rowspan="2"><strong>Persistence</strong></td><td>T1528</td><td>Stealing application access tokens and OAuth refresh tokens for durable, password-less access</td></tr>
+      <tr><td>T1550.001</td><td>Using stolen OAuth keys to bypass authentication and two-factor controls</td></tr>
+
+      <tr><td><strong>Privilege escalation</strong></td><td>T1078.002 / .004</td><td>Abusing domain and cloud accounts to escalate within the environment</td></tr>
+
+      <tr><td rowspan="3"><strong>Defence evasion</strong></td><td>T1036.005</td><td>MeshCentral agents named <code>meshagent64-azure-ops.exe</code> to impersonate Microsoft services</td></tr>
+      <tr><td>T1665</td><td>Hiding infrastructure behind Cloudflare and privacy-redacted registrations; rotating domains every 4–6 weeks</td></tr>
+      <tr><td>T1070</td><td>Actor claims to have erased evidence on compromised servers to obscure the zero-day</td></tr>
+
+      <tr><td rowspan="3"><strong>Credential access</strong></td><td>T1110</td><td>Brute force and password spraying against edge devices and internal SSH services</td></tr>
+      <tr><td>T1552.001</td><td>Credentials found in files — <code>psappsrv.cfg</code>, <code>config.xml</code>, repository secrets</td></tr>
+      <tr><td>T1212</td><td>Harvesting AWS keys, passwords and Snowflake tokens from inside stolen Salesforce data</td></tr>
+
+      <tr><td rowspan="4"><strong>Discovery</strong></td><td>T1082 / T1083</td><td>Host enumeration; mount points, PeopleSoft configuration and WebLogic XML</td></tr>
+      <tr><td>T1016 / T1018</td><td>Subnet mapping from <code>/etc/hosts</code>; machine names and IPs from scheduler configuration</td></tr>
+      <tr><td>T1580 / T1619</td><td>Cloud infrastructure and storage object discovery in AWS</td></tr>
+      <tr><td>T1069.003</td><td>Enumerating permissions attached to compromised cloud identities</td></tr>
+
+      <tr><td rowspan="3"><strong>Lateral movement</strong></td><td>T1210</td><td>Exploiting remote services; SSH credential spraying via <code>fanout.sh</code></td></tr>
+      <tr><td>T1219 / T1072</td><td>Remote monitoring and management tools; software deployment tooling abused for propagation</td></tr>
+      <tr><td>T1105</td><td>Deploying custom scripts from staging hosts to compromised systems</td></tr>
+
+      <tr><td rowspan="3"><strong>Collection</strong></td><td>T1213.004</td><td>Customer relationship management data — the core objective</td></tr>
+      <tr><td>T1213.003 / .006</td><td>Code repositories and databases</td></tr>
+      <tr><td>T1560.002 / T1530</td><td>Archiving with <code>pv | zstd</code>; collecting from cloud storage buckets</td></tr>
+
+      <tr><td rowspan="2"><strong>Command and control</strong></td><td>T1573.002</td><td>SSH from staging host to command infrastructure; TLS to MeshCentral</td></tr>
+      <tr><td>T1090.003</td><td>Tor and commercial VPNs used for both call origination and data collection</td></tr>
+
+      <tr><td rowspan="2"><strong>Exfiltration</strong></td><td>T1567</td><td>Exfiltration over the platform's own web service — Salesforce API, Data Loader</td></tr>
+      <tr><td>T1020</td><td>Automated bulk export via API queries rather than interactive browsing</td></tr>
+
+      <tr><td rowspan="4"><strong>Impact</strong></td><td>T1657</td><td>Financial theft through Bitcoin ransom demands with 72-hour deadlines</td></tr>
+      <tr><td>T1491.001</td><td>Defacement of victim portals and, in one case, a rival's leak site</td></tr>
+      <tr><td>T1485</td><td>Deletion of cloud storage buckets in extortion-supporting intrusions</td></tr>
+      <tr><td>T1684</td><td>Social engineering of victims and their families as a coercive tactic</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p style="font-size:13px;color:var(--muted)">Technique identifiers follow the current ATT&amp;CK Enterprise matrix; some entries (notably T1665, T1671 and T1684) are recent additions and may not yet appear in older tooling.</p>
+</section>
+
+<section id="campaigns">
+  <div class="d-sechead"><div class="d-secnum">07</div><h2>Campaign ledger</h2></div>
+  <p class="d-lead">A representative record of incidents attributed to, or claimed by, the ShinyHunters brand. Where a figure is the actor's own claim it is marked; where a regulator or the victim has confirmed it, that is noted.</p>
+
+  <div class="d-tbl-wrap">
+  <table>
+    <thead><tr><th style="width:76px">Date</th><th style="width:150px">Victim</th><th style="width:150px">Vector</th><th>Outcome</th></tr></thead>
+    <tbody>
+      <tr><td>May 2020</td><td><strong>Tokopedia</strong></td><td>Exposed database / credential theft</td><td>91 million accounts offered for sale on Empire Market</td></tr>
+      <tr><td>May 2020</td><td><strong>Microsoft (GitHub)</strong></td><td>Misconfigured private repository</td><td>500 GB of source code claimed; Microsoft confirmed and secured the repository</td></tr>
+      <tr><td>Jul 2020</td><td><strong>Wattpad</strong></td><td>Database theft</td><td>270 million user records</td></tr>
+      <tr><td>2020–21</td><td><strong>Mathway, Pixlr, Nitro PDF, Animal Jam, Bonobos</strong></td><td>Exposed storage, credential stuffing</td><td>Mass credential dumps; Nitro PDF's 77 million records released free</td></tr>
+      <tr><td>2021</td><td><strong>AT&amp;T</strong></td><td>Data theft</td><td>70 million subscriber records offered; AT&amp;T denied until 2024</td></tr>
+      <tr><td>May 2024</td><td><strong>Ticketmaster / Live Nation</strong></td><td>Snowflake credentials, no MFA</td><td>560 million customer records claimed; US$500,000 asking price</td></tr>
+      <tr><td>May 2024</td><td><strong>Santander</strong></td><td>Snowflake credentials</td><td>30 million customer records and staff data across Spain, Chile and Uruguay</td></tr>
+      <tr><td>Jul 2024</td><td><strong>AT&amp;T</strong></td><td>Snowflake credentials</td><td>Call and text records for about 109 million customers; a US$370,000 payment was reported</td></tr>
+      <tr><td>2024</td><td><strong>Neiman Marcus, Advance Auto Parts, LendingTree, LAUSD, Pure Storage</strong></td><td>Snowflake credentials</td><td>Up to 165 organisations potentially exposed in the campaign</td></tr>
+      <tr><td>Dec 2024</td><td><strong>PowerSchool</strong></td><td>Compromised contractor account</td><td>62.4 million students and 9.5 million teachers; US$2.85 million paid</td></tr>
+      <tr><td>2025</td><td><strong>Google, Cisco, Workday, Farmers Insurance, Allianz Life, LVMH brands, Adidas</strong></td><td>Salesforce vishing and OAuth</td><td>Customer and prospect data stolen; follow-on extortion</td></tr>
+      <tr><td>Jun–Jul 2025</td><td><strong>Qantas</strong></td><td>Vishing of a Manila contact-centre agent</td><td>5.7 million customers, about 5.12 million Australian; published 12 October 2025</td></tr>
+      <tr><td>Aug 2025</td><td><strong>700+ Salesforce customers</strong> incl. Cloudflare, Zscaler, Tenable, CyberArk, Proofpoint, Palo Alto Networks</td><td>Salesloft Drift OAuth tokens</td><td>Bulk CRM export; actor claims 1.5 billion records from 760 companies</td></tr>
+      <tr><td>Nov 2025</td><td><strong>200+ Salesforce instances</strong> via Gainsight</td><td>Published-app OAuth tokens</td><td>Persistent API access; data queried in bulk</td></tr>
+      <tr><td>Jan 2026</td><td><strong>Panera Bread, Grubhub, Wynn Resorts</strong></td><td>SSO vishing, Entra misconfiguration</td><td>About 5 million records at Panera; 800,000 customer records claimed at Wynn</td></tr>
+      <tr><td>Mar 2026</td><td><strong>Salesforce Experience Cloud estate</strong></td><td>Guest-user misconfiguration</td><td>About 400 sites claimed; Snowflake, Okta, LastPass and Salesforce itself named</td></tr>
+      <tr><td>Mar 2026</td><td><strong>Telus</strong></td><td>Not disclosed</td><td>700 TB claimed, including PII, call recordings and source code</td></tr>
+      <tr><td>Apr 2026</td><td><strong>Rockstar Games</strong></td><td>Anodot integration into Snowflake</td><td>Nearly 80 million records claimed; internal analytics leaked after deadline</td></tr>
+      <tr><td>Apr–May 2026</td><td><strong>Instructure / Canvas</strong></td><td>Free-for-Teacher account abuse</td><td>3.65 TB and about 275 million records claimed across ~8,800 institutions; agreement reached 11 May</td></tr>
+      <tr><td>May–Jun 2026</td><td><strong>100+ organisations, 68% higher education</strong></td><td>Oracle PeopleSoft CVE-2026-35273 (zero-day)</td><td>Data published on the leak site 9 June; University of Nottingham confirmed a breach</td></tr>
+      <tr><td>Jun 2026</td><td><strong>195 Klue customer organisations</strong> incl. Huntress, Recorded Future</td><td>Dormant test credential</td><td>OAuth tokens harvested; Salesforce data queried for ~24 hours</td></tr>
+      <tr><td>Sep 2026</td><td><strong>Clop (another criminal group)</strong></td><td>Grav CMS CVE-2026-42608</td><td>Leak site defaced and seized; eight-figure demand; Clop moved to a new onion address</td></tr>
+      <tr><td>Sep 2026</td><td><strong>FBI — apply.fbijobs.gov</strong></td><td>Oracle PeopleSoft</td><td>2–3 TB claimed on agents and applicants; FBI confirmed an incident and removed a contractor</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <figure>
+    <img src="assets/fbi_deface.jpg" alt="Screenshot of the defaced FBI jobs portal showing ShinyHunters branding">
+    <figcaption><b>Figure 2</b>The defaced FBI jobs portal, 21 September 2026. The page carries the group's Umbreon motif, the "rooting your systems since '19" tagline and a claim that PII and PHI on current and former employees and all applicants had been taken. <em>Image: BleepingComputer.</em></figcaption>
+  </figure>
+
+  <div class="d-callout d-red">
+    <div class="d-lbl">Why the FBI incident matters beyond its size</div>
+    <p>It is the first time this actor has claimed a United States federal law-enforcement target, and it framed the attack as retaliation for an official advisory rather than for money. The FBI's own review attributed the intrusion to a contractor's failure to apply an issued patch — a reminder that in this threat model the weakest link is frequently a third party with privileged access and an unglamorous maintenance obligation. The contractor was removed. No charges arising from the intrusion itself have been made public.</p>
+  </div>
+</section>
+
+<section id="scale">
+  <div class="d-sechead"><div class="d-secnum">08</div><h2>Scale and impact</h2></div>
+  <p class="d-lead">Two different numbers matter, and they are usually conflated. One is how many records were taken. The other is how many organisations were reached by a single intrusion. The second is the group's actual competitive advantage.</p>
+
+  <figure style="border:0;background:transparent;margin:26px 0 6px">
+    <svg viewBox="0 0 1000 520" width="100%" role="img" aria-label="Two charts: records claimed per incident on a logarithmic scale, and organisations affected per incident">
+      <!-- Panel A -->
+      <text x="20" y="16" fill="#e0a94a" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="2">A · RECORDS PER INCIDENT (MILLIONS, LOG SCALE)</text>
+
+      <g stroke="#1d2734" stroke-width="0.8">
+        <line x1="210" y1="34" x2="210" y2="244"/>
+        <line x1="438" y1="34" x2="438" y2="244" stroke-dasharray="3 4"/>
+        <line x1="666" y1="34" x2="666" y2="244" stroke-dasharray="3 4"/>
+        <line x1="893" y1="34" x2="893" y2="244" stroke-dasharray="3 4"/>
+      </g>
+      <g fill="#64748b" font-family="IBM Plex Mono, monospace" font-size="9" text-anchor="middle">
+        <text x="210" y="30">1M</text><text x="438" y="30">10M</text><text x="666" y="30">100M</text><text x="893" y="30">1B</text>
+      </g>
+
+      <g font-family="Inter, sans-serif" font-size="11.5" fill="#c3cfdd" text-anchor="end">
+        <text x="198" y="50">Salesloft Drift (claimed)</text>
+        <text x="198" y="71">Ticketmaster</text>
+        <text x="198" y="92">Canvas (claimed)</text>
+        <text x="198" y="113">Wattpad</text>
+        <text x="198" y="134">AT&amp;T</text>
+        <text x="198" y="155">PowerSchool</text>
+        <text x="198" y="176">Neiman Marcus</text>
+        <text x="198" y="197">Santander</text>
+        <text x="198" y="218">Qantas</text>
+      </g>
+
+      <g>
+        <rect x="210" y="40" width="723" height="13" fill="#e0a94a" opacity="0.72"/>
+        <rect x="210" y="61" width="626" height="13" fill="#52c7bd" opacity="0.72"/>
+        <rect x="210" y="82" width="556" height="13" fill="#e0a94a" opacity="0.72"/>
+        <rect x="210" y="103" width="554" height="13" fill="#52c7bd" opacity="0.72"/>
+        <rect x="210" y="124" width="464" height="13" fill="#52c7bd" opacity="0.72"/>
+        <rect x="210" y="145" width="423" height="13" fill="#52c7bd" opacity="0.72"/>
+        <rect x="210" y="166" width="340" height="13" fill="#52c7bd" opacity="0.72"/>
+        <rect x="210" y="187" width="337" height="13" fill="#52c7bd" opacity="0.72"/>
+        <rect x="210" y="208" width="172" height="13" fill="#52c7bd" opacity="0.72"/>
+      </g>
+
+      <g fill="#8a9bb0" font-family="IBM Plex Mono, monospace" font-size="9">
+        <text x="940" y="50">1,500</text><text x="843" y="71">560</text><text x="773" y="92">275</text>
+        <text x="771" y="113">270</text><text x="681" y="134">109</text><text x="640" y="155">71.9</text>
+        <text x="557" y="176">31</text><text x="554" y="197">30</text><text x="389" y="218">5.7</text>
+      </g>
+
+      <g font-family="Inter, sans-serif" font-size="10.5">
+        <rect x="210" y="236" width="9" height="9" fill="#52c7bd" opacity="0.72"/><text x="225" y="244" fill="#8a9bb0">Victim-confirmed or independently reported</text>
+        <rect x="470" y="236" width="9" height="9" fill="#e0a94a" opacity="0.72"/><text x="485" y="244" fill="#8a9bb0">Actor claim, unverified</text>
+      </g>
+
+      <!-- Panel B -->
+      <text x="20" y="296" fill="#e0a94a" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="2">B · ORGANISATIONS REACHED PER INCIDENT</text>
+      <g stroke="#1d2734" stroke-width="0.8">
+        <line x1="210" y1="312" x2="210" y2="474"/>
+      </g>
+      <g font-family="Inter, sans-serif" font-size="11.5" fill="#c3cfdd" text-anchor="end">
+        <text x="198" y="328">Instructure / Canvas</text>
+        <text x="198" y="352">Salesloft Drift</text>
+        <text x="198" y="376">Gainsight</text>
+        <text x="198" y="400">Klue</text>
+        <text x="198" y="424">Oracle PeopleSoft</text>
+        <text x="198" y="448">Ticketmaster</text>
+      </g>
+      <g fill="#9b8cd8" opacity="0.75">
+        <rect x="210" y="318" width="730" height="13"/>
+        <rect x="210" y="342" width="63" height="13"/>
+        <rect x="210" y="366" width="17" height="13"/>
+        <rect x="210" y="390" width="16" height="13"/>
+        <rect x="210" y="414" width="9" height="13"/>
+        <rect x="210" y="438" width="3" height="13"/>
+      </g>
+      <g fill="#8a9bb0" font-family="IBM Plex Mono, monospace" font-size="9">
+        <text x="948" y="328">8,800</text><text x="281" y="352">760</text><text x="235" y="376">200</text>
+        <text x="234" y="400">195</text><text x="227" y="424">100+</text><text x="221" y="448">1</text>
+      </g>
+      <text x="210" y="486" fill="#64748b" font-family="Inter, sans-serif" font-size="10.5">A single compromise of a shared platform converts one weakness into hundreds — or thousands — of victims.</text>
+    </svg>
+    <figcaption><b>Figure 3</b>Scale of ShinyHunters-attributed and -claimed incidents. Panel A uses a logarithmic scale so that smaller breaches remain legible. Record counts for Drift and Canvas are the actor's claims; Canvas is confirmed as a breach but not at that volume.</figcaption>
+  </figure>
+
+  <div class="d-grid2" style="margin:26px 0">
+    <div class="d-stat"><div class="d-n">US$70m+</div><div class="d-l">Extortion payments attributed by the FBI to the group and its co-conspirators since 2025</div></div>
+    <div class="d-stat"><div class="d-n">~US$425k</div><div class="d-l">Largest individual ransom confirmed in US court filings from the earlier era</div></div>
+    <div class="d-stat"><div class="d-n">13×</div><div class="d-l">Times one victim's dataset was resold, at US$5,000 per sale, per DOJ filings</div></div>
+    <div class="d-stat"><div class="d-n">8 weeks</div><div class="d-l">Approximate operational pause following the September–October 2026 arrests</div></div>
+  </div>
+
+  <h3>Why these sectors</h3>
+  <p>The victim profile is not random. Education, healthcare, financial services and retail recur because each combines three properties the actor monetises: <strong>large volumes of personal data</strong>, <strong>concentrated in a small number of platforms</strong>, and <strong>heavy regulatory consequence if that data is published</strong>. The compliance exposure does much of the negotiating. A university facing FERPA, a hospital facing HIPAA, or a bank facing APRA and the Privacy Act has a stronger incentive to make a problem disappear than a retailer does.</p>
+  <p>Education is the clearest case. Canvas reaches roughly 40 per cent of US schools; PeopleSoft runs the student and HR systems of a large share of the world's universities. Neither sector is well funded for defence, and both operate platforms where a single misconfiguration is shared across thousands of tenants.</p>
+
+  <h3>What payment buys</h3>
+  <p>Instructure's May 2026 agreement is the most instructive case. The company said it received the stolen data back along with "digital confirmation of data destruction", and was told no customer would be separately extorted. The FBI's former senior ransomware official Bryan Vorndran, speaking at Berkeley Law, was blunt about the assurance: there is no reason to believe the actor retained only one copy. A deletion certificate attests to what the actor chose to delete, on systems the actor controls.</p>
+  <p>That does not make payment irrational for every victim. It does mean the decision should be framed as buying time and reducing immediate publication risk, not as remediating the breach. The data is either already replicated or it is not; a payment does not settle the question.</p>
+
+  <h3>Second-order harm</h3>
+  <p>The consequences that matter most are downstream of the leak, not the leak itself. Stolen student and applicant records support highly credible spear-phishing. Medical records support insurance fraud and coercion. Employee data from a law-enforcement agency creates risk to individuals rather than to an institution. And the actor's own escalation — calls to family members, swatting — moves harm from the corporate to the personal in a way that no incident-response plan is designed for.</p>
+</section>
+
+<section id="disruption">
+  <div class="d-sechead"><div class="d-secnum">09</div><h2>Disruption and law enforcement</h2></div>
+  <p class="d-lead">Six years of enforcement action have produced convictions, seizures and extraditions — and no measurable reduction in the group's capacity to operate. The record is worth reading closely, because it explains why the brand keeps coming back.</p>
+
+  <div class="d-tbl-wrap">
+  <table>
+    <thead><tr><th style="width:96px">Date</th><th style="width:190px">Action</th><th>Detail and outcome</th></tr></thead>
+    <tbody>
+      <tr><td>May 2022</td><td>Arrest — Morocco</td><td>Sébastien Raoult, a French national, detained and later extradited to the United States.</td></tr>
+      <tr><td>Jan 2024</td><td>Sentencing — US</td><td>Raoult sentenced in Seattle to three years' imprisonment and about US$5 million in restitution and forfeiture. DOJ describes more than 60 victim companies.</td></tr>
+      <tr><td>Nov 2024</td><td>Indictment — US</td><td>Connor Riley Moucka and John Erin Binns charged over the Snowflake campaign (tracked separately as UNC5537): billions of records from more than ten organisations and roughly US$2.5 million extorted from at least three victims.</td></tr>
+      <tr><td>May–Jun 2025</td><td>Arrests — France</td><td>Four individuals linked to the group and to BreachForums detained. Reporting at the time described the action as a significant blow to the crew's infrastructure.</td></tr>
+      <tr><td>Jun 2025</td><td>Guilty plea — US</td><td>Matthew Lane, 19, pleads guilty to the PowerSchool intrusion; sentenced in November 2025 to four years, three years' supervised release, a US$25,000 fine and US$14.08 million in restitution.</td></tr>
+      <tr><td>Oct 2025</td><td>Seizure — FBI and partners</td><td>BreachForums domains seized and, according to the group's own Telegram statement, backend servers "seized and destroyed" along with database backups back to 2023.</td></tr>
+      <tr><td>15 Sep 2026</td><td>Arrest — Netherlands</td><td>A 24-year-old Amsterdam man detained by the Dutch High Tech Crime Unit with FBI support. Identified in reporting as Pepijn van der Stap, previously known as "Umbreon". Also suspected of attempting to procure two murders abroad. Remanded for 90 days.</td></tr>
+      <tr><td>29 Sep 2026</td><td>Detention — Jordan</td><td>A suspect known as "Rey" or Saif al-Din Khader detained and reportedly cooperating with US authorities.</td></tr>
+      <tr><td>30 Sep 2026</td><td>Leak site offline</td><td>The ShinyHunters data leak site goes dark one day after its deadline for the FBI to retract the May advisory. Reuters could not establish why; the FBI declined to say whether it had acted.</td></tr>
+      <tr><td>Oct 2026</td><td>Arrest — United States</td><td>Edward Dubrovsky, a Canadian cyber-security executive, arrested in Pennsylvania in an extortion investigation reportedly linked to the group. Separately, the FBI announces a further arrest of a suspected co-conspirator.</td></tr>
+      <tr><td>6 Oct 2026</td><td>Contractor removed</td><td>The FBI removes an Accenture contractor after finding that a security patch issued for the affected PeopleSoft platform had not been implemented.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <figure>
+    <img src="assets/dls_statement.jpg" alt="Screenshot of a ShinyHunters data leak site page addressed to the FBI">
+    <figcaption><b>Figure 4</b>The group's leak-site response to the FBI's May 2026 advisory, addressed by name to the Assistant Director of the FBI Cyber Division and the Director. The framing — grievance rather than commerce — is unusual for a financially motivated actor and is itself a pressure tactic. <em>Image: BleepingComputer.</em></figcaption>
+  </figure>
+
+  <h3>Assessment of effect</h3>
+  <p>The measurable effect of the September–October 2026 arrests was a contraction, not a cessation. Okta recorded a significant drop in new phishing-domain registrations for its tracked cluster across September and October after an August peak, followed by a rebound in November. The leak site was unavailable for roughly eight weeks. The group's principal spokesperson stopped responding to journalists and their Telegram account was deleted.</p>
+  <p>Then the operation resumed. The intrusion cluster's infrastructure and tradecraft were consistent before and after the gap — same phishing kit behaviour, same targeting logic, same escalation playbook — which is what led Okta to assess a change of brand affiliation rather than a change of actor. The people who were arrested were replaceable; the capability was not located in them.</p>
+
+  <div class="d-callout">
+    <div class="d-lbl">The Clop episode — a different kind of signal</div>
+    <p>On 18 September 2026 the group breached and defaced the leak site of Clop, a rival ransomware operation, using an unpatched path-traversal flaw in Grav CMS (CVE-2026-42608). It claimed to have taken source code, plugins, logs and the Tor hidden-service private keys, demanded an eight-figure payment plus a public apology, and threatened to publish which companies had quietly paid Clop and how much.</p>
+    <p>Clop moved to a new onion address and said the hijacked server "contained nothing but content". No list of paying victims was published. The episode matters less for what it achieved than for what it demonstrates: an appetite for spectacle, a willingness to attack other criminals, and a working knowledge of web application exploitation that sits oddly beside the group's usual identity-first approach.</p>
+  </div>
+
+  <p>There is also a cautionary lesson in the enforcement record. The people convicted in the Snowflake and PowerSchool cases were not the historic ShinyHunters core, and the brand continued to operate throughout their prosecutions. Treating a conviction as a disruption of "ShinyHunters" overstates what was achieved. Treating it as irrelevant understates the genuine cost imposed on individuals — Raoult's three years, Lane's four, and a US$14 million restitution order are real deterrents to the people who might otherwise take the work.</p>
+
+  <div class="d-panel d-tight">
+    <h4>Where to go next</h4>
+    <p style="margin-bottom:0">Individual profiles of the three named suspects in the 2026 wave — including what is alleged against each, what is contested, and how each connects to other clusters — are in <a href="#people">Section 10</a>. The LAPSUS$ lineage, the UK arrests and the personnel pipeline are in <a href="#lapsus">Section 11</a>.</p>
+  </div>
+</section>
+
+<section id="people">
+  <div class="d-sechead"><div class="d-secnum">10</div><h2>The arrested: individual profiles</h2></div>
+  <p class="d-lead">Three named individuals were detained in the September–October 2026 wave. Only one of them is alleged to be a hacker. The other two matter because of what they reveal about how the ecosystem recruits and how it monetises.</p>
+
+  <div class="d-gallery">
+    <div class="d-shot">
+      <div class="d-frame"><div class="d-none"><span>No publicly<br>released image</span></div></div>
+      <div class="d-cap">
+        <div class="d-nm">Pepijn van der Stap</div>
+        <div class="d-rl">Arrested 15 Sep 2026 · Netherlands</div>
+        <div class="d-cr">No custody photograph has been released. Professional headshots exist on his employer's website and LinkedIn; not reproduced here pending verification.</div>
+      </div>
+    </div>
+    <div class="d-shot">
+      <div class="d-frame"><div class="d-none"><span>No image<br>published</span></div></div>
+      <div class="d-cap">
+        <div class="d-nm">Saif al-Din Khader</div>
+        <div class="d-rl">Detained 29 Sep 2026 · Jordan</div>
+        <div class="d-cr">A minor at the time of detention. No news organisation has published a photograph and none should be.</div>
+      </div>
+    </div>
+    <div class="d-shot">
+      <div class="d-frame"><img src="assets/dubrovsky.jpg" alt="Portrait of Edward Dubrovsky"></div>
+      <div class="d-cap">
+        <div class="d-nm">Edward Dubrovsky</div>
+        <div class="d-rl">Charged 8 Oct 2026 · United States</div>
+        <div class="d-cr">Photograph published with reporting on his arrest. <em>Image: CBC News.</em></div>
+      </div>
+    </div>
+    <div class="d-shot">
+      <div class="d-frame"><img src="assets/kurtaj.jpg" alt="Custody photograph of Arion Kurtaj"></div>
+      <div class="d-cap">
+        <div class="d-nm">Arion Kurtaj</div>
+        <div class="d-rl">Arrested 24 Mar 2022 · Oxford</div>
+        <div class="d-cr">Custody photograph released by police. <em>Image: City of London Police, via BBC News.</em></div>
+      </div>
+    </div>
+    <div class="d-shot">
+      <div class="d-frame"><img src="assets/jubair.jpg" alt="Photograph of Thalha Jubair released by the NCA"></div>
+      <div class="d-cap">
+        <div class="d-nm">Thalha Jubair</div>
+        <div class="d-rl">Arrested 16 Sep 2025 · East London</div>
+        <div class="d-cr">Photograph issued at sentencing. <em>Image: National Crime Agency.</em></div>
+      </div>
+    </div>
+    <div class="d-shot">
+      <div class="d-frame"><img src="assets/flowers.jpg" alt="Photograph of Owen Flowers released by the NCA"></div>
+      <div class="d-cap">
+        <div class="d-nm">Owen Flowers</div>
+        <div class="d-rl">Arrested 6 Sep 2024 · Walsall</div>
+        <div class="d-cr">Photograph issued at sentencing. <em>Image: National Crime Agency.</em></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="d-callout">
+    <div class="d-lbl">A chronology correction worth stating plainly</div>
+    <p>The wave is often described as the arrests that followed the FBI hack. That is true of two of the three. Pepijn van der Stap was detained on <strong>15 September 2026</strong>, six days <em>before</em> ShinyHunters announced the FBI intrusion on 21–22 September. His arrest cannot have been a response to it, although the FBI used the announcement to link the two and to pressure others. The sequence matters analytically: it suggests law enforcement had an independent investigation running against the group before the FBI breach forced the issue into public view.</p>
+  </div>
+
+  <figure style="border:0;background:transparent;margin:28px 0 6px">
+    <svg viewBox="0 0 1000 480" width="100%" role="img" aria-label="Matrix showing which arrested individuals are linked to which clusters, by strength of evidence">
+
+      <g stroke="#1d2734" stroke-width="0.7">
+        <line x1="320" y1="73" x2="960" y2="73"/>
+        <line x1="320" y1="119" x2="960" y2="119"/>
+        <line x1="320" y1="165" x2="960" y2="165"/>
+        <line x1="320" y1="211" x2="960" y2="211"/>
+        <line x1="320" y1="257" x2="960" y2="257"/>
+        <line x1="320" y1="303" x2="960" y2="303"/>
+        <line x1="320" y1="349" x2="960" y2="349"/>
+        <line x1="320" y1="395" x2="960" y2="395"/>
+      </g>
+      <g stroke="#161f2a" stroke-width="0.9">
+        <line x1="380" y1="73" x2="380" y2="395"/>
+        <line x1="480" y1="73" x2="480" y2="395"/>
+        <line x1="580" y1="73" x2="580" y2="395"/>
+        <line x1="680" y1="73" x2="680" y2="395"/>
+        <line x1="780" y1="73" x2="780" y2="395"/>
+        <line x1="880" y1="73" x2="880" y2="395"/>
+      </g>
+
+      <g font-family="Inter, sans-serif" font-size="12.5" fill="#c3cfdd" text-anchor="end">
+        <text x="300" y="100">Pepijn van der Stap</text>
+        <text x="300" y="146">Saif al-Din Khader</text>
+        <text x="300" y="192">Edward Dubrovsky</text>
+        <text x="300" y="238">Arion Kurtaj</text>
+        <text x="300" y="284">Thalha Jubair</text>
+        <text x="300" y="330">Owen Flowers</text>
+        <text x="300" y="376">Tyler Buchanan</text>
+      </g>
+
+      <g font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#a9b8c9" text-anchor="end">
+        <text x="378" y="66" transform="rotate(-38 378 66)">ShinyHunters</text>
+        <text x="478" y="66" transform="rotate(-38 478 66)">SLSH</text>
+        <text x="578" y="66" transform="rotate(-38 578 66)">LAPSUS$</text>
+        <text x="678" y="66" transform="rotate(-38 678 66)">Scattered Spider</text>
+        <text x="778" y="66" transform="rotate(-38 778 66)">BreachForums</text>
+        <text x="878" y="66" transform="rotate(-38 878 66)">Hellcat</text>
+      </g>
+
+      <!-- alleged, denied -->
+      <circle cx="380" cy="96" r="8.5" fill="none" stroke="#e0a94a" stroke-width="1.8"/>
+      <circle cx="380" cy="142" r="8.5" fill="none" stroke="#e0a94a" stroke-width="1.8"/>
+      <circle cx="380" cy="188" r="8.5" fill="none" stroke="#e0a94a" stroke-width="1.8"/>
+      <!-- admitted / administrative -->
+      <circle cx="480" cy="142" r="8" fill="#52c7bd"/>
+      <circle cx="780" cy="142" r="8" fill="#52c7bd"/>
+      <circle cx="880" cy="142" r="8" fill="#52c7bd"/>
+      <!-- convicted / charged -->
+      <circle cx="580" cy="234" r="8" fill="#d95c5c"/>
+      <circle cx="680" cy="280" r="8" fill="#d95c5c"/>
+      <circle cx="680" cy="326" r="8" fill="#d95c5c"/>
+      <circle cx="680" cy="372" r="8" fill="#d95c5c"/>
+      <!-- assessed associate -->
+      <circle cx="580" cy="280" r="8.5" fill="none" stroke="#9b8cd8" stroke-width="1.8"/>
+      <circle cx="580" cy="326" r="8.5" fill="none" stroke="#9b8cd8" stroke-width="1.8"/>
+
+      <g font-family="Inter, sans-serif" font-size="10.5">
+        <circle cx="326" cy="428" r="7" fill="#d95c5c"/><text x="340" y="432" fill="#8a9bb0">Convicted or charged</text>
+        <circle cx="500" cy="428" r="7" fill="#52c7bd"/><text x="514" y="432" fill="#8a9bb0">Self-identified or administrative role</text>
+        <circle cx="790" cy="428" r="7" fill="none" stroke="#e0a94a" stroke-width="1.8"/><text x="804" y="432" fill="#8a9bb0">Alleged, denied</text>
+        <circle cx="326" cy="456" r="7" fill="none" stroke="#9b8cd8" stroke-width="1.8"/><text x="340" y="460" fill="#8a9bb0">Assessed associate, not charged in that cluster</text>
+      </g>
+    </svg>
+    <figcaption><b>Figure 5</b>Associations by evidentiary strength. Two observations follow directly: Khader is the connective node, and the UK LAPSUS$ cohort connects only to LAPSUS$ and Scattered Spider — not to ShinyHunters. The claim that LAPSUS$ members are ShinyHunters members is an assessment about a shared ecosystem, not a documented personnel overlap.</figcaption>
+  </figure>
+
+  <div class="d-profile d-denied">
+    <div class="d-phead">
+      <h3 class="d-pname" style="margin:0">Pepijn van der Stap</h3>
+      <div class="d-palias">"Umbreon" · also reported as a senior figure in the group</div>
+      <div class="d-pmeta">
+        <span><b>Nationality</b> Dutch</span>
+        <span><b>Age</b> 24</span>
+        <span><b>Arrested</b> 15 September 2026, Amsterdam</span>
+        <span><b>Status</b> Detained, 90-day remand</span>
+      </div>
+    </div>
+    <div class="d-pbody">
+      <p><span class="d-plabel">Background</span>Van der Stap is the most unusual figure in this report: a convicted cybercriminal who served his sentence, re-entered the security industry, and was then arrested again. Born in Nijmegen in February 2002, he worked as a software engineer at the Amsterdam security startup <strong>Hadrian</strong> and volunteered for the Dutch Institute for Vulnerability Disclosure (DIVD) while, by his own admission, running an extortion operation under the handle <strong>Umbreon</strong>.</p>
+      <p>That operation ran from August 2020 until his arrest on 23 January 2023. He used RaidForums and Breached to sell stolen data, extorted victims for sums that often exceeded €100,000, and laundered between €1.5 million and €2.7 million. One victim paid €700,000 — and Dutch police found that data was frequently sold on even after payment. He pleaded guilty with a near-full confession, and in November 2023 was sentenced to four years, one suspended, with three years' probation. He asked to remain in custody to continue psychological treatment. He was released in December 2025 and became <strong>offensive security lead at Neo Security</strong>, a Dutch firm.</p>
+      <p><span class="d-plabel">What is alleged</span>The FBI described him as "one of the alleged leaders of ShinyHunters". Dutch police arrested him in a raid by the DSI — the national tactical unit — using flash-bang grenades, and seized his devices. On 29 September the Rotterdam District Court extended his pre-trial detention by 90 days. He is being investigated for participation in a criminal organisation, and separately for <strong>attempted incitement to two murders</strong>: investigators found material on his laptop indicating he had ordered two killings to be carried out abroad. The murder allegation is a separate case from the hacking matter.</p>
+      <p><span class="d-plabel">Links to other clusters</span>His only documented cluster affiliation is the Umbreon persona itself, which traded on the same forums as ShinyHunters and used the same Pokémon iconography. His skill set — database theft, forum resale, direct extortion — belongs to the group's <em>2020–2023</em> era, not to the 2026 identity-first model. There is no public evidence connecting him to Scattered Spider, LAPSUS$ or SLSH.</p>
+      <p><span class="d-plabel">Assessment</span>The link is thematic and circumstantial, and it has been contested on both sides. ShinyHunters denies any association, saying "that individual has no association with us — frankly, we are laughing". Reporting indicates the group's own leader pointed investigators at him. DataBreaches reported that the voice in the audio clip circulating in the case is not his. The Umbreon artwork he used predates his account — it appeared in a 2020 defacement of HackForums, a year before he created the Umbreon identity — which means the imagery alone proves nothing about the FBI breach.</p>
+      <p style="margin-bottom:16px"><strong>Bottom line:</strong> plausible as a legacy-era affiliate or as a convenient scapegoat; unproven either way. <span class="d-chip d-low">Low-to-moderate confidence</span> that he held an operational role in the 2026 campaign. <span class="d-chip d-high">High confidence</span> in the prior conviction and the current detention.</p>
+    </div>
+  </div>
+
+  <div class="d-profile d-admitted">
+    <div class="d-phead">
+      <h3 class="d-pname" style="margin:0">Saif al-Din Khader</h3>
+      <div class="d-palias">"Rey" · "ReyXBF" · "Dedale" · described as the public face of SLSH</div>
+      <div class="d-pmeta">
+        <span><b>Nationality</b> Jordanian</span>
+        <span><b>Age</b> Reported as 16</span>
+        <span><b>Detained</b> 29 September 2026, Jordan</span>
+        <span><b>Status</b> Cooperating with the FBI</span>
+      </div>
+    </div>
+    <div class="d-pbody">
+      <p><span class="d-plabel">Background</span>Khader is the single most connective individual in this ecosystem. From Amman, and a teenager throughout, he accumulated administrative control of an extraordinary number of criminal platforms in a short period: he was an administrator of the <strong>Hellcat</strong> ransomware group's leak site from late 2024, took over as administrator of the most recent incarnation of <strong>BreachForums</strong> in 2024, and was one of three administrators of the <strong>Scattered LAPSUS$ Hunters</strong> Telegram operation from its founding in August 2025.</p>
+      <p>Brian Krebs identified him in November 2025 by correlating infostealer logs with direct contact over Signal. Krebs described him as the "technical operator and public face" of SLSH. Kevin Beaumont, responding to the detention, described him as "one of the kids who got into JLR" — a reference to the Jaguar Land Rover intrusion, one of the most costly cyber attacks in UK history.</p>
+      <p><span class="d-plabel">What is alleged</span>Jordanian authorities detained him on 29 September 2026. He is reported to be cooperating with the FBI and international partners, walking investigators through his devices and correspondence, and his cooperation is described by a source as "critical to ongoing efforts to arrest these hackers". Jordanian state media confirmed an arrest and said investigations were ongoing into "the activities of the group and the groups it is connected with". No charges have been made public.</p>
+      <p><span class="d-plabel">Links to other clusters</span>Khader is the bridge between four: ShinyHunters (alleged senior role), SLSH (admitted administrator), BreachForums (admitted administrator) and Hellcat (admitted administrator). That combination is itself the finding — the same person held the distribution channel, the extortion brand and a ransomware group's leak site.</p>
+      <p><span class="d-plabel">Assessment</span>There is a tension in the record that has not been resolved. Khader told Krebs in November 2025 that he had been cooperating with law enforcement since at least June 2025 and had "not really done anything like breaching into a corp or extortion related since September". Yet the brand he fronted conducted its most aggressive campaign in 2026, including the FBI breach. Either he was a cooperating witness while associates operated under his brand, or his account of withdrawal was self-serving. Both are consistent with the evidence; the second is more likely. <span class="d-chip d-high">High confidence</span> on the administrative roles. <span class="d-chip d-mod">Moderate confidence</span> on the extent of his operational involvement in the FBI intrusion.</p>
+    </div>
+  </div>
+
+  <div class="d-profile d-charged">
+    <div class="d-phead">
+      <h3 class="d-pname" style="margin:0">Edward Dubrovsky</h3>
+      <div class="d-palias">Ransomware negotiator · co-founder of CYPFER · author of "Cyber Extortion: Strategic Response"</div>
+      <div class="d-pmeta">
+        <span><b>Nationality</b> Canadian</span>
+        <span><b>Age</b> 54</span>
+        <span><b>Arrested</b> 8 October 2026, Philadelphia</span>
+        <span><b>Status</b> Charged, in custody</span>
+      </div>
+    </div>
+    <div class="d-pbody">
+      <p><span class="d-plabel">Background</span>Dubrovsky is not alleged to be a hacker. He is a Toronto-area cyber-security executive — co-founder of <strong>CYPFER</strong>, later associated with <strong>CyberSteward</strong> — whose business was negotiating with ransomware operators on behalf of victims. He is the author of a book on cyber extortion response and has been a conference speaker on "coercive advisory, negotiations and settlement services".</p>
+      <p><span class="d-plabel">What is alleged</span>He was arrested at the NetDiligence Cyber Risk Summit in Philadelphia on 8 October 2026 and charged with conspiracy to threaten to impair the confidentiality of information with intent to extort money (18 U.S.C. § 1030(a)(7)(B)) and interference with commerce by threats — Hobbs Act extortion (18 U.S.C. § 1951). The case was transferred to the Eastern District of Texas, where the FBI's ShinyHunters investigation is reportedly centred. The core complaint remains sealed.</p>
+      <p>At the detention hearing, an assistant US attorney said: "The defendant was actually working on behalf of the threat actors." He described the conduct as "essentially a fraud involving his own clients, his own business partners", and said Dubrovsky was "clearly engaged in cryptocurrency exchanges with, among other people, a criminal element".</p>
+      <p><span class="d-plabel">Links to other clusters</span>None to a hacking cluster. The alleged link is to ShinyHunters as a <em>counterparty</em> — a negotiator accused of acting for the criminals rather than the victim. If the allegation holds, he is the bridge between the extortion crew and the advisory industry that exists to resolve its demands.</p>
+      <p><span class="d-plabel">Assessment</span>This is the most consequential arrest of the wave, and the least proven. It attacks the trust model of the entire incident-response industry: victims are told to hire a specialist because the specialist can be trusted to deal with criminals. A negotiator working for the other side converts the recovery process itself into an attack surface. Note the limits: the charges are allegations, the complaint is sealed, and there has been no trial. <span class="d-chip d-mod">Moderate confidence</span> that he will be shown to have acted for the actors; <span class="d-chip d-high">High confidence</span> that the case has already changed how the industry is scrutinised.</p>
+    </div>
+  </div>
+
+  <h3>The 2026 wave at a glance</h3>
+  <div class="d-tbl-wrap">
+  <table>
+    <thead><tr><th style="width:180px">Individual</th><th style="width:130px">Date and place</th><th style="width:150px">Status</th><th>Significance</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Pepijn van der Stap</strong><br><span style="color:var(--dim);font-size:12px">"Umbreon"</span></td><td>15 Sep 2026<br>Amsterdam</td><td>Detained; 90-day remand; separate murder-solicitation inquiry</td><td>Convicted extortionist turned security professional. Named by the FBI as an alleged leader; the group denies it.</td></tr>
+      <tr><td><strong>Saif al-Din Khader</strong><br><span style="color:var(--dim);font-size:12px">"Rey", "Dedale"</span></td><td>29 Sep 2026<br>Jordan</td><td>Detained; cooperating with the FBI; no public charges</td><td>Administrator of SLSH, BreachForums and Hellcat. The most valuable cooperating witness obtained to date.</td></tr>
+      <tr><td><strong>Edward Dubrovsky</strong></td><td>8 Oct 2026<br>Philadelphia</td><td>Charged; detained; case moved to E.D. Texas</td><td>Alleged to have worked for the actors while representing victims. An insider-threat case, not a hacking case.</td></tr>
+      <tr><td><strong>Unnamed co-conspirators</strong></td><td>Sept–Oct 2026</td><td>FBI confirms "multiple" arrests; no names released</td><td>The FBI has said further arrests are expected and that the investigation is active.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>What the human layer tells us</h3>
+  <ul>
+    <li><strong>The ecosystem is small and young.</strong> A teenager in Amman ran the brand's public face, its forum and a ransomware group's leak site simultaneously. Trustwave assessed that SLSH presents as around 30 members but is more likely five people operating multiple personas. Scale in this ecosystem is an illusion created by branding.</li>
+    <li><strong>The labour is recruited early and retained loosely.</strong> Scattered Spider and LAPSUS$ drew members from gaming platforms in their early teens. Several had prior cautions or rehabilitation orders before their major offences — Flowers received a Youth Rehabilitation Order in 2023 and was committing the TfL attack a year later.</li>
+    <li><strong>Insiders are the highest-value target for defenders and investigators alike.</strong> Dubrovsky, if the allegation is proven, and van der Stap, in a different way, both show that the boundary between the criminal crew and the professional services industry is porous.</li>
+    <li><strong>Cooperation is the real disruption mechanism.</strong> Khader's decision to talk is worth more than any single arrest in this wave, because it converts a node with visibility across four clusters into a map.</li>
+  </ul>
+</section>
+
+<section id="lapsus">
+  <div class="d-sechead"><div class="d-secnum">11</div><h2>LAPSUS$ and the talent pipeline</h2></div>
+  <p class="d-lead">LAPSUS$ is the ancestor, not the sibling. It ran for roughly eighteen months, was dismantled by arrests in 2022, and never operated at ShinyHunters' scale — but it wrote the playbook the 2026 campaigns run, and several of its members moved directly into the groups that now carry the ShinyHunters brand.</p>
+
+  <h3>What LAPSUS$ was</h3>
+  <p>LAPSUS$ emerged in 2021 as a loose, English-speaking collective of teenagers and young adults, tracked by Microsoft as <strong>Strawberry Tempest</strong> (and earlier as DEV-0537). It hit an unusual roster of targets in a short period: Nvidia, Samsung, Microsoft, Okta, Vodafone, Revolut and BT among them. Its method was not malware. It was <strong>social engineering at the helpdesk</strong> — calling service desks, impersonating employees and contractors, MFA fatigue, SIM swapping — plus open recruitment of insiders on Telegram, where it advertised for employees at telecom and technology companies willing to sell access.</p>
+  <p>Its monetisation model was also the model ShinyHunters later industrialised: steal data, threaten publication, do not bother encrypting. LAPSUS$ was loud, public and interested in reputation as much as revenue — behaviour that reads now as the prototype for SLSH's branding strategy.</p>
+
+  <div class="d-callout">
+    <div class="d-lbl">Direct answer: the UK arrests</div>
+    <p><strong>On 24 March 2022, City of London Police arrested seven people aged between 16 and 21 in connection with LAPSUS$.</strong> The most prominent was <strong>Arion Kurtaj</strong>, then 16, of Oxford, who used the handle "White". A 17-year-old — later named as <strong>Thalha Jubair</strong> — was arrested in the same operation and charged alongside Kurtaj on 1 April 2022.</p>
+    <p style="margin-bottom:0">Separately, a suspected Brazilian member was arrested in Feira de Santana, Bahia, on 19 October 2022. The UK has remained the centre of gravity for LAPSUS$-linked prosecutions ever since, and the 2025–26 Scattered Spider cases have produced the most significant convictions.</p>
+  </div>
+
+  <div class="d-profile d-admitted">
+    <div class="d-phead">
+      <h3 class="d-pname" style="margin:0">Arion Kurtaj</h3>
+      <div class="d-palias">"White" · "teapotuberhacker" · the LAPSUS$ member most associated with the UK</div>
+      <div class="d-pmeta">
+        <span><b>Nationality</b> British</span>
+        <span><b>Age</b> 21</span>
+        <span><b>Arrested</b> 24 March 2022, Oxford</span>
+        <span><b>Status</b> Sentenced 23 November 2026</span>
+      </div>
+    </div>
+    <div class="d-pbody">
+      <p><span class="d-plabel">Background</span>Kurtaj was the central figure of the UK LAPSUS$ cohort and, on the prosecution case, the group's mastermind. Arrested at 16 in the March 2022 sweep, he was charged with twelve offences. Psychiatrists assessed him as unfit to stand trial because of the severity of his autism; the court proceeded anyway, and the jury was asked not whether he was guilty but whether he had carried out the acts. It found that he had. In December 2023 he was made subject to an indefinite hospital order.</p>
+      <p>His most striking offence was committed <em>after</em> arrest. In September 2022, while on police bail and moved to a Travelodge for his own protection, he hacked Rockstar Games using a mobile phone, the hotel television's Wi-Fi and an Amazon Fire TV Stick, stealing around 90 clips of unfinished Grand Theft Auto VI footage and threatening to release the source code. Rockstar put the cost at close to £4 million.</p>
+      <p><span class="d-plabel">Outcome</span>The hospital order ended, and he was transferred to an ordinary prison in January 2026 after being assessed as fit. On 16 November 2026 he pleaded guilty at Woolwich Crown Court to the Rockstar intrusion and several other offences committed at 16 and 17. On 23 November 2026 he was sentenced to <strong>seven years</strong> — and released on licence the same day, having already served the equivalent time in custody and hospital. The judge's parting words were: "Don't let this happen again."</p>
+      <p style="margin-bottom:16px"><span class="d-plabel">Relevance to ShinyHunters</span>Indirect but important. Kurtaj is the clearest demonstration that the UK cohort's tradecraft — helpdesk impersonation, identity theft, leak-threat extortion — was fully formed in 2021–22, years before ShinyHunters adopted it at scale. He is not documented as a ShinyHunters member.</p>
+    </div>
+  </div>
+
+  <div class="d-profile d-admitted">
+    <div class="d-phead">
+      <h3 class="d-pname" style="margin:0">Thalha Jubair</h3>
+      <div class="d-palias">"EarthtoStar" · "Brad" · "Austin" · "@autistic"</div>
+      <div class="d-pmeta">
+        <span><b>Nationality</b> British</span>
+        <span><b>Age</b> 20</span>
+        <span><b>Arrested</b> 16 September 2025, East London</span>
+        <span><b>Status</b> Sentenced to 5 years 6 months</span>
+      </div>
+    </div>
+    <div class="d-pbody">
+      <p><span class="d-plabel">Background</span>Jubair was the 17-year-old charged alongside Kurtaj in April 2022 and convicted in the 2023 trial, receiving an 18-month Youth Rehabilitation Order that, on the court's later finding, was largely ignored. He grew up in a council flat in Bow, East London, the son of two care workers, and was described in mitigation as a loner who had been introduced to hacking by older actors at 13.</p>
+      <p><span class="d-plabel">What he did</span>Between 31 August and 3 September 2024 he and Owen Flowers attacked Transport for London, streaming the sixteen-hour intrusion online. They bought partial TfL credentials on criminal forums, reset two-factor authentication on employee accounts, and impersonated an employee to talk a helpdesk into a password reset. The attack rendered 148 systems inoperable, forced all 27,000 staff to attend an office for a password reset, and cost TfL a reported £29 million in loss and recovery. The NCA called it the largest cyber crime prosecution ever brought before the UK courts.</p>
+      <p>Separately, the US charged him in September 2025 over at least <strong>120 intrusions and 47 US victims</strong> between May 2022 and September 2025, with victims paying more than <strong>US$115 million</strong> in ransom. The complaint alleges he took part in intrusions at a US critical-infrastructure company and the US Courts, and that during a July 2024 server seizure — in which law enforcement seized about US$36 million in cryptocurrency — he moved roughly US$8.4 million of victim funds to another wallet. If convicted in the US he faces a maximum of 95 years.</p>
+      <p><span class="d-plabel">Outcome</span>He and Flowers pleaded guilty on 22 June 2026, the day their trial was due to begin, and were each sentenced at Woolwich Crown Court on 16 July 2026 to five years and six months. Jubair had 22 previous convictions in the UK, including 13 for fraud and one for blackmail.</p>
+      <p style="margin-bottom:16px"><span class="d-plabel">Relevance to ShinyHunters</span>Jubair is the closest thing to a documented personnel bridge. He is described by researchers as LAPSUS$-adjacent — an associate of Kurtaj — and as a leading member of Scattered Spider, which supplied access to the ShinyHunters-branded campaigns. Kevin Beaumont's assessment is blunt: Jubair was "the key guy behind LAPSUS$/Scattered Spider/ShinyHunters and basically most of the big cyber incidents of the past 5 years". That is one researcher's judgement, not a court finding, and no charge links him directly to a ShinyHunters-branded extortion.</p>
+    </div>
+  </div>
+
+  <div class="d-profile d-charged">
+    <div class="d-phead">
+      <h3 class="d-pname" style="margin:0">Owen Flowers</h3>
+      <div class="d-palias">Described by the NCA as a leading member of Scattered Spider</div>
+      <div class="d-pmeta">
+        <span><b>Nationality</b> British</span>
+        <span><b>Age</b> 18</span>
+        <span><b>Arrested</b> 6 Sep 2024, Walsall; again 16 Sep 2025</span>
+        <span><b>Status</b> Sentenced to 5 years 6 months</span>
+      </div>
+    </div>
+    <div class="d-pbody">
+      <p><span class="d-plabel">Background</span>Flowers, from Walsall in the West Midlands, was first arrested in February 2021 at the age of 14. In 2023, still a juvenile, he received a Youth Rehabilitation Order for hacking with <strong>LAPSUS$</strong>, whose targets included Nvidia and BT. He was arrested again in July 2025 as one of four people detained over the Marks &amp; Spencer, Harrods and Co-op intrusions, and has been linked in reporting to the 2023 MGM Resorts ransomware attack.</p>
+      <p><span class="d-plabel">What he did</span>He was arrested for the TfL attack on 6 September 2024 — and at the point of arrest was found to be in the process of hacking two US healthcare providers, SSM Health Care and Sutter Health. Police seized laptops, towers, hard drives and USB sticks; one laptop held a screenshot showing connectivity to TfL infrastructure and videos he had recorded of Jubair inside TfL's systems. He was arrested a second time for breaching bail conditions on device use.</p>
+      <p style="margin-bottom:16px"><span class="d-plabel">Outcome and relevance</span>Sentenced on 16 July 2026 to five years and six months for the TfL attack and the US healthcare intrusions. His trajectory — LAPSUS$ in 2021–23, Scattered Spider in 2024–25 — is the clearest individual illustration of the pipeline this report describes: the same people, rebadged, escalating.</p>
+    </div>
+  </div>
+
+  <h3>How LAPSUS$ connects to ShinyHunters</h3>
+  <p>Three mechanisms, in ascending order of how well evidenced they are.</p>
+  <div class="d-tbl-wrap">
+  <table>
+    <thead><tr><th style="width:150px">Mechanism</th><th>What it means</th><th style="width:120px">Evidence</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Playbook</strong></td><td>Helpdesk impersonation, MFA capture, insider recruitment, and extortion by threat of publication rather than encryption. ShinyHunters did not invent any of this; it scaled it and aimed it at SaaS platforms.</td><td><span class="d-chip d-high">Strong</span></td></tr>
+      <tr><td><strong>Brand</strong></td><td>On 8 August 2025 a Telegram channel merged the names of Scattered Spider, LAPSUS$ and ShinyHunters into "Scattered LAPSUS$ Hunters", marketed as extortion-as-a-service. LAPSUS$ contributed what one analyst called "reputational capital" — a name that still frightened people three years after the group stopped operating.</td><td><span class="d-chip d-high">Strong</span></td></tr>
+      <tr><td><strong>Personnel</strong></td><td>Individual overlap: Jubair is described as LAPSUS$-adjacent and a leading Scattered Spider member; Flowers moved from LAPSUS$ to Scattered Spider; Kurtaj's cohort fed the same social networks. No public evidence shows a LAPSUS$ member running a ShinyHunters-branded intrusion.</td><td><span class="d-chip d-mod">Partial</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p>Trustwave's analysis of SLSH is worth quoting because it cuts against the branding: the group presents as roughly 30 members but is probably closer to five people managing multiple personas. The one technically credible figure it identifies is <strong>"yuka"</strong>, also known as Yukari or Cvsp — an exploit developer and initial access broker assessed to be a genuine former ShinyHunters member, with previous associations to the BlackLotus UEFI bootkit and the Medusa rootkit, and a lineage back to claimed exploitation of Oracle Access Manager in 2021. Trustwave also identifies <strong>"shinycorp"</strong> (also @sp1d3rhunters, @sloke48, @shinyc0rp) as the principal orchestrator and brand manager, and <strong>"Alg0d"</strong> as a data broker and negotiator.</p>
+
+  <div class="d-callout">
+    <div class="d-lbl">So is LAPSUS$ still operating?</div>
+    <p>Almost certainly not as an organisation. Microsoft and others assessed the group as effectively inactive after September 2022, with members dispersing. What survives is the <em>name</em>, used in the SLSH branding and occasionally revived by people who were never part of it. The NCA said in July 2026 that its action against Jubair and Flowers "effectively halted" Scattered Spider's criminal activity, with Microsoft confirming the arrests materially degraded the group's capability — a stronger claim than anything said after the ShinyHunters arrests, and one worth testing against 2027 activity.</p>
+  </div>
+</section>
+
+<section id="status">
+  <div class="d-sechead"><div class="d-secnum">12</div><h2>Current status — November 2026</h2></div>
+  <p class="d-lead">As at the date of this briefing the operation is active, re-branded and, on the available evidence, conducting business as usual under a new name.</p>
+
+  <p>Two developments define the current picture. First, a data leak site branded <strong>INCEPTION</strong> appeared on 16 November 2026 carrying organisations that Okta had previously observed being targeted by the same intrusion cluster that fed the ShinyHunters leak site. Okta's analysis found the infrastructure was registered between six and 19 days before the targets were named — the same publication lag it had measured against the ShinyHunters site between March and September.</p>
+  <p>Second, on 23 November a new Tor site appeared announcing a ShinyHunters return in Russian and English, disowning impostors, denouncing a detained former member as cooperating with authorities, and promising a new content delivery network for stolen data. The announcement was authenticated with two PGP keys created in January and August 2020 — keys that had been formally revoked in March 2026 when the group published a replacement.</p>
+
+  <figure>
+    <img src="assets/okta_domains.jpg" alt="Chart of relative monthly phishing domain registrations attributed to the cluster, March to November 2026">
+    <figcaption><b>Figure 6</b>Relative monthly volume of domain registrations attributed to the cluster Okta tracks as O-UNC-053, March–November 2026. The August peak, the September–October contraction and the November rebound align with the arrest wave and the subsequent re-brand. <em>Image: Okta Threat Intelligence.</em></figcaption>
+  </figure>
+
+  <figure>
+    <img src="assets/return_msg.jpg" alt="Screenshot of the November 2026 ShinyHunters return announcement">
+    <figcaption><b>Figure 7</b>The 23 November 2026 return announcement. The operators say they will communicate only through an Exploit forum account held since 2020 and the new Tor site, and that they have rotated the key used by the detained member. <em>Image: BleepingComputer.</em></figcaption>
+  </figure>
+
+  <h3>What the PGP evidence does and does not prove</h3>
+  <p>BleepingComputer verified that the November messages were signed with private keys corresponding to the group's known 2020 public keys, including the key used to authenticate communications with the outlet in August 2025. That establishes access to the private key material — it does not establish that the same people are operating.</p>
+  <p>The keys are widely believed to have circulated among multiple individuals over six years. The March 2026 replacement key was <em>not</em> used to sign the November messages, which leaves open the possibility that the returning operators hold the older keys but not the current one. The most defensible reading is that a group with genuine historical access to ShinyHunters infrastructure and branding has resumed activity, and that its relationship to the pre-arrest leadership is unresolved.</p>
+
+  <div class="d-panel d-tight">
+    <h4>Bottom line on status</h4>
+    <p style="margin-bottom:0">For defensive purposes the distinction barely matters. The phishing infrastructure, the targeting logic, the extortion ladder and the leak-site mechanics are unchanged. An organisation that was exposed in September 2026 is exposed in December 2026, under either name.</p>
+  </div>
+</section>
+
+<section id="outlook">
+  <div class="d-sechead"><div class="d-secnum">13</div><h2>Outlook to end-2027</h2></div>
+  <p class="d-lead">Three drivers determine what happens next: whether law enforcement converts arrests into infrastructure seizure, whether the actor productises ransomware, and whether platform vendors close the authorisation gaps it exploits. The scenarios below are judgements, not forecasts, and they are not mutually exclusive.</p>
+
+  <div class="d-tbl-wrap">
+  <table>
+    <thead><tr><th style="width:150px">Scenario</th><th style="width:84px">Likelihood</th><th>Narrative</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>Continuity</strong><br><span style="color:var(--dim);font-size:12px">The brand endures</span></td>
+        <td><span class="d-chip d-high">Most likely</span><br><span style="font-family:var(--mono);font-size:11px;color:var(--muted)">~55%</span></td>
+        <td>The operation continues under INCEPTION or a further name, with vishing and OAuth abuse as the core. Tempo returns to 2025 levels within two quarters. Arrests continue to remove individuals without affecting output. Exploitation remains episodic and opportunistic rather than systematic.</td>
+      </tr>
+      <tr>
+        <td><strong>Escalation</strong><br><span style="color:var(--dim);font-size:12px">From theft to encryption</span></td>
+        <td><span class="d-chip d-mod">Plausible</span><br><span style="font-family:var(--mono);font-size:11px;color:var(--muted)">~25%</span></td>
+        <td>The long-promised "shinysp1d3r" ransomware moves from concept to deployment, adding encryption to the extortion model. This would raise the stakes for victims, invite a more aggressive law-enforcement response, and put the group into direct competition with established ransomware-as-a-service operations. No victims had been publicly confirmed as at mid-2026.</td>
+      </tr>
+      <tr>
+        <td><strong>Fragmentation</strong><br><span style="color:var(--dim);font-size:12px">The name outlives the capability</span></td>
+        <td><span class="d-chip d-mod">Plausible</span><br><span style="font-family:var(--mono);font-size:11px;color:var(--muted)">~15%</span></td>
+        <td>Continued arrests, internal disputes over proceeds, and the loss of key infrastructure degrade the original cluster. The brand survives as cover for lower-skilled impersonators, producing a rise in poorly executed but still damaging attacks and a fall in average ransom yield.</td>
+      </tr>
+      <tr>
+        <td><strong>Structural decline</strong><br><span style="color:var(--dim);font-size:12px">The gaps close</span></td>
+        <td><span class="d-chip d-low">Unlikely</span><br><span style="font-family:var(--mono);font-size:11px;color:var(--muted)">~5%</span></td>
+        <td>Widespread adoption of phishing-resistant authentication, consent governance and guest-user hardening removes the access paths the group depends on. Possible only over a multi-year horizon; the installed base of legacy SaaS configuration is too large for rapid change.</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Indicators to watch</h3>
+  <ul>
+    <li><strong>A ransomware payload with confirmed victims.</strong> Would signal the escalation scenario and change the risk calculus for every sector.</li>
+    <li><strong>Seizure of the new infrastructure</strong>, rather than further individual arrests. Would be the first evidence of a strategy aimed at capability rather than people.</li>
+    <li><strong>Disputes between competing ShinyHunters-branded leak sites.</strong> Would indicate fragmentation and increase the risk of fraudulent extortion attempts against organisations that were never breached.</li>
+    <li><strong>Vendor default changes.</strong> Salesforce's decision to change the default that allowed any end user to authorise a connected app is the single most consequential defensive change of 2026; watch for equivalent moves from other SaaS providers.</li>
+    <li><strong>Expansion into legal, private equity and M&A targets</strong> under the BlackFile and UNC6671 labels — a shift from volume data to deal-sensitive information with far higher per-record value.</li>
+  </ul>
+</section>
+
+<section id="australia">
+  <div class="d-sechead"><div class="d-secnum">14</div><h2>Implications for Australian organisations</h2></div>
+  <p class="d-lead">Australia is not a peripheral market for this actor. The Qantas incident is the clearest documented case anywhere of how a single helpdesk call, a default platform setting and a delegated authorisation combine into a five-million-person breach.</p>
+
+  <h3>The Qantas case, in detail</h3>
+  <p>On Saturday 28 June 2025 an attacker telephoned an agent at an overseas contact centre operated by a third-party provider for Qantas, posing as Qantas IT support and offering to help with an issue the agent might be experiencing. The caller directed the agent to a Salesforce-related page and walked them through steps presented as closing an IT support ticket. The agent entered an eight-digit connection code that registered an attacker-controlled tool — a modified version of Salesforce's own Data Loader — as a trusted connected application.</p>
+  <p>The tool inherited the agent's permissions and ran bulk API queries, extracting about 5.67 million customer records, including those of approximately 5.12 million Australians. Qantas identified the unauthorised login and revoked access on 30 June, disclosed publicly on 2 July, and began notifying affected customers from 9 July. The data was published on 12 October 2025 after a ransom deadline passed, despite a New South Wales Supreme Court injunction.</p>
+
+  <div class="d-panel">
+    <h4>The regulator's finding — read it precisely</h4>
+    <p>On 16 July 2026 the Office of the Australian Information Commissioner published the report of its preliminary inquiries and closed them without commencing a Commissioner-initiated investigation. The Commissioner, Carly Kind, found the evidence did not support the likelihood that Qantas had failed to take reasonable steps to protect the information (APP 11), or to ensure its overseas provider complied with the APPs (APP 8).</p>
+    <p style="margin-bottom:8px">Three things about that outcome are easy to misread:</p>
+    <ul style="margin-bottom:8px">
+      <li>The OAIC examined the incident for nearly a year, from 11 July 2025 to 1 June 2026, with access to Qantas documents. This was not a cursory review.</li>
+      <li>The report expressly makes <strong>no concluded findings</strong> and is not an endorsement of Qantas's practices. The Commissioner retains the power to investigate later.</li>
+      <li>A representative complaint brought by Maurice Blackburn, and individual complaints, continue on a separate track.</li>
+    </ul>
+    <p style="margin-bottom:0">The most useful sentence in the report for defenders is the one about causation: the OAIC considered it unlikely that standard social engineering training would have stopped the attack, because the training most organisations run targets credential theft, not the persuasion of an employee into authorising a legitimate-looking system connection. The vulnerability was structural — a platform default — not a training failure.</p>
+  </div>
+
+  <p>The regulatory outcome should not be read as a reduction in obligation. It reflects a finding that Qantas could evidence supplier oversight, contract terms and access controls, and that the specific mechanism was not reasonably foreseeable at the time. An organisation that cannot evidence those things, or that experiences the same attack in 2027 after two years of public reporting on this exact technique, would be in a materially different position.</p>
+
+  <h3>Where Australian exposure sits</h3>
+  <ul>
+    <li><strong>SaaS concentration.</strong> Australian enterprises run customer operations on Salesforce, ServiceNow, Workday and Microsoft 365, frequently with dozens of connected applications and no complete inventory of which hold grants.</li>
+    <li><strong>Offshore service delivery.</strong> Contact centres and business process outsourcers in the Philippines, India and Fiji hold privileged access to Australian customer data and are the primary vishing target. Contractual security clauses rarely address the specific scenario of an agent being talked into authorising an application.</li>
+    <li><strong>Higher education.</strong> Australian universities run PeopleSoft and Canvas at scale, are highly visible, hold large international student datasets, and were explicitly in scope of the 2026 PeopleSoft campaign.</li>
+    <li><strong>Financial services.</strong> CPS 234 requires an information security capability commensurate with the threat and imposes notification obligations for material incidents. A data-theft extortion event with no encryption still engages the standard.</li>
+    <li><strong>Critical infrastructure.</strong> SOCI Act risk-management obligations apply to the availability and integrity of critical assets; the actor's willingness to deface and disrupt raises this from a confidentiality problem to an availability one.</li>
+  </ul>
+
+  <h3>What the board should hear</h3>
+  <p>Three points, in order. First, <strong>this is an identity problem, not a malware problem</strong> — the controls that matter are phishing-resistant authentication, application consent governance and least-privilege authorisation, and the investment case is in identity, not endpoint. Second, <strong>the harm is to people</strong> — staff and customers whose data is published, and staff who may be contacted directly by the actor; the response plan needs a welfare and communications component that most incident-response plans lack. Third, <strong>payment is a commercial decision with an uncertain return</strong> — it may buy time, it does not buy deletion, and the decision should be made with legal counsel and law enforcement engaged, not by the security team alone.</p>
+
+  <div class="d-callout">
+    <div class="d-lbl">A specific question worth asking every supplier</div>
+    <p>"Can a non-administrator end user in your platform authorise a third-party application to access our data, and if so, what approval gate exists?" If the answer is "yes, by default", the organisation is running the Qantas configuration. This is a configuration question, not a contract question, and it can be tested in an afternoon.</p>
+  </div>
+</section>
+
+<section id="defence">
+  <div class="d-sechead"><div class="d-secnum">15</div><h2>Defensive posture</h2></div>
+  <p class="d-lead">Ranked by how directly each control breaks the intrusion chain. The first three would have stopped, or materially degraded, the majority of the incidents in this report — including Qantas, Canvas and the Salesforce campaigns.</p>
+
+  <div class="d-tbl-wrap">
+  <table>
+    <thead><tr><th style="width:34px">#</th><th style="width:210px">Control</th><th>Why it matters against this actor</th><th style="width:86px">Effort</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td><strong>Phishing-resistant authentication</strong> — FIDO2/WebAuthn passkeys or device-bound credentials, enforced in policy for all users, with priority on service desk, IT administration and anyone who can authorise applications.</td>
+        <td>Okta states plainly that the phishing kits used against its customers cannot bypass phishing-resistant methods. This single control defeats the AiTM and MFA-capture variants outright.</td>
+        <td><span class="d-chip d-mod">Medium</span></td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td><strong>Application consent governance</strong> — disable end-user self-authorisation of connected apps, require administrative approval, maintain a live inventory of OAuth grants and refresh tokens, and review quarterly.</td>
+        <td>The Qantas breach turned on a default that let any end user authorise a third-party app. Consent phishing and stolen refresh tokens are the actor's most efficient access path and its most durable persistence.</td>
+        <td><span class="d-chip d-mod">Medium</span></td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td><strong>Service-desk verification procedures</strong> — no remote-guided application authorisation, no credential or MFA disclosure, callback verification to a known number for privileged actions, and a hard rule that IT never asks a user to enter a connection code.</td>
+        <td>The actor's signature is a phone call to a helpdesk. The OAIC found standard security-awareness training would likely not have prevented the Qantas attack, because it does not address this specific request pattern. Procedural control beats awareness training here.</td>
+        <td><span class="d-chip d-high">Low</span></td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td><strong>Guest-user and public-site hardening</strong> — audit Experience Cloud guest profiles, remove object and field access not explicitly required, and test whether records can be queried without authentication.</td>
+        <td>The March 2026 campaign scanned for exactly this misconfiguration and exported everything reachable, bypassing the platform's own query limit.</td>
+        <td><span class="d-chip d-high">Low</span></td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td><strong>Internet-facing application patching</strong> — including PeopleSoft EMHub. If the service is not required, disable it; otherwise block <code>/PSEMHUB/*</code> and <code>/PSIGW/HttpListeningConnector</code> at the perimeter and apply Oracle critical patch updates on schedule.</td>
+        <td>CVE-2026-35273 was exploited as a zero-day against more than 100 organisations, and the FBI's own breach came through an unapplied patch on a contractor-managed system.</td>
+        <td><span class="d-chip d-mod">Medium</span></td>
+      </tr>
+      <tr>
+        <td>6</td>
+        <td><strong>Conditional access and token protection</strong> — device compliance requirements for sensitive applications, token binding where the platform supports it, blocking of legacy authentication, and network-zone rules that challenge hosting-provider and anonymising ASNs.</td>
+        <td>Compromised identities are used from attacker-registered devices on hosting infrastructure. Device and network context is often the only anomaly available.</td>
+        <td><span class="d-chip d-mod">Medium</span></td>
+      </tr>
+      <tr>
+        <td>7</td>
+        <td><strong>SaaS egress anomaly detection</strong> — baseline normal export volumes per user and per application, and alert on bulk API jobs, mass report exports and first-time integrations.</td>
+        <td>Collection is done through the platform's own API and looks like a legitimate integration. Volume and novelty are the detectable signals, not the protocol.</td>
+        <td><span class="d-chip d-mod">Medium</span></td>
+      </tr>
+      <tr>
+        <td>8</td>
+        <td><strong>Secrets hygiene</strong> — scan repositories and CI/CD pipelines continuously, rotate anything exposed, and treat integration credentials as production secrets with owners and expiry dates.</td>
+        <td>The Drift and Klue incidents both began with a credential that should not have existed or should have been revoked years earlier.</td>
+        <td><span class="d-chip d-high">Low</span></td>
+      </tr>
+      <tr>
+        <td>9</td>
+        <td><strong>Supplier and integration risk assessment</strong> — for every SaaS vendor with an OAuth grant, ask what scopes it holds, how it stores refresh tokens, how quickly it can revoke, and what happens to your data if it is compromised.</td>
+        <td>The platform multiplier works in the attacker's favour because customers cannot see the vendor's security posture. Contractual assurance and revocation testing reduce the blast radius.</td>
+        <td><span class="d-chip d-mod">Medium</span></td>
+      </tr>
+      <tr>
+        <td>10</td>
+        <td><strong>Extortion-specific incident readiness</strong> — a pre-agreed decision framework for payment, named legal counsel, pre-briefed communications, law-enforcement contacts (ACSC/ReportCyber, AFP), and a staff-welfare plan that anticipates direct contact.</td>
+        <td>The actor's escalation includes calls to family members and swatting. Most incident-response plans have no procedure for that, and decisions made under a 72-hour clock without preparation are usually poor ones.</td>
+        <td><span class="d-chip d-high">Low</span></td>
+      </tr>
+      <tr>
+        <td>11</td>
+        <td><strong>Audit-log completeness</strong> — ingest IdP, SaaS audit and cloud control-plane logs into a searchable store with at least 12 months retention, including data-access events.</td>
+        <td>Without object-level logging there is no way to establish what was taken. Unit 42's 2024 case turned on exactly this absence, and it is still the most common investigative gap.</td>
+        <td><span class="d-chip d-mod">Medium</span></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="d-callout">
+    <div class="d-lbl">A note on control 3</div>
+    <p>It is worth being explicit about why process beats awareness here. Security-awareness training teaches people to distrust unexpected requests for credentials. It does not teach them to distrust a caller who cites a ticket number, offers to stay on the line, and walks them through a legitimate administrative interface. The request looks like help. The only reliable control is a rule that certain actions are never performed under remote direction, combined with a verification path the caller cannot manipulate.</p>
+  </div>
+</section>
+
+<section id="detection">
+  <div class="d-sechead"><div class="d-secnum">16</div><h2>Detection opportunities</h2></div>
+  <p class="d-lead">Behavioural signals by telemetry source. These are hunting hypotheses, not vendor rules — thresholds need local baselining.</p>
+
+  <div class="d-tbl-wrap">
+  <table>
+    <thead><tr><th style="width:170px">Telemetry</th><th style="width:250px">Behaviour to hunt</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Identity provider</strong><br><span style="font-size:11.5px;color:var(--dim)">Okta, Entra, Google</span></td><td>New device enrolment followed by immediate privileged action; MFA factor added or reset; authentication from hosting or anonymising ASNs; success after a burst of failures</td><td>Registering their own device is a consistent step in the SSO variant. Correlate enrolment with subsequent application authorisation within minutes.</td></tr>
+      <tr><td><strong>Salesforce</strong></td><td>Creation of a ConnectedApplication; new OAuth token issuance to an unknown client; Bulk API 2.0 job creation; mass report exports; guest-user queries returning record counts near or above 2,000</td><td>The 2,000-record guest-user limit is a known constraint the actor engineered around, so volume just above the cap is a strong signal. Review <code>SetupAuditTrail</code> and event log files.</td></tr>
+      <tr><td><strong>Microsoft 365</strong></td><td>User consent to a new enterprise application; new service principal; mailbox forwarding rule created shortly after consent; anomalous SharePoint or OneDrive download volume</td><td>Consent events are frequently unreviewed because they are user-initiated and technically legitimate.</td></tr>
+      <tr><td><strong>Endpoint</strong></td><td>MeshCentral agent binaries; <code>meshctrl.js</code> execution; <code>sshpass</code>; <code>zstd</code> archiving of large directories; files named <code>*fanout.sh</code> or <code>README-IF-YOU-SEE-THIS-YOUVE-BEEN-HACKED.TXT</code></td><td>Filenames are high-fidelity and were published by Mandiant with hashes. Block and alert on the marker file name across all filesystems.</td></tr>
+      <tr><td><strong>Network</strong></td><td>Outbound SMB (TCP 445) from application servers to internet hosts; DNS resolution of lookalike domains; TLS sessions to newly registered domains; long-lived SSH from a web tier</td><td>Outbound 445 from a PeopleSoft host is the NetNTLM coercion path and should essentially never occur.</td></tr>
+      <tr><td><strong>Web logs</strong></td><td>POST requests to <code>/PSEMHUB/hub</code> or <code>/PSIGW/HttpListeningConnector</code> from external addresses; loopback addresses in request parameters (SSRF); new <code>.jsp</code> files under <code>PSEMHUB.war</code></td><td>Restrict these endpoints at the perimeter rather than relying on WAF body inspection, which Mandiant notes can be bypassed.</td></tr>
+      <tr><td><strong>Email</strong></td><td>Inbound messages from tutanota and OnionMail domains; subject lines referencing a deadline and data publication; messages addressed to executives and security contacts simultaneously</td><td>Preserve headers and full bodies — they are evidence, and the actor's own emails have been used to link campaigns.</td></tr>
+      <tr><td><strong>DNS / certificate transparency</strong></td><td>Newly registered domains matching <code>legal-&lt;brand&gt;</code>, <code>&lt;brand&gt;-legal</code>, or containing the organisation's name plus a function word; Cloudflare-fronted domains registered in the last 48 hours</td><td>Okta publishes the pattern and notes registration typically occurs within a day of the campaign starting. Monitor CT logs for your brand strings.</td></tr>
+      <tr><td><strong>Helpdesk / ITSM</strong></td><td>Password reset or MFA reset requests that originate from an inbound call rather than a ticket; tickets created and closed within the same call; requests to "connect an application"</td><td>The most under-instrumented source in most organisations, and the one closest to the actual attack.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="gaps">
+  <div class="d-sechead"><div class="d-secnum">17</div><h2>Intelligence gaps</h2></div>
+  <p class="d-lead">What remains unknown, and what would close it. These are the questions a collection plan would task.</p>
+
+  <div class="d-tbl-wrap">
+  <table>
+    <thead><tr><th style="width:250px">Gap</th><th>Why it matters</th><th style="width:210px">What would resolve it</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Membership, size and hierarchy</strong></td><td>Every estimate in circulation is inferred from behaviour. No roster has ever been established, and the arrests have not produced a public organisational picture.</td><td>Court filings and plea agreements; seized-device reporting; informant testimony</td></tr>
+      <tr><td><strong>Relationship between INCEPTION and the pre-arrest group</strong></td><td>Determines whether the November activity is continuity, succession or impersonation — and therefore whether historical targeting data remains predictive.</td><td>Cryptographic linkage to the March 2026 replacement key; infrastructure overlap analysis; negotiation transcripts</td></tr>
+      <tr><td><strong>Total revenue</strong></td><td>The FBI's US$70 million figure is a floor established by investigation, not a total. It cannot support conclusions about the group's capacity to sustain operations.</td><td>Blockchain tracing of identified wallets; victim disclosure; seized financial records</td></tr>
+      <tr><td><strong>Status of the ransomware project</strong></td><td>An operational encryptor would change the threat model for every sector and force a different defensive posture.</td><td>Malware sample analysis; leak-site behaviour; vendor reporting on "shinysp1d3r"</td></tr>
+      <tr><td><strong>True scale of the PeopleSoft campaign</strong></td><td>More than 100 organisations were notified, but notification is not compromise. The number actually breached is unknown.</td><td>Victim disclosure; leak-site corpus analysis; national CERT aggregate reporting</td></tr>
+      <tr><td><strong>Australian victims beyond Qantas</strong></td><td>The Canvas incident was reported to have affected Australian educational organisations, and the PeopleSoft campaign reached Australian universities. No consolidated Australian picture exists.</td><td>OAIC notifiable data breach statistics; sector regulator reporting; university disclosure</td></tr>
+      <tr><td><strong>Authenticity of the FBI data claim</strong></td><td>The actor claims 2–3 TB covering "mostly all" agents and applicants. The FBI has confirmed an incident but not the scope. The difference matters for the risk to individuals.</td><td>Official notification to affected personnel; congressional testimony; court filings</td></tr>
+      <tr><td><strong>Extent of impersonation</strong></td><td>Some incidents attributed to ShinyHunters are committed by unrelated actors using the name. Without discrimination, victim organisations may misjudge the threat and negotiators may deal with the wrong party.</td><td>PGP verification discipline; infrastructure comparison; consistent reporting standards from vendors</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="d-panel d-tight">
+    <h4>Method note</h4>
+    <p style="margin-bottom:0">This assessment applied a key assumptions check and an analysis of competing hypotheses to the central question — whether the 2026 activity represents one actor or several operating under a shared brand. The single-actor hypothesis was rejected on the weight of inconsistent evidence: differing cluster behaviour, Google's explicit separation of intrusion from extortion, the observed time gap between theft and demand, and the group's own public denials of incidents later attributed to it. The residual uncertainty is not whether the brand is shared, but how much coordination sits behind the sharing.</p>
+  </div>
+</section>
+
+<section id="sources">
+  <div class="d-sechead"><div class="d-secnum">18</div><h2>Sources</h2></div>
+  <p class="d-lead">All sources are open. Links point to the specific article or document cited, not to publisher home pages. Where a figure originates from the actor, the source is the report that records the claim.</p>
+
+  <h3>Primary and official</h3>
+  <ol class="d-srcs">
+    <li><a href="https://attack.mitre.org/groups/G1057">ShinyHunters — Group G1057</a><br><span class="d-pub">MITRE ATT&amp;CK · created 29 July 2026</span></li>
+    <li><a href="https://attack.mitre.org/campaigns/C0059">Salesforce Data Exfiltration — Campaign C0059</a><br><span class="d-pub">MITRE ATT&amp;CK · last modified 9 October 2026</span></li>
+    <li><a href="https://www.ic3.gov/PSA/2026/PSA260515">ShinyHunters: Cyber Criminal Group Attacks Learning Management System</a><br><span class="d-pub">FBI / IC3 Public Service Announcement · 15 May 2026</span></li>
+    <li><a href="https://www.ic3.gov/CSA/2025/250912.pdf">Cyber Criminal Groups UNC6040 and UNC6395 Compromising Salesforce Instances</a><br><span class="d-pub">FBI FLASH · 12 September 2025</span></li>
+    <li><a href="https://www.fbi.gov/video-repository/shinyhunters-arrested-092926.mp4/view">FBI announces ShinyHunters arrest</a><br><span class="d-pub">FBI · 29 September 2026</span></li>
+    <li><a href="https://www.politie.nl/nieuws/2026/september/29/11-verdachte-aangehouden-in-onderzoek-naar-hackersgroep-shinyhunters.html">Verdachte aangehouden in onderzoek naar hackersgroep ShinyHunters</a><br><span class="d-pub">Politie Nederland · 29 September 2026</span></li>
+    <li><a href="https://www.justice.gov/usao-wdwa/pr/member-notorious-international-hacking-crew-sentenced-prison">Member of notorious international hacking crew sentenced to prison</a><br><span class="d-pub">US Attorney's Office, Western District of Washington · January 2024</span></li>
+    <li><a href="https://www.oaic.gov.au/privacy/privacy-assessments-and-decisions/privacy-decisions/Investigation-inquiry-reports/report-into-preliminary-inquiries-of-qantas">Report into preliminary inquiries of Qantas</a><br><span class="d-pub">Office of the Australian Information Commissioner · 16 July 2026</span></li>
+    <li><a href="https://www.oracle.com/security-alerts/alert-cve-2026-35273.html">Security Alert — CVE-2026-35273</a><br><span class="d-pub">Oracle · 10 June 2026</span></li>
+    <li><a href="https://github.com/getgrav/grav/security/advisories/GHSA-hmcx-ch82-3fv2">Grav CMS path traversal advisory (CVE-2026-42608)</a><br><span class="d-pub">Grav · April 2026</span></li>
+  </ol>
+
+  <h3>Vendor threat intelligence</h3>
+  <ol class="d-srcs" style="--srcstart:10" start="11">
+    <li><a href="https://cloud.google.com/blog/topics/threat-intelligence/voice-phishing-data-extortion">The Cost of a Call: From Voice Phishing to Data Extortion</a><br><span class="d-pub">Google Threat Intelligence Group · 4 June 2025</span></li>
+    <li><a href="https://cloud.google.com/blog/topics/threat-intelligence/expansion-shinyhunters-saas-data-theft">Tracking the Expansion of ShinyHunters-Branded SaaS Data Theft</a><br><span class="d-pub">Mandiant / GTIG · 30 January 2026</span></li>
+    <li><a href="https://cloud.google.com/blog/topics/threat-intelligence/shinyhunters-targets-education-sector-oracle-exploit">ShinyHunters Targets Education Sector with Oracle PeopleSoft Exploit</a><br><span class="d-pub">Mandiant / GTIG · 11 June 2026</span></li>
+    <li><a href="https://www.okta.com/blog/threat-intelligence/former_shinyhunters_cluster_moves_to_new_inception_site/">Former ShinyHunters-affiliated cluster O-UNC-053 moves to new INCEPTION leak site</a><br><span class="d-pub">Okta Threat Intelligence · November 2026</span></li>
+    <li><a href="https://www.microsoft.com/en-us/security/blog/2026/07/13/defending-saas-based-applications-against-shinyhunters-oauth-abuse">Defending SaaS-based applications against ShinyHunters OAuth abuse</a><br><span class="d-pub">Microsoft Security · 13 July 2026</span></li>
+    <li><a href="https://unit42.paloaltonetworks.com/shinyhunters-ransomware-extortion/">Bling Libra's Tactical Evolution: The Threat Actor Group Behind ShinyHunters Ransomware</a><br><span class="d-pub">Palo Alto Networks Unit 42 · August 2024</span></li>
+    <li><a href="https://www.sekoia.com/blog/gotta-breach-em-all-the-journey-of-shinyhunters">Gotta breach 'em all! The journey of ShinyHunters</a><br><span class="d-pub">Sekoia TDR and Beazley Security · 2026</span></li>
+    <li><a href="https://blog.eclecticiq.com/shinyhunters-calling-financially-motivated-data-extortion-group-targeting-enterprise-cloud-applications">ShinyHunters Calling: Financially Motivated Data Extortion Group Targeting Enterprise Cloud Applications</a><br><span class="d-pub">EclecticIQ · 22 September 2025</span></li>
+    <li><a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-shinyhunters-oauth-saas-abuse-20260716-csa">ShinyHunters' OAuth Pivot: A Year of SaaS Supply-Chain Breaches</a><br><span class="d-pub">Cloud Security Alliance Research · 16 July 2026</span></li>
+    <li><a href="https://huntress.com/threat-library/threat-actors/shinyhunters">ShinyHunters threat actor profile</a><br><span class="d-pub">Huntress Threat Library · 2026</span></li>
+    <li><a href="https://blackpointcyber.com/blog/shinyhunters-extortion-ecosystem/">ShinyHunters extortion ecosystem analysis</a><br><span class="d-pub">Blackpoint Cyber · 2026</span></li>
+    <li><a href="https://cyble.com/threat-actor-profiles/threat-actor-profile-shinyhunters">Threat actor profile: ShinyHunters</a><br><span class="d-pub">Cyble · 2026</span></li>
+  </ol>
+
+  <h3>Reporting and analysis</h3>
+  <ol class="d-srcs" style="--srcstart:22" start="23">
+    <li><a href="https://www.wired.com/story/shinyhunters-hacking-group-data-breach-spree/">ShinyHunters on a data breach spree</a><br><span class="d-pub">Wired · 2020</span></li>
+    <li><a href="https://arstechnica.com/security/2024/06/ticketmaster-and-several-other-snowflake-customers-hacked">Ticketmaster hacked in what's believed to be a spree hitting Snowflake customers</a><br><span class="d-pub">Ars Technica · June 2024</span></li>
+    <li><a href="https://www.bleepingcomputer.com/news/security/us-indicts-snowflake-hackers-who-extorted-25-million-from-3-victims/">US indicts Snowflake hackers who extorted $2.5 million from 3 victims</a><br><span class="d-pub">BleepingComputer · November 2024</span></li>
+    <li><a href="https://www.bleepingcomputer.com/news/security/powerschool-hacker-pleads-guilty-to-student-data-extortion-scheme/">PowerSchool hacker pleads guilty to student data extortion scheme</a><br><span class="d-pub">BleepingComputer · June 2025</span></li>
+    <li><a href="https://www.bleepingcomputer.com/news/security/shinyhunters-behind-salesforce-data-theft-attacks-at-qantas-allianz-life-and-lvmh">ShinyHunters behind Salesforce data theft attacks at Qantas, Allianz Life and LVMH</a><br><span class="d-pub">BleepingComputer · 2025</span></li>
+    <li><a href="https://www.bleepingcomputer.com/news/security/shinyhunters-claims-15-billion-salesforce-records-stolen-in-drift-hacks">ShinyHunters claims 1.5 billion Salesforce records stolen in Drift hacks</a><br><span class="d-pub">BleepingComputer · 2025</span></li>
+    <li><a href="https://www.bleepingcomputer.com/news/security/shinyhunters-starts-leaking-data-stolen-in-salesforce-attacks">ShinyHunters launches Salesforce data leak site to extort 39 victims</a><br><span class="d-pub">BleepingComputer · 3 October 2025</span></li>
+    <li><a href="https://www.theregister.com/2026/03/09/shinyhunters_claims_more_highprofile_victims">ShinyHunters claims more high-profile victims in latest Salesforce customers data heist</a><br><span class="d-pub">The Register · 9 March 2026</span></li>
+    <li><a href="https://www.bleepingcomputer.com/news/security/instructure-hacker-claims-data-theft-from-8-800-schools-universities/">Instructure hacker claims data theft from 8,800 schools and universities</a><br><span class="d-pub">BleepingComputer · May 2026</span></li>
+    <li><a href="https://www.cnn.com/2026/05/07/us/canvas-hack-strands-college-students-finals-week">What we know about the Canvas hack that has impacted thousands of schools</a><br><span class="d-pub">CNN · 7 May 2026</span></li>
+    <li><a href="https://thehackernews.com/2026/05/instructure-reaches-ransom-agreement.html">Instructure reaches ransom agreement with ShinyHunters to stop 3.65TB Canvas leak</a><br><span class="d-pub">The Hacker News · May 2026</span></li>
+    <li><a href="https://law.berkeley.edu/research/bclt/bclt-legal-analysis/instructure-canvas-breach">How the Instructure Canvas breach exposes 275 million students and faculty</a><br><span class="d-pub">UC Berkeley Center for Law and Technology · 2026</span></li>
+    <li><a href="https://www.bleepingcomputer.com/news/security/shinyhunters-hacks-clop-leak-site-threatens-to-extort-ransomware-gang">ShinyHunters hacks Clop leak site, threatens to extort ransomware gang</a><br><span class="d-pub">BleepingComputer · 19 September 2026</span></li>
+    <li><a href="https://www.bleepingcomputer.com/news/security/shinyhunters-hacked-clop-leak-site-using-grav-cms-path-traversal-flaw">ShinyHunters hacked Clop leak site using Grav CMS path traversal flaw</a><br><span class="d-pub">BleepingComputer · September 2026</span></li>
+    <li><a href="https://www.bleepingcomputer.com/news/security/shinyhunters-claims-fbi-hack-data-theft-in-peoplesoft-zero-day-breach/">ShinyHunters claims FBI hack, data theft in PeopleSoft zero-day breach</a><br><span class="d-pub">BleepingComputer · 22 September 2026</span></li>
+    <li><a href="https://www.404media.co/we-hacked-the-fbi-hackers-say-they-have-data-on-all-fbi-employees/">We hacked the FBI, hackers say — they have data on all FBI employees</a><br><span class="d-pub">404 Media · September 2026</span></li>
+    <li><a href="https://thehackernews.com/2026/10/fbi-removes-accenture-contractor-after.html">FBI removes Accenture contractor after patch failure led to ShinyHunters breach</a><br><span class="d-pub">The Hacker News · October 2026</span></li>
+    <li><a href="https://apnews.com/article/shinyhunters-arrest-suspect-hackers-fbi-netherlands-6a25a39c9fc62f601947cda66c06ec0c">Dutch police arrest a suspected ShinyHunters member; court orders 90-day detention</a><br><span class="d-pub">Associated Press · 29 September 2026</span></li>
+    <li><a href="https://krebsonsecurity.com/2026/09/dutch-police-arrest-reformed-hacker-in-shiny-hunters-investigation/">Dutch police arrest reformed hacker in Shiny Hunters investigation</a><br><span class="d-pub">Krebs on Security · September 2026</span></li>
+    <li><a href="https://thehackernews.com/2026/10/fbi-arrests-another-shinyhunters.html">FBI arrests another ShinyHunters suspect reportedly involved in its jobs portal hack</a><br><span class="d-pub">The Hacker News · 9 October 2026</span></li>
+    <li><a href="https://www.bleepingcomputer.com/news/security/cyber-exec-arrested-in-case-allegedly-tied-to-shinyhunters-hackers/">Cyber exec arrested in case allegedly tied to ShinyHunters hackers</a><br><span class="d-pub">BleepingComputer · October 2026</span></li>
+    <li><a href="https://www.bleepingcomputer.com/news/security/shinyhunters-resurfaces-after-fbi-arrests-uses-old-pgp-keys-as-proof/">ShinyHunters resurfaces after FBI arrests, uses old PGP keys as proof</a><br><span class="d-pub">BleepingComputer · 24 November 2026</span></li>
+    <li><a href="https://krebsonsecurity.com/2026/02/please-dont-feed-the-scattered-lapsus-shiny-hunters/">Please don't feed the Scattered Lapsus$ Shiny Hunters</a><br><span class="d-pub">Krebs on Security · February 2026</span></li>
+    <li><a href="https://www.cybersecuritydive.com/news/qantas-cyberattack-57-million-customers/752571/">Qantas says cyberattack affected 5.7 million customers</a><br><span class="d-pub">Cybersecurity Dive · 9 July 2025</span></li>
+    <li><a href="https://www.oaic.gov.au/news/media-centre/privacy-commissioner-completes-preliminary-inquiries-into-qantas-2025-data-incident">Privacy Commissioner completes preliminary inquiries into Qantas 2025 data incident</a><br><span class="d-pub">OAIC media release · 16 July 2026</span></li>
+  </ol>
+
+  <h3>Arrests, prosecutions and personnel</h3>
+  <ol class="d-srcs" style="--srcstart:48" start="49">
+    <li><a href="https://krebsonsecurity.com/2026/09/dutch-police-arrest-reformed-hacker-in-shiny-hunters-investigation/">Dutch police arrest "reformed" hacker in Shiny Hunters investigation</a><br><span class="d-pub">Krebs on Security · September 2026</span></li>
+    <li><a href="https://databreaches.net/2026/09/28/still-on-probation-from-previous-arrest-for-hacking-and-extortion-dutch-national-is-arrested-again/">Still on probation from previous arrest for hacking and extortion, Dutch national is arrested again</a><br><span class="d-pub">DataBreaches.net · 28 September 2026</span></li>
+    <li><a href="https://www.securityweek.com/dutch-police-arrest-convicted-hacker-in-shinyhunters-investigation">Dutch police arrest convicted hacker in ShinyHunters investigation</a><br><span class="d-pub">SecurityWeek · 29 September 2026</span></li>
+    <li><a href="https://www.rtl.nl/nieuws/binnenland/artikel/5656154/pepijn-van-der-s-verdacht-van-opdracht-geven-moorden">Pepijn van der S. verdacht van opdracht geven moorden</a><br><span class="d-pub">RTL Nieuws · 29 September 2026</span></li>
+    <li><a href="https://uitspraken.rechtspraak.nl/details?id=ECLI:NL:RBAMS:2023:6967">Judgment ECLI:NL:RBAMS:2023:6967 (the 2023 conviction)</a><br><span class="d-pub">Rechtspraak.nl · Amsterdam District Court · November 2023</span></li>
+    <li><a href="https://www.straitstimes.com/world/europe/dutch-reformed-hacker-arrested-in-shinyhunters-investigation-police-and-boss-say">Dutch "reformed hacker" arrested in ShinyHunters investigation, police and ex-boss say</a><br><span class="d-pub">Reuters, via The Straits Times · 28 September 2026</span></li>
+    <li><a href="https://krebsonsecurity.com/2025/11/meet-rey-the-admin-of-scattered-lapsus-hunters/">Meet Rey, the admin of Scattered Lapsus$ Hunters</a><br><span class="d-pub">Krebs on Security · November 2025</span></li>
+    <li><a href="https://www.reuters.com/world/middle-east/key-shinyhunters-hacker-detained-jordan-is-cooperating-sources-say-2026-10-03/">ShinyHunters hacker in FBI data theft detained in Jordan, cooperating with bureau</a><br><span class="d-pub">Reuters · 3 October 2026</span></li>
+    <li><a href="https://thehackernews.com/2026/10/shinyhunters-suspect-rey-reportedly.html">ShinyHunters suspect Rey reportedly detained in Jordan, helping FBI identify group members</a><br><span class="d-pub">The Hacker News · October 2026</span></li>
+    <li><a href="https://www.thenationalnews.com/news/mena/2026/10/04/jordan-us-hacking/">Jordan confirms arrest of suspected hacker after FBI data theft claim</a><br><span class="d-pub">The National · 4 October 2026</span></li>
+    <li><a href="https://krebsonsecurity.com/2026/10/fbi-arrests-founder-of-ransomware-negotiation-firm/">FBI arrests executive at ransomware negotiation firm</a><br><span class="d-pub">Krebs on Security · 9 October 2026</span></li>
+    <li><a href="https://www.politico.com/news/2026/10/09/canadian-cyber-executive-charged-in-federal-hacking-case-01115649">Canadian cyber executive charged in federal hacking case</a><br><span class="d-pub">Politico · 9 October 2026</span></li>
+    <li><a href="https://www.cbc.ca/news/world/edward-dubrovsky-court-hearing-9.7393755">Canadian cybersecurity exec accused of working with criminals to defraud his own clients</a><br><span class="d-pub">CBC News · October 2026</span></li>
+    <li><a href="https://cyberscoop.com/edward-dubrovsky-cypfer-arrested-fbi-extortion-charges">Canadian cybersecurity executive arrested in federal extortion case</a><br><span class="d-pub">CyberScoop · October 2026</span></li>
+    <li><a href="https://www.courtlistener.com/docket/74942095/united-states-v-dobrovsky/">United States v. Dobrovsky — docket</a><br><span class="d-pub">CourtListener, E.D. Pa. / E.D. Tex. · 2026</span></li>
+    <li><a href="https://www.justice.gov/opa/pr/united-kingdom-national-charged-connection-multiple-cyber-attacks-including-critical">UK national charged in connection with multiple cyber attacks, including on critical infrastructure</a><br><span class="d-pub">US Department of Justice · 18 September 2025</span></li>
+    <li><a href="https://www.nationalcrimeagency.gov.uk/news/two-sentenced-for-hacking-transport-for-london-in-uk-s-biggest-ever-cyber-crime-case">Two sentenced for hacking Transport for London in UK's biggest ever cyber crime case</a><br><span class="d-pub">National Crime Agency · 16 July 2026</span></li>
+    <li><a href="https://www.cps.gov.uk/national-news/news/cyberhackers-who-targeted-tfl-jailed-more-five-years-each">Cyberhackers who targeted TfL jailed for more than five years each</a><br><span class="d-pub">Crown Prosecution Service · 16 July 2026</span></li>
+    <li><a href="https://www.bbc.com/news/articles/c4gyg0y6yg2o">Teen hackers who live streamed cyber-attack on TfL jailed</a><br><span class="d-pub">BBC News · 16 July 2026</span></li>
+    <li><a href="https://krebsonsecurity.com/2025/07/uk-charges-four-in-scattered-spider-ransom-group/">UK arrests four in "Scattered Spider" ransom group</a><br><span class="d-pub">Krebs on Security · July 2025</span></li>
+    <li><a href="https://www.bbc.com/news/articles/cq99exy89dngo">GTA 6 hacker pleads guilty after release from secure hospital</a><br><span class="d-pub">BBC News · 16 November 2026</span></li>
+    <li><a href="https://www.bbc.co.uk/news/articles/cqpv9kr7pxmro">GTA 6 hacker released on licence with warning "don't let this happen again"</a><br><span class="d-pub">BBC News · 23 November 2026</span></li>
+    <li><a href="https://www.trustwave.com/en-us/resources/blogs/spiderlabs-blog/scattered-lapsuss-hunters-anatomy-of-a-federated-cybercriminal-brand/">Scattered LAPSUS$ Hunters: anatomy of a federated cybercriminal brand</a><br><span class="d-pub">Trustwave SpiderLabs · November 2025</span></li>
+    <li><a href="https://thehackernews.com/2025/11/a-cybercrime-merger-like-no-other.html">A cybercrime merger like no other — Scattered Spider, LAPSUS$ and ShinyHunters join forces</a><br><span class="d-pub">The Hacker News · November 2025</span></li>
+    <li><a href="https://www.theregister.com/security/2025/08/12/three-notorious-cybercrime-gangs-appear-to-be-collaborating/393646">Three notorious cybercrime gangs appear to be collaborating</a><br><span class="d-pub">The Register · 12 August 2025</span></li>
+    <li><a href="https://www.bbc.com/news/articles/cm87987w1qz5o">British hacker who stole $11m through text message scheme jailed for six years in US</a><br><span class="d-pub">BBC News · November 2026</span></li>
+  </ol>
+
+  <p style="font-size:12.5px;color:var(--dim);margin-top:26px">Access to some sources requires a subscription. Where a report was available only as a summary or was quoted extensively in secondary reporting, that secondary reporting is listed. No source has been paraphrased beyond what its text supports.</p>
+</section>
+</main>
+<div class="footer">
+  <div class="links">
+    <a href="https://cyber.peterjaycox.com/index.html">Home</a>
+    <a href="https://cyber.peterjaycox.com/latest/">Latest edition</a>
+    <a href="https://cyber.peterjaycox.com/stories.html">Story DB</a>
+    <!-- Daily + Monthly are dropped from the footer to mirror the toolbar, where
+         both now live inside the Reports group (user decision 2026-09-18). -->
+    <a href="https://cyber.peterjaycox.com/reports/index.html">Reports</a>
+    <a href="https://cyber.peterjaycox.com/wiki/index.html">Wiki</a>
+    <a href="https://cyber.peterjaycox.com/tools/cve-attack-matrix.html">Tools</a>
+    <a href="https://cyber.peterjaycox.com/feed.xml">RSS</a>
+    <a href="https://cyber.peterjaycox.com/privacy.html">Privacy</a>
+    <a href="https://cyber.peterjaycox.com/corrections.html">Corrections</a>
+    <a href="https://cyber.peterjaycox.com/licensing.html">Licensing</a>
+    <a href="https://cyber.peterjaycox.com/security.html">Security</a>
+    <a href="https://cyber.peterjaycox.com/about.html">About</a>
+  </div>
+  Cyber Digest public site · content current to 2026-12-03
+</div>
+<script id="cd-nav-shared-js">
+(function(){
+  var groups=[].slice.call(document.querySelectorAll('.navgrp'));
+  if(!groups.length) return;
+  function panel(g){return g.querySelector('.navmenu');}
+  function trig(g){return g.querySelector('.navdrop');}
+  function close(g){var p=panel(g); if(!p||p.hidden) return; p.hidden=true;
+    var t=trig(g); if(t) t.setAttribute('aria-expanded','false'); g.classList.remove('open');}
+  function open(g){var p=panel(g); if(!p||!p.hidden) return;
+    groups.forEach(function(o){if(o!==g) close(o);});
+    p.hidden=false; var t=trig(g); if(t) t.setAttribute('aria-expanded','true'); g.classList.add('open');}
+  groups.forEach(function(g){
+    var t=trig(g), p=panel(g); if(!t||!p) return;
+    t.addEventListener('click',function(e){e.preventDefault(); e.stopPropagation();
+      if(p.hidden){open(g);} else {close(g);}});
+    t.addEventListener('keydown',function(e){
+      if(e.key==='ArrowDown'){e.preventDefault(); open(g); var a=p.querySelector('a'); if(a) a.focus();}});
+    p.addEventListener('click',function(e){ if(e.target.closest('a')) close(g); });
+    g.addEventListener('keydown',function(e){
+      if(e.key==='Escape'&&!p.hidden){e.stopPropagation(); close(g); t.focus();}});
+    g.addEventListener('focusout',function(e){ if(!g.contains(e.relatedTarget)) close(g);});
+  });
+  document.addEventListener('click',function(e){
+    groups.forEach(function(g){ if(!g.contains(e.target)) close(g); });});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape') groups.forEach(close);});
+})();
+</script>
+</body></html>

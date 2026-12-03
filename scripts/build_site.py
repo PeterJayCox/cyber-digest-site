@@ -99,6 +99,59 @@ def _reports_load():
 # ---------------- Monthly markdown parser ----------------
 MONTHLY_SRC = None  # set at runtime
 
+# Signal Field briefs replace the legacy long-form monthly from this month on.
+# Earlier editions stay byte-identical (no retrofit), so this gate matters.
+BRIEF_FROM = os.environ.get("BRIEF_FROM", "2026-11")
+
+
+def _parse_brief_md(path, m):
+    """Metadata for Brief-<month>.md (Signal Field format).
+
+    The brief's front matter is authoritative for story_count — the legacy
+    regex at parse_monthly_md counted `**N. ` list items and would report a
+    five-section brief as "5 stories".
+    """
+    info = {
+        "story_count": 0, "is_partial": False, "date_range": m, "blurb": "",
+        "digest_days": 0, "raw_stories": 0, "top3_sectors": [],
+        "source_div_pct": 0, "top3_threats": [], "anz_direct": 0,
+        "fact_confirmed": 0, "fact_unverifiable": 0, "fact_contradicted": 0,
+        "story_of_month": "", "spotlight_title": "", "sector_count": 0,
+        "source_count": 0, "tier1_count": 0, "tier2_count": 0,
+    }
+    try:
+        body = open(path, encoding="utf-8").read()
+    except OSError:
+        return info
+    meta = {}
+    if body.startswith("---"):
+        end = body.find("\n---", 3)
+        if end != -1:
+            for line in body[3:end].splitlines():
+                if ":" in line:
+                    k, v = line.split(":", 1)
+                    meta[k.strip()] = v.strip()
+
+    def as_int(key):
+        try:
+            return int(meta.get(key, "").strip())
+        except (TypeError, ValueError):
+            return 0
+
+    info["story_count"] = as_int("story_count")
+    info["digest_days"] = as_int("digest_days")
+    info["raw_stories"] = as_int("raw_stories")
+    info["blurb"] = meta.get("headline", "")
+    info["is_partial"] = meta.get("partial", "").lower() == "true"
+    if info["digest_days"]:
+        try:
+            dt = datetime.strptime(m, "%Y-%m")
+            info["date_range"] = f"1–{info['digest_days']} {dt.strftime('%b')}"
+        except ValueError:
+            pass
+    return info
+
+
 def parse_monthly_md(m):
     """Extract rich metadata from a monthly markdown file.
     Returns dict with: story_count, is_partial, date_range, blurb,
@@ -111,6 +164,9 @@ def parse_monthly_md(m):
     if MONTHLY_SRC is None:
         MONTHLY_SRC = os.path.join(VAULT, "Cyber Digest", "Monthly")
     mdpath = os.path.join(MONTHLY_SRC, f"Cyber-Digest-Monthly-{m}.md")
+    briefpath = os.path.join(MONTHLY_SRC, f"Brief-{m}.md")
+    if m >= BRIEF_FROM and os.path.exists(briefpath):
+        return _parse_brief_md(briefpath, m)
     info = {
         "story_count": 0, "is_partial": False, "date_range": m, "blurb": "",
         "digest_days": 0, "raw_stories": 0, "top3_sectors": [],
@@ -126,6 +182,12 @@ def parse_monthly_md(m):
     # Basic fields
     info["is_partial"] = "Partial-month" in body
     info["story_count"] = len(re.findall(r"^\*\*\d+\.\s+", body, re.M))
+    # That list-item count is only a fallback: every edition carries an explicit
+    # deduplicated total, and the two disagree badly (Sep 2026: 75 vs 371), which
+    # was publishing the wrong number on the monthly index card.
+    m_total = re.search(r"\*\*Total stories[^*]*\*\*\s*\*\*([\d,]+)\*\*", body)
+    if m_total:
+        info["story_count"] = int(m_total.group(1).replace(",", ""))
 
     # Date range — prefer the explicit "Digest days covered: N (day, list, Month)" entry
     # so the card shows the true first-to-last coverage (e.g. "1–16 Aug") rather than an
@@ -303,6 +365,11 @@ def _nav_reports_children():
         ("monthly/index.html", "Monthly", "📅", "Monthly editions with sector and threat breakdowns."),
         ("reports/index.html", "Sector reviews", "📄",
          "Sector incident reviews and analysis editions — every published report."),
+        # Full-length dossiers. Inside the Reports group because the top-level
+        # row is already at seven items and an eighth wraps past the 990px
+        # cutover (see the measured note in site.css).
+        ("briefings/index.html", "Briefings", "🗂️",
+         "Full-length threat-actor and campaign dossiers, with sourcing and judgements."),
     ]
     return _NAV_REPORTS_CACHE
 
@@ -315,7 +382,7 @@ NAV_ITEMS = [
     # sections, so a daily/monthly/report page still shows its parent active.
     {"group": "reports", "href": "reports/index.html", "label": "Reports", "icon": "📑",
      "children": _nav_reports_children,
-     "prefixes": ("daily/", "monthly/", "reports/", "latest/")},
+     "prefixes": ("daily/", "monthly/", "reports/", "latest/", "briefings/")},
     {"href": "wiki/index.html",     "label": "Wiki",       "icon": "🧠"},
     # Flashcards is a child of Tools, not a top-level item (user decision
     # 2026-09-18) — its URL is unchanged; `prefixes` keeps the trigger lit on it.
@@ -718,8 +785,24 @@ def md_to_html(md, linkmap, mdpath=""):
     # match one-or-more [[ ... one-or-more ]] (handles doubled/quadrupled nesting)
     md=re.sub(r"\[\[+([^\]]+)\]\]+\s*\.md", r"\1", md)
     md=re.sub(r"\[\[+([^\]]+)\]\]+", wl, md)
-    # footnote-ish ^[...] -> dim span (source refs)
-    md=re.sub(r"\^\[([^\]]+)\]", r'<span class="fn">(\1)</span>', md)
+    # Source references. `^[raw/digests/Cyber-Digest-YYYY-MM-DD.md]` becomes a real
+    # link to the published daily edition rather than dead bracketed text: readers
+    # can follow the provenance, and build_wiki_meta() can count it as evidence
+    # (`cites`). Anything else in the bracket form stays a dim span.
+    def _cite(m):
+        ref = m.group(1).strip()
+        dm = re.search(r"(\d{4}-\d{2}-\d{2})", ref)
+        if "digest" in ref.lower() and dm:
+            d = dm.group(1)
+            try:
+                href = os.path.relpath(os.path.join(DOCS, "daily", f"{d}.html"),
+                                       os.path.dirname(mdpath) or ROOT)
+            except ValueError:
+                href = f"daily/{d}.html"
+            return (f'<sup class="cite-wrap"><a class="cite" href="{esc(href)}" '
+                    f'title="Sourced from the Cyber Digest of {d}">{d}</a></sup>')
+        return f'<span class="fn">({ref})</span>'
+    md = re.sub(r"\^\[([^\]]+)\]", _cite, md)
     # process inline code for emphasis
     import markdown as mdk
     body_html=mdk.markdown(md, extensions=["extra","sane_lists","tables","fenced_code"])
@@ -1111,7 +1194,7 @@ def build_feed_monthly(months):
     open(os.path.join(DOCS, "feed-monthly.xml"), "w", encoding="utf-8").write(feed)
     return "feed-monthly.xml"
 
-SITEMAP_SECTIONS = ("pages", "daily", "monthly", "reports", "wiki")
+SITEMAP_SECTIONS = ("pages", "daily", "monthly", "reports", "briefings", "wiki")
 
 def _sitemap_urlset(entries):
     """Render a <urlset> document from [(url_path, lastmod), ...]."""
@@ -1190,6 +1273,13 @@ def build_sitemap(days, months, pages, reports):
         for r in reports
     ]
 
+    # Briefings: lastmod from the vault markdown that produced each dossier.
+    briefs = _briefings_load()
+    if briefs:
+        sections["briefings"] = [("briefings/", _mtime("briefings/index.html"))] + [
+            (f"briefings/{b['slug']}.html", _src_mtime(b["path"])) for b in briefs
+        ]
+
     # Wiki: lastmod from the source vault markdown for each page.
     # /wiki/ is vault-derived only — non-vault tool pages live under /tools/.
     wiki_entries = [
@@ -1215,6 +1305,8 @@ def build_sitemap(days, months, pages, reports):
     idx = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for label in SITEMAP_SECTIONS:
+        if label not in sections:      # e.g. briefings before the first dossier
+            continue
         idx.append(
             f'  <sitemap><loc>{SITE_BASE}/sitemap-{label}.xml</loc>'
             f'<lastmod>{_max_lm(sections[label])}</lastmod></sitemap>'
@@ -1827,7 +1919,9 @@ def build_index(stories):
     for fn in os.listdir(monthly):
         if fn.startswith("Cyber-Digest-Monthly-") and fn.endswith(".md"):
             months.append(fn.replace("Cyber-Digest-Monthly-","").replace(".md",""))
-    months.sort(reverse=True)
+        elif fn.startswith("Brief-") and fn.endswith(".md"):
+            months.append(fn.replace("Brief-","").replace(".md",""))
+    months=sorted(set(months),reverse=True)
 
     n_stories=len(stories)
     sectors={}
@@ -2018,6 +2112,31 @@ def build_index(stories):
     rptsec = ('<div class="section"><h2><span class="bar"></span>Reports</h2>'
               '<div class="grid cards grid-monthly">' + "".join(rpt_cards) + '</div></div>') if rpt_cards else ""
 
+    # Dossiers: full-length briefings, surfaced on the homepage because they are
+    # the deepest thing on the site and the least discoverable by navigation.
+    dossiers = _briefings_load()[:3]
+    if dossiers:
+        dcards = []
+        for b in dossiers:
+            fm = b["fm"]
+            bits = [fm.get("date", "")]
+            if fm.get("words"):
+                bits.append(f"{fm['words']} words")
+            if fm.get("sources"):
+                bits.append(f"{fm['sources']} sources")
+            dcards.append(
+                '<a class="card" href="briefings/' + esc(b["slug"]) + '.html">'
+                '<h3>' + esc(fm.get("title") or b["slug"]) + '</h3>'
+                '<span class="tag blue">dossier</span>'
+                '<p class="card-summary">' + esc(fm.get("subtitle", "")) + '</p>'
+                '<span class="go">Read \u2192</span></a>')
+        dossier_shelf = ('<div class="section"><div class="sec-head">'
+                         '<h2><span class="bar"></span>Dossiers</h2>'
+                         '<a class="seeall" href="briefings/index.html">All briefings \u2192</a></div>'
+                         '<div class="grid cards grid-monthly">' + "".join(dcards) + '</div></div>')
+    else:
+        dossier_shelf = ""
+
     # Homepage 3D globe teaser (interactive mini-globe -> full globe.html)
     home_globe = ""
     try:
@@ -2057,6 +2176,8 @@ def build_index(stories):
 {activity_section}
 
 {rptsec}
+
+{dossier_shelf}
 
 <div class="section"><div class="sec-head"><h2><span class="bar"></span>Top Sectors</h2><a class="seeall" href="stories.html">See all →</a></div><div class="grid cards">{seccards}</div></div>
 <div class="section"><div class="sec-head"><h2><span class="bar"></span>Top Threat Types</h2><a class="seeall" href="stories.html">See all →</a></div><div class="grid cards">{threatcards}</div></div>
@@ -2633,6 +2754,13 @@ def build_monthly(months, stories):
     for m in months:
         out=os.path.join(DOCS,"monthly",f"{m}.html")
         htmlgen=os.path.join(cybergendir,f"Cyber-Digest-Monthly-{m}.html")
+        briefgen=os.path.join(cybergendir,f"brief-{m}.html")
+        if m >= BRIEF_FROM and os.path.exists(briefgen):
+            # Signal Field brief: a complete standalone page. Its own <nav
+            # class="topnav"> placeholder gets swapped for the shared nav.
+            shutil.copy2(briefgen, out)
+            inject_shared_nav(out, "monthly/index.html")
+            continue
         if os.path.exists(htmlgen):
             # Use the rich interactive HTML from monthly-html.py
             shutil.copy2(htmlgen, out)
@@ -2816,6 +2944,12 @@ def build_wiki_meta(pages):
         return d
 
     meta = {}
+    # Frontmatter `sources:` is the wiki's provenance list and is never rendered
+    # as links, so the HTML alone cannot see it — read it off the scanned pages.
+    fm_by_slug = {}
+    for _pt, _m in pages.items():
+        for _sl, _info in _m.items():
+            fm_by_slug[_sl] = _info.get("fm", {})
     for path in glob.glob(os.path.join(wiki_dir, "*", "*.html")):
         if os.path.basename(path) == "index.html":
             continue
@@ -2852,6 +2986,11 @@ def build_wiki_meta(pages):
             "summary": summary,
             "sections": [plain(h) for h in re.findall(r"<h2[^>]*>(.*?)</h2>", body, re.S)],
             "tables": body.count("<table"), "words": len(plain(body).split()),
+            # Citations are internal links to daily editions, so they are counted
+            # separately from external `sources` — both feed the depth tier.
+            "cites": len(re.findall(r'class="cite"', body)),
+            "prov": len([x for x in re.split(r"[,\[\]\s]+",
+                        str(fm_by_slug.get(slug, {}).get("sources", ""))) if x.endswith(".md")]),
             "url": f"{sub}/{slug}.html",
             "out": sorted(set(out)), "sources": sources,
         }
@@ -2863,6 +3002,12 @@ def build_wiki_meta(pages):
                 inb.setdefault(t, set()).add(slug)
     for slug, p in meta.items():
         p["in"] = sorted(inb.get(slug, ()))
+
+    # Depth tier — computed after in/out so connectivity is available.
+    bents = _briefing_entities()
+    for slug, p in meta.items():
+        p["briefing"] = bents[slug]["slug"] if slug in bents else ""
+        p["tier"], p["depth"] = _wiki_tier(p)
 
     counts, sev, sectors, tags, months = {}, {}, {}, {}, {}
     for p in meta.values():
@@ -2899,6 +3044,8 @@ def build_wiki_meta(pages):
         "months": sorted(months.items()),
         "au": sum(1 for p in meta.values() if p["au"]),
         "updated_max": max((p["updated"] or "") for p in meta.values()),
+        "tiers": {t: sum(1 for p in meta.values() if p["tier"] == t)
+                  for t in ("dossier", "brief", "stub")},
         "linked": sum(1 for p in meta.values() if p["in"] or p["out"]),
         "orphan_count": len(orphans),
         "edge_count": sum(len(p["out"]) for p in meta.values()),
@@ -2993,6 +3140,7 @@ def build_wiki(pages):
     wiki_index=os.path.join(DOCS,"wiki")
     os.makedirs(wiki_index,exist_ok=True)
     summap = load_wiki_summaries()
+    bents = _briefing_entities()
     type_order=["incidents","entities","concepts","vulnerabilities"]
     type_names={"incidents":"Incidents & Campaigns","entities":"Entities & Threat Actors","concepts":"Concepts & Frameworks","vulnerabilities":"Vulnerabilities & CVEs"}
     type_icons={"incidents":"🔥","entities":"🦠","concepts":"💡","vulnerabilities":"🛡️"}
@@ -3026,9 +3174,19 @@ def build_wiki(pages):
             rp=os.path.relpath(DOCS, d)
             wiki_root = rp + "/" if not rp.endswith("/") else rp
             if wiki_root == "./": wiki_root = ""
+            bf = bents.get(slug)
+            if bf:
+                brief_block = ('<div class="brief-banner">'
+                               '<span class="bb-flag">Dossier</span>'
+                               '<span class="bb-t">A full assessment of this actor is published.</span>'
+                               f'<a href="{wiki_root}briefings/{bf["slug"]}.html">Read the dossier \u2192</a>'
+                               '</div>')
+            else:
+                brief_block = ''
             page=f'''{head(title,'wiki/index.html', root=wiki_root)}
             <div class="container">
             <div class="crumb"><a href="{wiki_root}index.html">Home</a> · <a href="{wiki_root}wiki/index.html">Wiki</a> · {esc(type_names.get(ptype,ptype))}</div>
+            {brief_block}
             <div class="wiki-body">{meta_block}{ioc_block}{content}</div>
             </div>{foot()}'''
             open(os.path.join(d,f"{slug}.html"),"w",encoding="utf-8").write(page)
@@ -3386,6 +3544,130 @@ def build_reports(reports):
         + foot()
     )
     open(os.path.join(DOCS, "reports", "index.html"), "w", encoding="utf-8").write(html)
+
+# ---------------- Briefings: long-form dossiers ----------------
+# Source of truth is the vault: Wiki/briefings/<slug>.md, one canonical file per
+# actor, updated in place (no dated duplicates). The markdown body is the article
+# HTML — hero plus sections — so the file stays legible in Obsidian and the build
+# supplies only the chrome. Images sit beside it in Wiki/briefings/assets/ and are
+# copied through to docs/briefings/assets/.
+BRIEFINGS_SUB = "Wiki/briefings"
+
+
+def _briefings_load():
+    """[{slug, path, fm, body}] for every dossier, newest first."""
+    d = os.path.join(VAULT, BRIEFINGS_SUB)
+    out = []
+    if not os.path.isdir(d):
+        return out
+    for fn in sorted(os.listdir(d)):
+        if not fn.endswith(".md"):
+            continue
+        p = os.path.join(d, fn)
+        try:
+            fm, body = parse_md(open(p, encoding="utf-8").read())
+        except OSError:
+            continue
+        if str(fm.get("published", "")).strip().lower() == "false":
+            continue
+        out.append({"slug": fn[:-3], "path": p, "fm": fm, "body": body})
+    out.sort(key=lambda b: (b["fm"].get("date") or ""), reverse=True)
+    return out
+
+
+def _briefing_css():
+    p = os.path.join(ROOT, "templates", "briefing.css")
+    try:
+        return open(p, encoding="utf-8").read()
+    except OSError:
+        print("⚠️  templates/briefing.css missing — briefings will render unstyled")
+        return ""
+
+
+_BRIEF_ENTITY_CACHE: list = [None]
+
+
+def _briefing_entities():
+    """{entity_slug: briefing} keyed by the dossier's own `entity:` frontmatter.
+
+    One briefing per actor is enforced by the data shape: two dossiers claiming
+    the same entity would collide here, which is the intended failure.
+    """
+    if _BRIEF_ENTITY_CACHE[0] is None:
+        _BRIEF_ENTITY_CACHE[0] = {b["fm"]["entity"]: b for b in _briefings_load()
+                                  if b["fm"].get("entity")}
+    return _BRIEF_ENTITY_CACHE[0]
+
+
+def _wiki_tier(p):
+    """Depth tier for a wiki entry: (tier, score 0-10).
+
+    Evidence is weighted first and length is capped, so padding a page cannot
+    promote it. Bands: dossier >= 8, brief >= 5, else stub (no badge).
+    Rationale and the measured corpus distribution: mockups/briefings-2026-12/PLAN.md.
+    """
+    ev = p.get("cites", 0) + len(p.get("sources", [])) + p.get("prov", 0)
+    s = 3 if ev >= 8 else 2 if ev >= 5 else 1 if ev >= 2 else 0
+    n = len(p.get("sections", []))
+    s += 2 if n >= 4 else 1 if n >= 2 else 0
+    w = p.get("words", 0)
+    s += 2 if w >= 1200 else 1 if w >= 400 else 0
+    i = len(p.get("in", []))
+    s += 2 if i >= 5 else 1 if i >= 2 else 0
+    if p.get("briefing"):
+        s += 1
+    return ("dossier" if s >= 8 else "brief" if s >= 5 else "stub"), s
+
+
+def build_briefings(briefings):
+    """docs/briefings/<slug>.html for each dossier, plus the index."""
+    if not briefings:
+        return
+    out_dir = os.path.join(DOCS, "briefings")
+    os.makedirs(out_dir, exist_ok=True)
+    src_assets = os.path.join(VAULT, BRIEFINGS_SUB, "assets")
+    if os.path.isdir(src_assets):
+        shutil.copytree(src_assets, os.path.join(out_dir, "assets"), dirs_exist_ok=True)
+    css = _briefing_css()
+    for b in briefings:
+        fm = b["fm"]
+        title = fm.get("title") or b["slug"].replace("-", " ").title()
+        page = head(f"{title} — threat actor dossier", "reports/", root="../")
+        page = page.replace("</head>", f"<style>{css}</style>\n</head>", 1)
+        page += b["body"]
+        page += foot()
+        with open(os.path.join(out_dir, b["slug"] + ".html"), "w", encoding="utf-8") as f:
+            f.write(page)
+
+    cards = []
+    for b in briefings:
+        fm = b["fm"]
+        title = fm.get("title") or b["slug"].replace("-", " ").title()
+        bits = [fm.get("kind", "").replace("-", " "), fm.get("date", "")]
+        if fm.get("words"):
+            bits.append(f"{fm['words']} words")
+        if fm.get("sources"):
+            bits.append(f"{fm['sources']} sources")
+        meta = " · ".join(x for x in bits if x)
+        cards.append(
+            f'<a class="card" href="{esc(b["slug"])}.html">'
+            f'<h3>{esc(title)}</h3>'
+            f'<p>{esc(fm.get("subtitle", ""))}</p>'
+            f'<div style="font-family:\'JetBrains Mono\',monospace;font-size:10.5px;'
+            f'letter-spacing:.06em;text-transform:uppercase;color:var(--text-dim);margin-top:10px">{esc(meta)}</div>'
+            f'<span class="go">Read the dossier →</span></a>')
+
+    html = head("Briefings", "reports/", root="../") + (
+        '<div class="hero hero-band"><div class="kicker">// dossiers</div>'
+        '<h1>Briefings</h1>'
+        '<p class="sub">Full-length assessments of the actors behind the incidents — '
+        'sourcing, chronology, judgements and confidence.</p></div>'
+        '<div class="section"><div class="grid cards">' + "".join(cards) + '</div></div>'
+        + foot())
+    with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
+        f.write(html)
+    print(f"🗂  briefings: {len(briefings)} dossier(s)")
+
 
 def build_methodology():
     """Build docs/methodology.html — the threat-rating methodology + honest
@@ -4142,6 +4424,7 @@ def main():
     pages,linkmap=scan_wiki()
     FLAT_LINKMAP=linkmap
     reports=_reports_load()
+    briefings=_briefings_load()
     days,months=build_index(stories)
     build_stories(stories)
     build_daily(days)
@@ -4149,6 +4432,7 @@ def main():
     build_monthly(months, stories)
     build_methodology()
     build_reports(reports)
+    build_briefings(briefings)
     build_wiki(pages)
     cleanup_stale_wiki(pages)
     build_globe()
