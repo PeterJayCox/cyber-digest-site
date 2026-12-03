@@ -3717,7 +3717,11 @@ def _wiki_tier(p):
         # have nothing behind it — connectivity is not evidence, so it cannot
         # promote. (mitre-attack: 1,046 words, 39 inbound links, 0 sources.)
         return "stub", min(s, 4)
-    return ("dossier" if s >= 8 else "brief" if s >= 5 else "stub"), s
+    # A single source is a citation, not depth: without the ev>=2 guard a 195-word
+    # entity carrying one MITRE group link reaches "brief" on connectivity alone.
+    return ("dossier" if s >= 8
+            else "brief" if (s >= 5 and ev >= 2)
+            else "stub"), s
 
 
 def build_briefings(briefings):
