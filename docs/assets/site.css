@@ -531,6 +531,18 @@ a.actorpill:hover{border-color:currentColor}
 .wiki-body .cite{font-family:'JetBrains Mono',monospace;font-size:.72em;color:var(--accent);
   text-decoration:none;padding:0 1px;border-bottom:0}
 .wiki-body .cite:hover{text-decoration:underline}
+
+/* == Wiki source list ==
+   Frontmatter `sources:` rendered as links for the reader. Only emitted when the
+   body has no Source/References heading of its own. */
+.wiki-body .wiki-sources{margin:34px 0 0;padding-top:18px;border-top:1px solid var(--border)}
+.wiki-body .wiki-sources h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);margin:0 0 10px;font-family:'JetBrains Mono',monospace;font-weight:600}
+.wiki-body .wiki-sources ul{list-style:none;margin:0;padding:0}
+.wiki-body .wiki-sources li{margin:0 0 7px;font-size:13px;line-height:1.5}
+.wiki-body .wiki-sources a{color:var(--accent);text-decoration:none;
+  font-family:'JetBrains Mono',monospace;font-size:12.5px;word-break:break-word}
+.wiki-body .wiki-sources a:hover{text-decoration:underline}
 /* ===== Daily archive — signal cards + filter bar (redesign 2026-09-22) ===== */
 .daily-filters{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:0 0 22px;padding:12px 14px;background:var(--surface);border:1px solid var(--border);border-radius:11px}
 .daily-filters .dq{flex:1;min-width:220px;font:400 13px Inter,sans-serif;padding:9px 13px;border-radius:8px;background:var(--surface2);border:1px solid var(--border);color:var(--text);transition:border-color .15s}

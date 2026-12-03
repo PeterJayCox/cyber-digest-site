@@ -3259,11 +3259,30 @@ def build_wiki(pages):
                                '</div>')
             else:
                 brief_block = ''
+            # Provenance lives in frontmatter; a reader cannot see it there. Render it
+            # as links unless the body already carries its own Source section (many
+            # hand-written pages do, and duplicating it would look like a bug).
+            srcblock = ""
+            if not re.search(r"<h[23][^>]*>\s*(sources?|references)\b", content, re.I):
+                items = []
+                for s in _sources_list(fm.get("sources")):
+                    if not s:
+                        continue
+                    m_dg = re.match(r"(?:.*/)?raw/digests/Cyber-Digest-(\d{4}-\d{2}-\d{2})\.md$", s)
+                    if m_dg:
+                        items.append(f'<li><a href="{wiki_root}daily/{m_dg.group(1)}.html">'
+                                     f'Cyber Digest, {m_dg.group(1)}</a></li>')
+                    elif s.startswith("http"):
+                        label = re.sub(r"^https?://(www\.)?", "", s).rstrip("/")
+                        items.append(f'<li><a href="{esc(s)}" rel="noopener">{esc(label)}</a></li>')
+                if items:
+                    srcblock = ('<section class="wiki-sources"><h2>Sources</h2><ul>'
+                                + "".join(items) + '</ul></section>')
             page=f'''{head(title,'wiki/index.html', root=wiki_root)}
             <div class="container">
             <div class="crumb"><a href="{wiki_root}index.html">Home</a> · <a href="{wiki_root}wiki/index.html">Wiki</a> · {esc(type_names.get(ptype,ptype))}</div>
             {brief_block}
-            <div class="wiki-body">{meta_block}{ioc_block}{content}</div>
+            <div class="wiki-body">{meta_block}{ioc_block}{content}{srcblock}</div>
             </div>{foot()}'''
             open(os.path.join(d,f"{slug}.html"),"w",encoding="utf-8").write(page)
     # The browse surface (Constellation) replaces the old card index. It is an
@@ -3658,6 +3677,27 @@ def _briefing_css():
     except OSError:
         print("⚠️  templates/briefing.css missing — briefings will render unstyled")
         return ""
+
+
+def _sources_list(v):
+    """Normalise a frontmatter `sources:` value into a list of strings.
+
+    It can arrive as a real list (block sequence), an inline list still wrapped in
+    its own brackets, or a quoted single value. Three shapes, one accessor — every
+    caller that reaches for `fm["sources"]` should use this.
+    """
+    if not v:
+        return []
+    if isinstance(v, (list, tuple)):
+        items = list(v)
+    else:
+        s = str(v).strip()
+        if s in ("", "[]"):
+            return []
+        items = re.findall(r"['\"]([^'\"]+)['\"]", s)
+        if not items:
+            items = [x.strip() for x in s.strip("[]").split(",") if x.strip()]
+    return [str(x).strip().strip('"').strip("'") for x in items if str(x).strip()]
 
 
 def _prov_count(v):
