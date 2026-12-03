@@ -746,7 +746,19 @@ def parse_md(text):
             meta={}
             for line in fm.splitlines():
                 if ":" in line:
-                    k,v=line.split(":",1); meta[k.strip()]=v.strip().strip('"').strip("'")
+                    k, v = line.split(":", 1)
+                    k, v = k.strip(), v.strip()
+                    # A quoted scalar must be decoded, not just unpeeled: a title
+                    # containing "quotes" is written as "he said \"this\"" and a
+                    # bare .strip('"') would render the backslashes to the reader.
+                    if len(v) > 1 and v[0] == v[-1] == '"':
+                        try:
+                            v = json.loads(v)
+                        except ValueError:
+                            v = v[1:-1]
+                    elif len(v) > 1 and v[0] == v[-1] == "'":
+                        v = v[1:-1]
+                    meta[k] = v
             return meta, body
     return {}, text
 
