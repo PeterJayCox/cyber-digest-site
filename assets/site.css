@@ -7,10 +7,13 @@
   --text: #e2e8f0;
   --text-secondary: #b0c0d0;
   --text-muted: #8a9cb6;
-  --text-dim: #64748b;
+  --text-dim: #8b9cb8;
   --border: rgba(255,255,255,0.06);
   --border-light: rgba(255,255,255,0.1);
   --accent: #00b4d8;
+  --accent-text: #00b4d8;   /* text stop: same hue, readable on dark */
+  --accent-fill: #00b4d8;   /* solid fills that carry text */
+  --on-accent: #06121a;     /* 7.68:1 on the fill */
   --accent-glow: rgba(0,180,216,.08);
   --accent-bg: rgba(0,180,216,.1);
   --tag-blue-bg: rgba(0,180,216,.1);
@@ -33,7 +36,7 @@
   --red: #ef4444;
   --purple: #8b5cf6;
   --nav-blur: rgba(10,14,26,.88);
-  --footer-text: #64748b;
+  --footer-text: #8b9cb8;
   --pill-bg: rgba(255,255,255,.03);
   --pill-border: rgba(255,255,255,.06);
   --kicker-color: #22d3ee;
@@ -51,10 +54,13 @@
   --text: #171717;
   --text-secondary: #4d4d4d;
   --text-muted: #666666;
-  --text-dim: #808080;
+  --text-dim: #5b6673;
   --border: rgba(0,0,0,0.06);
   --border-light: rgba(0,0,0,0.1);
   --accent: #0072f5;
+  --accent-text: #005fcc;   /* 5.23:1 on white; --accent stays for borders/glows */
+  --accent-fill: #005fcc;   /* white text on this fill is 5.23:1 */
+  --on-accent: #ffffff;
   --accent-glow: rgba(0,114,245,.06);
   --accent-bg: #ebf5ff;
   --tag-blue-bg: #ebf5ff;
@@ -66,7 +72,7 @@
   --tag-amber-bg: #fffbeb;
   --tag-amber-text: #b45309;
   --tag-red-bg: #fef2f2;
-  --tag-red-text: #dc2626;
+  --tag-red-text: #b91c1c;
   --vuln: #f43f5e;
   --geo: #8b5cf6;
   --crime: #f59e0b;
@@ -77,7 +83,7 @@
   --red: #ef4444;
   --purple: #8b5cf6;
   --nav-blur: rgba(255,255,255,.88);
-  --footer-text: #808080;
+  --footer-text: #5b6673;
   --pill-bg: #fafafa;
   --pill-border: rgba(0,0,0,0.06);
   --kicker-color: #0068d6;
@@ -92,7 +98,7 @@
 html{scroll-behavior:smooth;font-size:16px}
 body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background-color:var(--bg);background-image:url('img/texture.webp');background-repeat:repeat;color:var(--text);line-height:1.6;min-height:100vh;-webkit-font-smoothing:antialiased;transition:background-color .25s,color .25s}
 [data-theme="light"] body{background-image:none}
-a{color:var(--accent);text-decoration:none}
+a{color:var(--accent-text);text-decoration:none}
 a:hover{text-decoration:underline}
 .container{max-width:1120px;margin:0 auto;padding:0 24px}
 
@@ -188,7 +194,7 @@ html[data-theme-mode="light"] .theme-toggle .tt-light{display:inline}
 [data-theme="light"] .hero-band{background:url('svg/hero-bg-light.svg') no-repeat center top/cover}
 .hero .kicker{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;letter-spacing:1px;color:var(--kicker-color);margin-bottom:14px;padding:5px 16px;border-radius:6px;display:inline-block;background:var(--kicker-bg);border:1px solid var(--kicker-border);transition:all .25s}
 .hero h1{font-size:clamp(30px,5vw,46px);font-weight:800;line-height:1.12;letter-spacing:-.5px;color:var(--text)}
-.hero h1 .accent{color:var(--accent)}
+.hero h1 .accent{color:var(--accent-text)}
 .hero p.sub{color:var(--text-secondary);margin:12px auto 0;max-width:640px;font-size:15px;line-height:1.65}
 .hero .meta-line{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-dim);margin-top:14px;display:flex;align-items:center;justify-content:center;gap:8px}
 .hero .meta-line .dot{width:3px;height:3px;border-radius:50%;background:var(--text-dim)}
@@ -196,15 +202,15 @@ html[data-theme-mode="light"] .theme-toggle .tt-light{display:inline}
 /* ===== STAT PILLS ===== */
 .stats{display:flex;gap:12px;margin:24px 0;justify-content:center;flex-wrap:wrap}
 .stat{display:flex;align-items:baseline;gap:8px;padding:12px 22px;border-radius:999px;background:var(--stat-bg);border:1px solid var(--stat-border);transition:all .25s}
-  .stat .num{font-weight:800;color:var(--accent);font-size:24px;font-feature-settings:'tnum';letter-spacing:-.5px}
+  .stat .num{font-weight:800;color:var(--accent-text);font-size:24px;font-feature-settings:'tnum';letter-spacing:-.5px}
   .stat .lbl{font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:var(--text-muted)}
 
 /* ===== HERO CTA ===== */
 .cta-row{display:flex;gap:12px;justify-content:center;margin:22px 0 6px;flex-wrap:wrap}
-.btn{display:inline-block;padding:11px 24px;border-radius:999px;font-size:14.5px;font-weight:600;color:var(--accent);background:var(--accent-bg);border:1px solid var(--accent);transition:all .2s;box-shadow:0 0 18px var(--accent-glow)}
-.btn:hover{background:var(--accent);color:#ffffff;box-shadow:0 0 26px var(--accent-glow)}
+.btn{display:inline-block;padding:11px 24px;border-radius:999px;font-size:14.5px;font-weight:600;color:var(--accent-text);background:var(--accent-bg);border:1px solid var(--accent);transition:all .2s;box-shadow:0 0 18px var(--accent-glow)}
+.btn:hover{background:var(--accent-fill);color:var(--on-accent);box-shadow:0 0 26px var(--accent-glow)}
 .btn.ghost{color:var(--text-secondary);background:var(--surface2);border:1px solid var(--border)}
-.btn.ghost:hover{color:var(--text);border-color:var(--accent);box-shadow:0 0 14px var(--accent-glow)}
+.btn.ghost:hover{color:var(--text);border-color:var(--accent-text);box-shadow:0 0 14px var(--accent-glow)}
 
 /* ===== 404 PAGE ===== */
 .hero-404{min-height:340px;display:flex;flex-direction:column;justify-content:center;background:url('img/404-radar.webp') no-repeat center/cover,url('svg/hero-bg.svg') no-repeat center top/cover}
@@ -223,7 +229,7 @@ html[data-theme-mode="light"] .theme-toggle .tt-light{display:inline}
 .card h3{font-size:16px;font-weight:600;color:var(--text);letter-spacing:-.2px;line-height:1.3}
 .card .meta{font-size:12px;color:var(--text-dim)}
 .card p{font-size:13.5px;color:var(--text-muted);flex:1;line-height:1.55}
-.card .go{font-size:13px;font-weight:500;color:var(--accent);margin-top:4px;display:flex;align-items:center;gap:4px;transition:gap .15s}
+.card .go{font-size:13px;font-weight:500;color:var(--accent-text);margin-top:4px;display:flex;align-items:center;gap:4px;transition:gap .15s}
 .card:hover .go{gap:8px}
 
 /* Monthly cards */
@@ -250,7 +256,7 @@ html[data-theme-mode="light"] .theme-toggle .tt-light{display:inline}
    fetched). Collapsed by default, so the block costs a reader nothing until
    they want it. */
 .ioclist{margin-top:12px;border:1px dashed var(--border-light);border-radius:10px;padding:9px 13px}
-.ioclist summary{cursor:pointer;font-size:12px;font-weight:600;color:var(--accent);display:flex;align-items:center;gap:7px}
+.ioclist summary{cursor:pointer;font-size:12px;font-weight:600;color:var(--accent-text);display:flex;align-items:center;gap:7px}
 .ioclist summary::-webkit-details-marker{display:none}
 .ioclist summary .dot{width:6px;height:6px;border-radius:50%;background:currentColor;flex:0 0 auto}
 .ioclist ul{margin:9px 0 0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:6px}
@@ -291,7 +297,7 @@ background:var(--tag-blue-bg);color:var(--tag-blue-text);border:1px dashed curre
 .filters{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0;align-items:center}
 .filters input[type=text]{background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:9px 14px;font-size:14px;min-width:240px;flex:1;transition:border-color .15s,border .25s}
 .filters select{background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:9px 10px;font-size:14px;transition:border-color .15s,border .25s}
-.filters select:focus,.filters input:focus{outline:none;border-color:var(--accent)}
+.filters select:focus,.filters input:focus{outline:none;border-color:var(--accent-text)}
 .legend{font-size:12px;color:var(--text-dim);margin-bottom:14px}
 .story{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 18px;margin-bottom:12px}
 .story.tier1{border-left:3px solid var(--red)}
@@ -301,7 +307,7 @@ background:var(--tag-blue-bg);color:var(--tag-blue-text);border:1px dashed curre
 .story .row1{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
 .story h3{font-size:15px;font-weight:600;line-height:1.4;color:var(--text)}
 .story h3 a.st-link{color:var(--text);text-decoration:none;transition:color .15s}
-.story h3 a.st-link:hover{color:var(--accent)}
+.story h3 a.st-link:hover{color:var(--accent-text)}
 .story .sum{font-size:13.5px;color:var(--text-muted);margin:6px 0 8px}
 .story .sum.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
 .story .sum.clamp::after{content:"\00a0\25BC";opacity:.4;font-size:10px}
@@ -322,7 +328,7 @@ background:var(--tag-blue-bg);color:var(--tag-blue-text);border:1px dashed curre
 .card .dailynum span{font-size:22px;font-weight:800;line-height:1;letter-spacing:-.5px;color:var(--text);margin-top:2px}
 .card .dailynum{font-size:11px;color:var(--text-dim);text-transform:uppercase;letter-spacing:1px}
 .card .daily-date{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:44px;height:52px;border-radius:10px;background:var(--surface2);border:1px solid var(--border);flex-shrink:0;overflow:hidden;line-height:1}
-.card .daily-date span{align-self:stretch;background:var(--accent);color:#06121a;font-size:10px;font-weight:800;letter-spacing:.9px;padding:4px 0 3px;text-align:center}
+.card .daily-date span{align-self:stretch;background:var(--accent-fill);color:var(--on-accent);font-size:10px;font-weight:800;letter-spacing:.9px;padding:4px 0 3px;text-align:center}
 .card .daily-date b{color:var(--text);font-size:21px;font-weight:800;letter-spacing:-.5px;padding-top:5px}
 .card .daily-theme{font-size:12.5px;color:var(--text-muted);line-height:1.45;margin:8px 0 0;font-weight:400}
 
@@ -347,22 +353,22 @@ background:var(--tag-blue-bg);color:var(--tag-blue-text);border:1px dashed curre
 .wiki-body hr{border:none;border-top:1px solid var(--border);margin:22px 0}
 .frontmatter{font-size:12px;color:var(--text-dim);background:var(--accent-bg);border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin-bottom:20px}
 .crumb{font-size:13px;color:var(--text-dim);margin-bottom:14px}
-.crumb a{color:var(--accent)}
+.crumb a{color:var(--accent-text)}
 
 /* ===== PILL / MISC ===== */
 .pill{display:inline-block;background:var(--surface2);border:1px solid var(--border);color:var(--text-muted);padding:6px 14px;border-radius:999px;font-size:13px;margin:4px}
-.pill:hover{color:var(--accent);border-color:var(--accent);text-decoration:none}
+.pill:hover{color:var(--accent-text);border-color:var(--accent-text);text-decoration:none}
 .empty{text-align:center;color:var(--text-dim);padding:40px 0;font-size:15px}
 
 /* ===== WIKI COLLAPSIBLE SECTIONS ===== */
 .ws-head{cursor:pointer;display:flex;align-items:center;gap:8px;user-select:none;padding:14px 0 10px;margin:0;font-size:20px;border-top:1px solid var(--border);color:var(--text)}
-.ws-head:hover{color:var(--accent)}
-.ws-head:hover .ws-toggle{background:var(--accent-glow);color:var(--accent);border-color:var(--accent)}
+.ws-head:hover{color:var(--accent-text)}
+.ws-head:hover .ws-toggle{background:var(--accent-glow);color:var(--accent-text);border-color:var(--accent-text)}
 .ws-toggle{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:6px;background:var(--surface2);border:1px solid var(--border);font-size:11px;color:var(--text-muted);flex-shrink:0;transition:all .15s}
 .ws-count{font-size:13px;color:var(--text-dim);font-weight:400;margin-left:auto;padding:2px 10px;border-radius:999px;background:var(--surface2)}
 .ws-body{overflow:hidden;transition:max-height .25s}
 .wiki-section.collapsed .ws-body{display:none}
-.wiki-section.collapsed .ws-toggle{color:var(--accent);background:var(--accent-glow);border-color:var(--accent)}
+.wiki-section.collapsed .ws-toggle{color:var(--accent-text);background:var(--accent-glow);border-color:var(--accent-text)}
 
 /* ===== RESPONSIVE ===== */
 @media(max-width:680px){
@@ -381,12 +387,12 @@ background:var(--tag-blue-bg);color:var(--tag-blue-text);border:1px dashed curre
 /* See-all button in section headers (homepage) */
 .sec-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px;border-bottom:1px solid var(--border);padding-bottom:10px}
 .sec-head h2{margin-bottom:0;border-bottom:none;padding-bottom:0;flex:1;min-width:0}
-.seeall{font-size:13px;font-weight:500;color:var(--accent);white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;gap:5px;padding:6px 14px;border:1px solid var(--border);border-radius:999px;background:var(--surface2);transition:all .15s;flex-shrink:0}
-.seeall:hover{border-color:var(--accent);box-shadow:0 0 12px var(--accent-glow)}
+.seeall{font-size:13px;font-weight:500;color:var(--accent-text);white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;gap:5px;padding:6px 14px;border:1px solid var(--border);border-radius:999px;background:var(--surface2);transition:all .15s;flex-shrink:0}
+.seeall:hover{border-color:var(--accent-text);box-shadow:0 0 12px var(--accent-glow)}
 .threat-win-sel{display:inline-flex;gap:5px;margin-left:10px;margin-right:6px;align-items:center;vertical-align:middle}
 .threat-win-sel button{font-size:12px;font-weight:600;padding:3px 11px;border:1px solid var(--border);background:var(--surface2);color:var(--text-secondary);border-radius:999px;cursor:pointer;font-family:inherit;transition:all .15s}
-.threat-win-sel button:hover{border-color:var(--accent);color:var(--text)}
-.threat-win-sel button.active{background:var(--accent);color:#ffffff;border-color:var(--accent);box-shadow:0 0 10px var(--accent-glow)}
+.threat-win-sel button:hover{border-color:var(--accent-text);color:var(--text)}
+.threat-win-sel button.active{background:var(--accent-fill);color:var(--on-accent);border-color:var(--accent-text);box-shadow:0 0 10px var(--accent-glow)}
 .threat-window[hidden]{display:none}
 
 /* ---- Generated brand assets ---- */
@@ -416,7 +422,7 @@ background:var(--tag-blue-bg);color:var(--tag-blue-text);border:1px dashed curre
 .act-chip:hover{background:var(--surface-hover);color:var(--text)}
 .act-chip.off{opacity:.42;text-decoration:line-through}
 .act-chip .dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:0 0 auto}
-.act-reset{font:inherit;font-size:12px;color:var(--accent);background:var(--accent-bg);
+.act-reset{font:inherit;font-size:12px;color:var(--accent-text);background:var(--accent-bg);
   border:1px solid var(--accent);border-radius:999px;padding:4px 13px;cursor:pointer}
 .act-reset:hover{background:var(--surface-hover)}
 #act-svg{cursor:crosshair;user-select:none;-webkit-user-select:none;display:block;width:100%;height:auto;max-width:100%}
@@ -497,7 +503,7 @@ background:var(--tag-blue-bg);color:var(--tag-blue-text);border:1px dashed curre
 a.cvepill,a.cvepill:visited,a.cvepill:hover,a.cvepill:active{text-decoration:none}
 a.cvepill:hover{border-color:currentColor}
 .actorpill{display:inline-block;font-size:.93em;font-weight:600;line-height:1.35;padding:1px 8px;margin:0 1px;border-radius:999px;white-space:nowrap;letter-spacing:.01em;vertical-align:baseline;border:1px solid transparent}
-.actorpill.actor-gov{color:var(--accent);background:var(--accent-bg);border-color:rgba(0,180,216,.35)}
+.actorpill.actor-gov{color:var(--accent-text);background:var(--accent-bg);border-color:rgba(0,180,216,.35)}
 .actorpill.actor-claim{color:var(--amber);background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.35)}
 .actorpill.actor-hack{color:var(--purple);background:rgba(139,92,246,.12);border-color:rgba(139,92,246,.35)}
 .actorpill.actor-contest,.actorpill.actor-unknown{color:var(--text-dim);background:rgba(148,163,184,.10);border-color:currentColor;border-style:dashed}
@@ -519,7 +525,7 @@ a.actorpill:hover{border-color:currentColor}
 .brief-banner .bb-flag{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.12em;
   text-transform:uppercase;color:#06121a;background:var(--accent);padding:3px 8px;border-radius:4px;font-weight:700}
 .brief-banner .bb-t{font-size:13.5px;color:var(--text-secondary)}
-.brief-banner a{margin-left:auto;color:var(--accent);font-weight:600;text-decoration:none;white-space:nowrap;font-size:13.5px}
+.brief-banner a{margin-left:auto;color:var(--accent-text);font-weight:600;text-decoration:none;white-space:nowrap;font-size:13.5px}
 .brief-banner a:hover{text-decoration:underline}
 [data-theme="light"] .brief-banner .bb-flag{color:#fff}
 @media (max-width:600px){.brief-banner a{margin-left:0}}
@@ -528,7 +534,7 @@ a.actorpill:hover{border-color:currentColor}
    `^[raw/digests/Cyber-Digest-YYYY-MM-DD.md]` renders as a superscript reference
    to the published daily edition rather than dead bracketed text. */
 .wiki-body sup.cite-wrap{line-height:0}
-.wiki-body .cite{font-family:'JetBrains Mono',monospace;font-size:.72em;color:var(--accent);
+.wiki-body .cite{font-family:'JetBrains Mono',monospace;font-size:.72em;color:var(--accent-text);
   text-decoration:none;padding:0 1px;border-bottom:0}
 .wiki-body .cite:hover{text-decoration:underline}
 
@@ -540,6 +546,19 @@ a.actorpill:hover{border-color:currentColor}
   color:var(--muted);margin:0 0 10px;font-family:'JetBrains Mono',monospace;font-weight:600}
 .wiki-body .wiki-sources ul{list-style:none;margin:0;padding:0}
 .wiki-body .wiki-sources li{margin:0 0 7px;font-size:13px;line-height:1.5}
-.wiki-body .wiki-sources a{color:var(--accent);text-decoration:none;
+.wiki-body .wiki-sources a{color:var(--accent-text);text-decoration:none;
   font-family:'JetBrains Mono',monospace;font-size:12.5px;word-break:break-word}
 .wiki-body .wiki-sources a:hover{text-decoration:underline}
+
+/* Light theme: severity and actor pills use the bright stops, which fall to
+   ~1.9:1 on their own pale tint. Dark stop of each hue, scoped to light. */
+[data-theme="light"] .cvepill.cve-critical{color:#b91c1c;background:rgba(239,68,68,.10)}
+[data-theme="light"] .cvepill.cve-high{color:#9f1239;background:rgba(244,63,94,.10)}
+[data-theme="light"] .cvepill.cve-medium{color:#92400e;background:rgba(245,158,11,.12)}
+[data-theme="light"] .cvepill.cve-low{color:#15803d;background:rgba(34,197,94,.12)}
+[data-theme="light"] .actorpill.actor-claim{color:#92400e;background:rgba(245,158,11,.12)}
+
+/* Final contrast pass: the last few stops that sat under 4.5:1. */
+[data-theme="light"] .cvepill.cve-low{color:#166534;background:rgba(34,197,94,.12)}
+.cvepill.cve-critical{color:#f87171}
+.cvepill.cve-high{color:#fb7185}

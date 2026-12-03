@@ -93,7 +93,7 @@ li::marker{color:var(--d-amber-dim)}
 
 table{width:100%;border-collapse:collapse;margin:20px 0;font-size:13.5px;line-height:1.5}
 th{font-family:var(--d-mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--d-dim);text-align:left;font-weight:500;padding:9px 11px;border-bottom:1px solid var(--d-line2);vertical-align:bottom}
-td{padding:10px 11px;border-bottom:1px solid var(--d-line);vertical-align:top;color:#c3cfdd}
+td{padding:10px 11px;border-bottom:1px solid var(--d-line);vertical-align:top;color:var(--d-text)}
 tr:hover td{background:rgba(255,255,255,.014)}
 td strong{color:var(--d-head)}
 .d-tbl-wrap{overflow-x:auto;margin:20px 0;border:1px solid var(--d-line)}
@@ -119,7 +119,7 @@ figcaption b{font-family:var(--d-mono);font-size:9.5px;letter-spacing:.13em;text
 .d-tl .d-row{display:grid;grid-template-columns:78px 1fr;gap:16px;padding:11px 0;border-bottom:1px solid rgba(29,39,52,.6)}
 .d-tl .d-row:last-child{border-bottom:0}
 .d-tl .d-d{font-family:var(--d-mono);font-size:11px;color:var(--d-amber);letter-spacing:.04em;padding-top:2px}
-.d-tl .d-c{font-size:14px;color:#c3cfdd;line-height:1.55}
+.d-tl .d-c{font-size:14px;color:var(--d-text);line-height:1.55}
 .d-tl .d-c b{color:var(--d-head)}
 
 /* lifecycle */
@@ -214,8 +214,8 @@ footer .d-row{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between
   --d-text:var(--text);
   --d-head:var(--text);
   --d-muted:var(--text-secondary);
-  --d-dim:var(--text-muted);
-  --d-amber:var(--accent);
+  --d-dim:var(--text-dim);
+  --d-amber:var(--accent-text);
   --d-amber-dim:color-mix(in srgb, var(--accent) 62%, transparent);
   --d-teal:var(--tag-blue-text);
   --d-red:var(--red);
@@ -241,7 +241,7 @@ body{
 .d-hero .d-inner{padding-bottom:0}
 .d-hero .d-kpis{margin:26px 0 0;width:auto}
 .d-profile .d-pname{font-weight:600}
-.d-dossier h1 em,.dossier h1 em{font-style:normal;color:var(--accent)}
+.d-dossier h1 em,.dossier h1 em{font-style:normal;color:var(--accent-text)}
 
 /* radii */
 .d-panel,.d-callout,.d-profile,.d-tbl-wrap,.d-gallery,.d-shot,.d-flow,.d-flow .d-step,
@@ -265,7 +265,7 @@ svg [stroke="#52c7bd"]{stroke:var(--tag-blue-text)}
 svg [stroke="#d95c5c"]{stroke:var(--red)}
 svg [stroke="#1d2734"]{stroke:var(--border-light)}
 svg [stroke="#2a3849"]{stroke:var(--border-light)}
-svg stop[stop-color="#e0a94a"]{stop-color:var(--accent)}
+svg stop[stop-color="#e0a94a"]{stop-color:var(--accent-text)}
 svg stop[stop-color="#52c7bd"]{stop-color:var(--tag-blue-text)}
 
 /* the report's decorative hero field: keep, but soften for the site */
@@ -275,19 +275,19 @@ svg stop[stop-color="#52c7bd"]{stop-color:var(--tag-blue-text)}
 
 /* section rhythm */
 .dossier .d-section{border-top:1px solid var(--d-line)}
-.dossier .d-secnum{color:var(--accent)}
+.dossier .d-secnum{color:var(--accent-text)}
 
 /* TOC strip */
 .d-tocstrip{display:flex;flex-wrap:wrap;gap:7px;margin:22px 0 6px}
 .d-tocstrip a{font-family:var(--d-mono);font-size:10.5px;letter-spacing:.05em;text-decoration:none;
   color:var(--text-secondary);background:var(--surface);border:1px solid var(--border);
   padding:5px 11px;border-radius:999px;transition:all .14s}
-.d-tocstrip a:hover{color:var(--accent);border-color:var(--accent)}
-.d-tocstrip a b{color:var(--accent);font-weight:600;margin-right:5px}
+.d-tocstrip a:hover{color:var(--accent-text);border-color:var(--accent-text)}
+.d-tocstrip a b{color:var(--accent-text);font-weight:600;margin-right:5px}
 
 /* dossier flag */
 .d-flag{display:inline-flex;align-items:center;gap:8px;font-family:var(--d-mono);font-size:10px;
-  letter-spacing:.14em;text-transform:uppercase;color:#06121a;background:var(--accent);
+  letter-spacing:.14em;text-transform:uppercase;color:var(--on-accent);background:var(--accent-fill);
   padding:4px 11px;border-radius:4px;font-weight:700;margin-bottom:16px}
 
 @media print{.d-tocstrip{display:none}}
@@ -315,3 +315,9 @@ svg stop[stop-color="#52c7bd"]{stop-color:var(--tag-blue-text)}
 [data-theme="light"] .d-chip.d-low{color:#9f1239;border-color:#fecdd3;background:#fff1f2}
 [data-theme="light"] .d-keystat{background:#f6f8fa;border-color:#cbd5e1;color:#334155}
 [data-theme="light"] .d-hero{background:none}
+
+/* --d-red is the site's bright red, which is 3.76:1 on white. */
+[data-theme="light"]{--d-red:#b91c1c}
+
+/* Placeholder tiles in light theme: grey-on-grey at 4.2:1. */
+[data-theme="light"] .d-shot .d-none span{color:#334155}

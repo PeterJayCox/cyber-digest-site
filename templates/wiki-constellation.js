@@ -436,7 +436,7 @@ function drawGraph(){
         s += `<text x="${lx}" y="${sy + 3}" text-anchor="${anchor}" fill="#8a9cb6"`
            + ` style="font:500 9px 'JetBrains Mono',monospace">`
            + `${esc(h.title.length > 22 ? h.title.slice(0, 22) + '…' : h.title)}`
-           + `<tspan fill="#64748b"> ${h.in}</tspan></text>`;
+           + `<tspan fill="var(--text-dim)"> ${h.in}</tspan></text>`;
       }
     });
   }
@@ -481,7 +481,7 @@ function renderTags(){
   const top = D.tags.slice(0, 20);
   el('tagCount').textContent = `${D.tags.length} subjects`;
   el('tagcloud').innerHTML = top.map(([t, n]) =>
-    `<span class="chip" data-tag="${esc(t)}">${esc(t)} <em style="font-style:normal;color:#64748b">${n}</em></span>`).join('');
+    `<span class="chip" data-tag="${esc(t)}">${esc(t)} <em style="font-style:normal;color:var(--text-dim)">${n}</em></span>`).join('');
   el('tagcloud').querySelectorAll('.chip').forEach(c =>
     c.addEventListener('click', () => go('#/t/' + encodeURIComponent(c.dataset.tag))));
 }

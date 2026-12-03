@@ -2678,18 +2678,18 @@ def build_daily(days):
 /* ===== Daily archive — signal cards + filter bar (redesign 2026-09-22) ===== */
 .daily-filters{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:0 0 22px;padding:12px 14px;background:var(--surface);border:1px solid var(--border);border-radius:11px}
 .daily-filters .dq{flex:1;min-width:220px;font:400 13px Inter,sans-serif;padding:9px 13px;border-radius:8px;background:var(--surface2);border:1px solid var(--border);color:var(--text);transition:border-color .15s}
-.daily-filters .dq:focus,.daily-filters select:focus{outline:none;border-color:var(--accent)}
+.daily-filters .dq:focus,.daily-filters select:focus{outline:none;border-color:var(--accent-text)}
 .df{display:flex;align-items:center;gap:6px}
 .df-l{font-size:10px;font-weight:600;letter-spacing:.9px;text-transform:uppercase;color:var(--text-dim)}
 .daily-filters select{font:500 12.5px Inter,sans-serif;padding:8px 10px;border-radius:8px;background:var(--surface2);border:1px solid var(--border);color:var(--text-secondary);max-width:186px;cursor:pointer}
-.dclear{font:600 12px Inter,sans-serif;padding:8px 14px;border-radius:8px;background:var(--accent-bg);border:1px solid var(--accent);color:var(--accent);cursor:pointer;transition:background .15s,color .15s}
+.dclear{font:600 12px Inter,sans-serif;padding:8px 14px;border-radius:8px;background:var(--accent-bg);border:1px solid var(--accent);color:var(--accent-text);cursor:pointer;transition:background .15s,color .15s}
 .dclear:hover{background:var(--accent);color:#04222b}
 .dcounter{margin-left:auto;font:500 11.5px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--text-dim);white-space:nowrap}
 .daily-month h2 em{margin-left:auto;font-size:12px;font-weight:500;color:var(--text-dim)}
 .dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(308px,1fr));gap:14px}
 .dcard{position:relative;display:flex;flex-direction:column;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;min-height:252px;transition:transform .15s,border-color .15s}
 .dcard:hover{transform:translateY(-3px);border-color:var(--border-light);text-decoration:none}
-.dcard.is-latest{border-color:var(--accent);box-shadow:0 0 20px var(--accent-glow)}
+.dcard.is-latest{border-color:var(--accent-text);box-shadow:0 0 20px var(--accent-glow)}
 .dcard-bar{display:flex;gap:2px;height:6px;background:var(--surface2);flex-shrink:0}
 .dcard-bar span{display:block;min-width:3px}
 .dcard-head{display:flex;gap:12px;align-items:flex-start;padding:14px 16px 0}
@@ -2697,13 +2697,13 @@ def build_daily(days):
 .dcard-day b{display:block;font-size:19px;font-weight:800;line-height:1.1;letter-spacing:-.5px;color:var(--text)}
 .dcard-day span{font-size:9.5px;letter-spacing:1px;text-transform:uppercase;color:var(--text-dim)}
 .dcard-head h3{font-size:14px;font-weight:600;line-height:1.42;margin:0;color:var(--text);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
-.dcard-pill{margin-left:auto;flex-shrink:0;font-size:9.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#04222b;background:var(--accent);padding:3px 8px;border-radius:99px}
-[data-theme="light"] .dcard-pill{color:#fff}
+.dcard-pill{margin-left:auto;flex-shrink:0;font-size:9.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--on-accent);background:var(--accent-fill);padding:3px 8px;border-radius:99px}
+[data-theme="light"] .dcard-pill{color:var(--on-accent)}
 .dcard-foot{margin-top:auto;padding:12px 16px 14px;border-top:1px solid var(--border)}
 .dcard-nums{display:flex;gap:16px;margin-bottom:9px}
 .dcard-nums b{display:block;font-size:16px;font-weight:800;line-height:1.1;color:var(--text)}
 .dcard-nums span{font-size:9.5px;letter-spacing:.7px;text-transform:uppercase;color:var(--text-dim)}
-.dcard-nums .hot b{color:var(--accent)}
+.dcard-nums .hot b{color:var(--accent-text)}
 .dcard-secs{display:flex;gap:5px;flex-wrap:wrap}
 /* The archive is styled by site.css, NOT by the daily template's inline CSS, so any
    badge class used on a card must be defined HERE as well. .iocbadge lived only in the
@@ -2711,7 +2711,7 @@ def build_daily(days):
    legend swatches hit: a class is not styled just because it is styled elsewhere). */
 .iocbadge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;padding:2px 9px;border-radius:999px;border:1px solid transparent;letter-spacing:.02em}
 .iocbadge .dot{width:6px;height:6px;border-radius:50%;background:currentColor;flex:0 0 auto}
-.iocbadge.ioc-corroborated{color:var(--accent);background:var(--accent-bg);border-color:currentColor;border-style:dashed}
+.iocbadge.ioc-corroborated{color:var(--accent-text);background:var(--accent-bg);border-color:currentColor;border-style:dashed}
 .iocbadge.ioc-feedonly{color:var(--text-dim);background:rgba(148,163,184,.12);border-color:rgba(148,163,184,.32)}
 /* A2 signals row — indicator chip + actor pills, the digest's own vocabulary */
 .dcard-sig{display:flex;flex-wrap:wrap;gap:5px;align-items:center;padding:9px 16px 0}
@@ -2725,7 +2725,7 @@ def build_daily(days):
 .month-group{background:var(--surface);border:1px solid var(--border);border-radius:10px;margin-bottom:16px;overflow:hidden}
 .month-group summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:14px 18px;font-size:17px;font-weight:700;color:var(--text);user-select:none}
 .month-group summary::-webkit-details-marker{display:none}
-.month-group summary::before{content:'▸';color:var(--accent);font-size:13px;flex-shrink:0;transition:transform .15s}
+.month-group summary::before{content:'▸';color:var(--accent-text);font-size:13px;flex-shrink:0;transition:transform .15s}
 .month-group[open] summary::before{transform:rotate(90deg)}
 .month-group summary:hover{background:var(--surface-hover)}
 .month-group summary .bar{width:3px;height:18px;background:var(--accent);border-radius:2px;flex-shrink:0}
@@ -2753,8 +2753,8 @@ _LATEST_BODY = '''<!DOCTYPE html><html lang="en" data-theme="dark"><head><meta c
 .loc{position:fixed;inset:0;display:grid;place-items:center;padding:24px;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;text-align:center}
 .loc h1{font-size:19px;font-weight:700;margin:0 0 8px}
 .loc p{font-size:13.5px;color:var(--text-secondary);margin:0 0 16px}
-.loc .sp{width:26px;height:26px;margin:0 auto 18px;border-radius:50%;border:2px solid var(--border);border-top-color:var(--accent);animation:spin .8s linear infinite}
-.loc a{color:var(--accent);font-weight:600;font-size:13.5px}
+.loc .sp{width:26px;height:26px;margin:0 auto 18px;border-radius:50%;border:2px solid var(--border);border-top-color:var(--accent-text);animation:spin .8s linear infinite}
+.loc a{color:var(--accent-text);font-weight:600;font-size:13.5px}
 .loc .arch{display:block;margin-top:12px;font-weight:500;color:var(--text-dim)}
 @keyframes spin{to{transform:rotate(360deg)}}
 </style>
@@ -3516,7 +3516,7 @@ def build_reports(reports):
                 tlabel = TIER_LBL.get(tier, "")
                 datebit = (' \u00b7 ' + esc(inc.get("date", ""))) if inc.get("date") else ""
                 imp = inc.get("impact")
-                impbit = (' \u00b7 <strong style="color:var(--accent)">Impact ' + esc(str(imp)) + '</strong>') if imp is not None else ""
+                impbit = (' \u00b7 <strong style="color:var(--accent-text)">Impact ' + esc(str(imp)) + '</strong>') if imp is not None else ""
                 aubit = (' <span class="tag green" style="font-size:10px">AU/NZ</span>'
                          if inc.get("au_relevance") == "direct" else
                          (' <span class="tag blue" style="font-size:10px">AU/NZ indirect</span>'
@@ -3539,7 +3539,7 @@ def build_reports(reports):
                     '<h3 style="margin:0 0 4px;font-size:15px;font-weight:600">' + esc(inc["headline"]) + '</h3>'
                     '<p style="margin:0 0 6px;font-size:13px;color:var(--text-secondary);line-height:1.45">' + esc(inc["summary"]) + '</p>'
                     '<div style="font-size:12px;color:var(--text-dim)">Source: '
-                    '<a href="' + esc(url) + '" target="_blank" rel="noopener" style="color:var(--accent)">' + esc(inc.get("source", "")) + '</a>'
+                    '<a href="' + esc(url) + '" target="_blank" rel="noopener" style="color:var(--accent-text)">' + esc(inc.get("source", "")) + '</a>'
                     ' \u00b7 Tier ' + str(tier) + '/4 \u2014 ' + tlabel + datebit + impbit
                     + ' \u00b7 ' + _ev_badge(inc.get("verification", "")) + aubit +
                     '</div>' + notebit + foldbit + '</div></div></div>'
