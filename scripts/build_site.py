@@ -141,7 +141,7 @@ def _parse_brief_md(path, m):
     info["story_count"] = as_int("story_count")
     info["digest_days"] = as_int("digest_days")
     info["raw_stories"] = as_int("raw_stories")
-    info["blurb"] = meta.get("headline", "")
+    info["blurb"] = meta.get("blurb", "").strip() or meta.get("headline", "")
     info["is_partial"] = meta.get("partial", "").lower() == "true"
     if info["digest_days"]:
         try:
@@ -149,6 +149,48 @@ def _parse_brief_md(path, m):
             info["date_range"] = f"1–{info['digest_days']} {dt.strftime('%b')}"
         except ValueError:
             pass
+
+    # The brief's front matter carries no sector/threat/source cut, so a brief
+    # month rendered a card with no badges, no source count and no AU/NZ figure
+    # beside legacy cards that have all of them. Derive them from the DB.
+    try:
+        import sqlite3
+        con = sqlite3.connect(os.path.join(VAULT, "Cyber Digest", "cyber-digest.db"))
+        try:
+            info["top3_sectors"] = [
+                (r[0], r[1]) for r in con.execute(
+                    "select sector, count(*) c from stories "
+                    "where substr(digest_date,1,7)=? group by sector order by c desc limit 3",
+                    (m,),
+                ).fetchall()
+            ]
+            info["top3_threats"] = [
+                (r[0], r[1]) for r in con.execute(
+                    "select threat_type, count(*) c from stories "
+                    "where substr(digest_date,1,7)=? group by threat_type order by c desc limit 3",
+                    (m,),
+                ).fetchall()
+            ]
+            info["source_count"] = con.execute(
+                "select count(distinct source_name) from stories "
+                "where substr(digest_date,1,7)=?", (m,)
+            ).fetchone()[0]
+            info["sector_count"] = con.execute(
+                "select count(distinct sector) from stories "
+                "where substr(digest_date,1,7)=?", (m,)
+            ).fetchone()[0]
+            info["anz_direct"] = con.execute(
+                "select count(*) from stories where substr(digest_date,1,7)=? "
+                "and anz_relevance>=4", (m,)
+            ).fetchone()[0]
+            info["tier1_count"] = con.execute(
+                "select count(*) from stories where substr(digest_date,1,7)=? "
+                "and reliability_tier=1", (m,)
+            ).fetchone()[0]
+        finally:
+            con.close()
+    except Exception:
+        pass
     return info
 
 
@@ -744,10 +786,27 @@ def parse_md(text):
         if len(parts)>=3:
             fm=parts[1]; body=parts[2]
             meta={}
-            for line in fm.splitlines():
-                if ":" in line:
+            lines=fm.splitlines()
+            i=0
+            while i < len(lines):
+                line=lines[i]
+                stripped=line.strip()
+                # A YAML block sequence: `key:` alone on a line, then "- item" lines.
+                # `sources:` is written this way as often as inline, and a plain
+                # `k: v` split turns every item into a junk key like "- https",
+                # leaving the page looking unsourced when it is not.
+                if ":" in line and not stripped.startswith("- "):
                     k, v = line.split(":", 1)
                     k, v = k.strip(), v.strip()
+                    if not v:
+                        items = []
+                        j = i + 1
+                        while j < len(lines) and lines[j].strip().startswith("- "):
+                            items.append(lines[j].strip()[2:].strip().strip('"').strip("'"))
+                            j += 1
+                        meta[k] = items if items else ""
+                        i = j if items else i + 1
+                        continue
                     # A quoted scalar must be decoded, not just unpeeled: a title
                     # containing "quotes" is written as "he said \"this\"" and a
                     # bare .strip('"') would render the backslashes to the reader.
@@ -759,6 +818,7 @@ def parse_md(text):
                     elif len(v) > 1 and v[0] == v[-1] == "'":
                         v = v[1:-1]
                     meta[k] = v
+                i += 1
             return meta, body
     return {}, text
 
