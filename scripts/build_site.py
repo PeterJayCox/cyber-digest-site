@@ -3640,6 +3640,11 @@ def _wiki_tier(p):
     s += 2 if i >= 5 else 1 if i >= 2 else 0
     if p.get("briefing"):
         s += 1
+    if ev == 0:
+        # No provenance at all. A page can be long and heavily linked and still
+        # have nothing behind it — connectivity is not evidence, so it cannot
+        # promote. (mitre-attack: 1,046 words, 39 inbound links, 0 sources.)
+        return "stub", min(s, 4)
     return ("dossier" if s >= 8 else "brief" if s >= 5 else "stub"), s
 
 
