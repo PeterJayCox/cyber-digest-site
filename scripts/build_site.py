@@ -330,6 +330,10 @@ NAV_TOOLS_CHILDREN = [
      "CVE × MITRE ATT&CK / D3FEND matrix",
      "🛰️",
      "Interactive explorer — pick a wiki CVE to see the ATT&CK techniques it uses and the D3FEND countermeasures."),
+    ("tools/actor-atlas.html",
+     "Actor Atlas",
+     "🕸️",
+     "33 threat actors resolved to MITRE ATT&CK groups, mapped by the tradecraft they share — every line states its evidence."),
     # Flashcards folded into Tools (user decision 2026-09-18) — the toolbar had
     # grown to seven top-level items; the app itself is unchanged at /flashcards.html.
     ("flashcards.html",
@@ -1245,6 +1249,7 @@ def build_sitemap(days, months, pages, reports):
         # The old /wiki/cve-attack-matrix.html is a noindex redirect stub and is
         # deliberately absent from every sitemap.
         ("tools/cve-attack-matrix.html", _mtime("tools/cve-attack-matrix.html")),
+        ("tools/actor-atlas.html", _mtime("tools/actor-atlas.html")),
         ("methodology.html", _mtime("methodology.html")),
         ("about.html", _mtime("about.html")),
         ("security.html", _mtime("security.html")),
@@ -4009,6 +4014,58 @@ def build_cve_matrix():
     build_cve_matrix_stub()
 
 
+def build_actor_atlas():
+    """Emit the threat-actor atlas (ECharts relationship map) to docs/tools/.
+
+    Source of truth is mockups/actor-atlas/ — atlas-map.html (page), atlas-map.js
+    (renderer) and plate-data.js (generated graph: 33 resolved actors, 72 edges,
+    deterministic node positions). The build only rewires asset paths, swaps in
+    the shared site nav, and copies the two data/script files next to the page.
+
+    The page is a fixed-light "plate", so the theme toggle is stripped rather
+    than left pointing at a theme this page does not implement.
+    """
+    src_dir = os.path.join(ROOT, "mockups", "actor-atlas")
+    src = os.path.join(src_dir, "atlas-map.html")
+    tools_dir = os.path.join(DOCS, "tools")
+    os.makedirs(tools_dir, exist_ok=True)
+
+    if not os.path.exists(src):
+        print("⚠️  Actor atlas source missing; docs/tools/actor-atlas.html not written")
+        return
+
+    html = open(src, encoding="utf-8").read()
+
+    nav = nav_html("tools/actor-atlas.html", "")          # Tools group marked active
+    nav = re.sub(r'<div class="theme-toggle"[^>]*>.*?</div>', '', nav, flags=re.S)
+
+    if '<nav class="site">' in html:
+        html = re.sub(r'<nav class="site">.*?</nav>', nav, html, count=1, flags=re.S)
+    elif "__SITE_NAV__" in html:
+        html = html.replace("__SITE_NAV__", nav)
+    else:
+        print("⚠️  Actor atlas: no nav hook found; nav not injected")
+
+    # assets: page ships its own <style>, so the shared nav CSS travels with it
+    html = html.replace('src="vendor/echarts.min.js"', 'src="../assets/vendor/echarts.min.js"')
+    html = html.replace('src="plate-data.js"', 'src="actor-atlas-data.js"')
+    html = html.replace('src="atlas-map.js"', 'src="actor-atlas.js"')
+
+    nav_css = _nav_css_block(absolute_assets=True)
+    html = html.replace("</head>", f'<style id="cd-nav-shared">\n{nav_css}\n</style>\n</head>', 1)
+    html = html.replace("</body>", NAV_JS + "\n</body>", 1)
+
+    open(os.path.join(tools_dir, "actor-atlas.html"), "w", encoding="utf-8").write(html)
+
+    for sname, dname in (("atlas-map.js", "actor-atlas.js"),
+                         ("plate-data.js", "actor-atlas-data.js")):
+        s = os.path.join(src_dir, sname)
+        if os.path.exists(s):
+            shutil.copyfile(s, os.path.join(tools_dir, dname))
+
+    print("✅ Actor atlas -> docs/tools/actor-atlas.html (standalone + site nav)")
+
+
 def build_ai_weekly():
     """Emit the password-gated draft releases under docs/tools/drafts/.
 
@@ -4457,6 +4514,7 @@ def main():
     build_globe()
     build_flashcards()
     build_cve_matrix()
+    build_actor_atlas()
     build_ai_weekly()
     build_404()
     build_securitytxt()
