@@ -3040,6 +3040,10 @@ def build_wiki_meta(pages):
         body = wiki_body(raw)
         body = re.sub(r'<div class="frontmatter">.*?</div>', "", body, flags=re.S).strip()
         body = re.sub(r'<div class="iocblock".*?</div>', "", body, flags=re.S).strip()
+        # The rendered Sources block is the frontmatter list re-surfaced as links.
+        # Counting it as body links *and* as `prov` scores the same evidence twice
+        # and inflates the tier (it pushed briefs 22 -> 40 on its own).
+        body = re.sub(r'<section class="wiki-sources">.*?</section>', "", body, flags=re.S).strip()
         paras = [plain(p) for p in re.findall(r"<p[^>]*>(.*?)</p>", body, re.S)]
         summary = next((p for p in paras if len(p) > 60), paras[0] if paras else "")
         out, sources = [], []
