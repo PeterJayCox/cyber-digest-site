@@ -2989,8 +2989,7 @@ def build_wiki_meta(pages):
             # Citations are internal links to daily editions, so they are counted
             # separately from external `sources` — both feed the depth tier.
             "cites": len(re.findall(r'class="cite"', body)),
-            "prov": len([x for x in re.split(r"[,\[\]\s]+",
-                        str(fm_by_slug.get(slug, {}).get("sources", ""))) if x.endswith(".md")]),
+            "prov": _prov_count(fm_by_slug.get(slug, {}).get("sources", "")),
             "url": f"{sub}/{slug}.html",
             "out": sorted(set(out)), "sources": sources,
         }
@@ -3582,6 +3581,26 @@ def _briefing_css():
     except OSError:
         print("⚠️  templates/briefing.css missing — briefings will render unstyled")
         return ""
+
+
+def _prov_count(v):
+    """Number of entries in a page's frontmatter `sources:` list.
+
+    The frontmatter parser hands this back as a *stringified* list, e.g.
+    "['raw/digests/Cyber-Digest-2026-09-30.md', 'https://example.com/x']", so
+    splitting on commas alone leaves the quotes attached and every entry fails
+    an `.endswith('.md')` test. Parse the quoted entries first; fall back to a
+    plain split for unquoted forms.
+    """
+    if not v:
+        return 0
+    if isinstance(v, (list, tuple)):
+        return len(v)
+    s = str(v)
+    items = re.findall(r"['\"]([^'\"]+)['\"]", s)
+    if not items:
+        items = [x for x in re.split(r"[,\[\]\s]+", s) if x]
+    return len(items)
 
 
 _BRIEF_ENTITY_CACHE: list = [None]
