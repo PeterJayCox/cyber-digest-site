@@ -65,32 +65,39 @@
     jump.hidden = !firstMatch;
   }
 
-  eras.forEach(function (button) {
-    button.addEventListener('click', function () {
-      var key = button.getAttribute('data-era');
-      era = key === era ? '' : key;
-      access.value = '';
-      ledger.scrollTop = 0;
-      update();
-    });
-  });
-
-  access.addEventListener('change', function () {
-    era = '';
-    ledger.scrollTop = 0;
-    update();
-  });
-
-  // Same-page jump: scroll the ledger, not the document, and move focus so
-  // keyboard and screen-reader users land on the first match.
-  jump.addEventListener('click', function () {
+  // Bring the first match to the top of the ledger without touching page scroll.
+  function scrollToFirst(moveFocus) {
     if (!firstMatch) return;
     var head = ledger.querySelector('thead');
     var offset = head ? head.getBoundingClientRect().height : 0;
     ledger.scrollTop += firstMatch.getBoundingClientRect().top
       - ledger.getBoundingClientRect().top - offset - 6;
-    var summary = firstMatch.querySelector('summary');
-    (summary || firstMatch).focus({ preventScroll: true });
+    if (moveFocus) {
+      var summary = firstMatch.querySelector('summary');
+      (summary || firstMatch).focus({ preventScroll: true });
+    }
+  }
+
+  eras.forEach(function (button) {
+    button.addEventListener('click', function () {
+      var key = button.getAttribute('data-era');
+      era = key === era ? '' : key;
+      access.value = '';
+      update();
+      scrollToFirst(false);
+    });
+  });
+
+  access.addEventListener('change', function () {
+    era = '';
+    update();
+    scrollToFirst(false);
+  });
+
+  // Same-page jump: scroll the ledger, not the document, and move focus so
+  // keyboard and screen-reader users land on the first match.
+  jump.addEventListener('click', function () {
+    scrollToFirst(true);
   });
 
   update();
