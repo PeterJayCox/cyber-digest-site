@@ -373,6 +373,98 @@ svg stop[stop-color="#52c7bd"]{stop-color:var(--tag-blue-text)}
 
 /* Placeholder tiles in light theme: grey-on-grey at 4.2:1. */
 [data-theme="light"] .d-shot .d-none span{color:#334155}
+
+/* ===== 07 · campaign ledger explorer =====
+   Highlight-only filtering: every entry stays in the document and readable.
+   Controls are hidden until campaign-explorer.js marks .d-cx[data-ready], so a
+   reader without JavaScript sees the untouched table rather than dead controls. */
+.d-cx{margin:22px 0 0}
+.d-cx-controls{display:none}
+.d-cx[data-ready] .d-cx-controls{display:block;border:1px solid var(--d-line);background:var(--d-panel2);border-radius:12px;padding:16px 18px}
+.d-cx-controls fieldset{min-width:0;margin:0;padding:0;border:0}
+.d-cx-label{display:block;font-family:var(--d-mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--d-dim);margin-bottom:8px}
+.d-cx-eras{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.d-cx-eras button{font-family:var(--d-mono);font-size:11px;letter-spacing:.03em;min-width:0;min-height:38px;padding:6px 4px;
+  background:var(--d-panel);border:1px solid var(--d-line2);border-radius:7px;color:var(--d-muted);cursor:pointer;transition:background .12s,color .12s,border-color .12s}
+.d-cx-eras button:hover{border-color:var(--d-amber);color:var(--d-text)}
+.d-cx-eras button[aria-pressed="true"]{background:var(--d-amber);border-color:var(--d-amber);color:var(--on-accent);font-weight:600}
+.d-cx-accessrow{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:14px}
+.d-cx-access{font-family:var(--d-sans);font-size:13px;min-height:38px;max-width:100%;padding:6px 10px;
+  background:var(--d-panel);color:var(--d-text);border:1px solid var(--d-line2);border-radius:7px}
+.d-cx-access[data-active]{border-color:var(--d-amber)}
+.d-cx-jump{font-family:var(--d-sans);font-size:13px;font-weight:600;min-height:38px;padding:6px 12px;
+  background:transparent;color:var(--d-amber);border:1px solid transparent;border-radius:7px;cursor:pointer}
+.d-cx-jump:hover{border-color:var(--d-amber)}
+.d-cx-count{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--d-line);font-size:12.5px;color:var(--d-muted)}
+.d-cx-count b{color:var(--d-text);font-weight:600}
+
+.d-cx-ledger{border:1px solid var(--d-line);border-radius:12px;overflow:auto;max-height:min(60vh,640px);
+  min-height:200px;margin-top:14px;scrollbar-color:var(--d-dim) var(--d-panel2)}
+.d-cx-ledger table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;margin:0;font-size:13.5px;line-height:1.5}
+.d-cx-ledger thead th{position:sticky;top:0;z-index:1;background:var(--d-panel2);text-align:left;
+  font-family:var(--d-mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--d-dim);
+  font-weight:500;padding:10px 11px;border-bottom:1px solid var(--d-line2);vertical-align:bottom}
+.d-cx-ledger thead th:nth-child(1){width:92px}
+.d-cx-ledger thead th:nth-child(2){width:21%}
+.d-cx-ledger thead th:nth-child(3){width:19%}
+.d-cx-era th{position:static;background:var(--d-panel);text-align:left;padding:8px 11px;border-top:1px solid var(--d-line);
+  font-family:var(--d-mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--d-amber);font-weight:500}
+.d-cx-entry>*{padding:11px;border-top:1px solid var(--d-line);vertical-align:top;text-align:left;overflow-wrap:anywhere}
+.d-cx-entry .d-cx-date{font-family:var(--d-mono);font-size:11.5px;color:var(--d-muted);white-space:nowrap}
+.d-cx-entry th{font-family:var(--d-sans);font-size:13.5px;letter-spacing:0;text-transform:none;font-weight:600;color:var(--d-head)}
+.d-cx-entry .d-cx-vector{color:var(--d-muted)}
+.d-cx-entry[data-match="yes"]>*{background:color-mix(in srgb,var(--d-amber) 9%,transparent)}
+.d-cx-entry[data-match="yes"]>*:first-child{box-shadow:inset 3px 0 var(--d-amber)}
+.d-cx-entry[data-match="no"]>*{color:var(--d-muted)}
+.d-cx-entry[data-match="no"] .d-cx-date,.d-cx-entry[data-match="no"] th{color:var(--d-muted)}
+
+.d-cx-ev{margin-top:8px}
+.d-cx-ev summary{display:inline-block;cursor:pointer;color:var(--d-amber);font-family:var(--d-sans);
+  font-size:11.5px;font-weight:600;letter-spacing:.02em;padding:6px 0;border-radius:4px}
+.d-cx-ev summary::marker{color:var(--d-amber-dim)}
+.d-cx-ev summary:hover{text-decoration:underline}
+.d-cx-ev[open] summary{margin-bottom:8px}
+.d-cx-ev .d-cx-note{background:var(--d-panel);border:1px solid var(--d-line);border-radius:8px;
+  padding:11px 12px;font-size:12.5px;line-height:1.55;color:var(--d-muted)}
+.d-cx-note dl{margin:0}
+.d-cx-note dt{font-family:var(--d-mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--d-dim);margin-top:8px}
+.d-cx-note dt:first-child{margin-top:0}
+.d-cx-note dd{margin:2px 0 0}
+.d-cx-note .d-cx-srchead{font-family:var(--d-mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--d-dim);margin:10px 0 4px}
+.d-cx-note ul{margin:0;padding-left:16px}
+.d-cx-note li{margin-bottom:0}
+.d-cx-note li+li{margin-top:4px}
+.d-cx-note p:last-child{margin-bottom:0}
+
+@media (max-width:720px){
+  .d-cx-eras{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .d-cx-eras button:first-child{grid-column:1/-1}
+  .d-cx-ledger{max-height:min(64vh,520px)}
+  .d-cx-ledger table,.d-cx-ledger tbody{display:block}
+  .d-cx-ledger thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .d-cx-ledger .d-cx-era,.d-cx-ledger .d-cx-era th{display:block}
+  .d-cx-entry{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;
+    padding:9px 12px 4px;border-top:1px solid var(--d-line)}
+  .d-cx-entry>*{padding:0;border:0}
+  .d-cx-entry th{grid-area:1/1}
+  .d-cx-entry .d-cx-date{grid-area:1/2;text-align:right}
+  .d-cx-entry .d-cx-vector,.d-cx-entry .d-cx-outcome{grid-column:1/-1}
+  .d-cx-entry .d-cx-vector::before{content:"Access: ";font-weight:600;color:var(--d-head)}
+  .d-cx-entry[data-match="yes"]{background:color-mix(in srgb,var(--d-amber) 9%,transparent);box-shadow:inset 3px 0 var(--d-amber)}
+  .d-cx-entry[data-match="yes"]>*{background:none}
+  .d-cx-entry[data-match="yes"]>*:first-child{box-shadow:none}
+}
+
+@media print{
+  .d-cx-controls{display:none !important}
+  .d-cx-ledger{max-height:none;overflow:visible;border:0;border-radius:0}
+  .d-cx-ledger table{display:table;width:100%}
+  .d-cx-ledger thead{position:static;width:auto;height:auto;clip-path:none}
+  .d-cx-entry{display:table-row !important}
+  .d-cx-entry>*{padding:6px 8px !important;color:#1a1a1a !important;background:#fff !important;box-shadow:none !important}
+  .d-cx-era th{color:#333 !important;background:#fff !important}
+  .d-cx-ev{display:none}
+}
 </style>
 </head><body>
 <nav class="topnav"><div class="inner"><a class="brand" href="https://cyber.peterjaycox.com/index.html"><span class="brand-logo" aria-hidden="true"></span> Cyber&nbsp;Digest<small>public site</small></a><div class="navlinks"><a href="https://cyber.peterjaycox.com/index.html"><span class="t">🏠 Home</span></a><a href="https://cyber.peterjaycox.com/stories.html"><span class="t">📚 Story DB</span></a><a href="https://cyber.peterjaycox.com/globe.html"><span class="t">🌍 Globe</span></a><div class="navgrp active"><button type="button" class="navdrop" aria-haspopup="true" aria-expanded="false" aria-controls="cdnav-reports"><span class="t">📑 Reports</span><span class="caret" aria-hidden="true">▾</span></button><ul class="navmenu" id="cdnav-reports" hidden><li><a href="https://cyber.peterjaycox.com/latest/"><span class="t">🆕 Latest edition</span></a></li><li><a href="https://cyber.peterjaycox.com/daily/"><span class="t">🗓️ Daily</span></a></li><li><a href="https://cyber.peterjaycox.com/monthly/index.html"><span class="t">📅 Monthly</span></a></li><li><a href="https://cyber.peterjaycox.com/reports/index.html"><span class="t">📄 Sector reviews</span></a></li><li><a href="https://cyber.peterjaycox.com/briefings/index.html"><span class="t">🗂️ Briefings</span></a></li></ul></div><a href="https://cyber.peterjaycox.com/wiki/index.html"><span class="t">🧠 Wiki</span></a><div class="navgrp"><button type="button" class="navdrop" aria-haspopup="true" aria-expanded="false" aria-controls="cdnav-tools"><span class="t">🧰 Tools</span><span class="caret" aria-hidden="true">▾</span></button><ul class="navmenu" id="cdnav-tools" hidden><li><a href="https://cyber.peterjaycox.com/tools/cve-attack-matrix.html"><span class="t">🛰️ CVE × MITRE ATT&amp;CK / D3FEND matrix</span></a></li><li><a href="https://cyber.peterjaycox.com/tools/actor-atlas.html"><span class="t">🕸️ Actor Atlas</span></a></li><li><a href="https://cyber.peterjaycox.com/flashcards.html"><span class="t">🗂️ Flashcards</span></a></li><li><a href="https://cyber.peterjaycox.com/tools/drafts/index.html"><span class="t">🧪 Drafts</span></a></li></ul></div><a href="https://peterjaycox.com"><span class="t">🏡 Hub</span></a></div><noscript><style>.navgrp{display:none!important}.navmob{display:block!important}</style></noscript><details class="navmob"><summary aria-label="Open site menu"><span aria-hidden="true">☰</span><span class="t">Menu</span></summary><div class="navmob-panel"><ul class="navmob-list"><li><a href="https://cyber.peterjaycox.com/index.html"><span class="t">🏠 Home</span></a></li><li><a href="https://cyber.peterjaycox.com/stories.html"><span class="t">📚 Story DB</span></a></li><li><a href="https://cyber.peterjaycox.com/globe.html"><span class="t">🌍 Globe</span></a></li><li><details class="navmob-grp"><summary class="active"><span class="t">📑 Reports</span></summary><ul><li><a href="https://cyber.peterjaycox.com/latest/"><span class="t">🆕 Latest edition</span></a></li><li><a href="https://cyber.peterjaycox.com/daily/"><span class="t">🗓️ Daily</span></a></li><li><a href="https://cyber.peterjaycox.com/monthly/index.html"><span class="t">📅 Monthly</span></a></li><li><a href="https://cyber.peterjaycox.com/reports/index.html"><span class="t">📄 Sector reviews</span></a></li><li><a href="https://cyber.peterjaycox.com/briefings/index.html"><span class="t">🗂️ Briefings</span></a></li></ul></details></li><li><a href="https://cyber.peterjaycox.com/wiki/index.html"><span class="t">🧠 Wiki</span></a></li><li><details class="navmob-grp"><summary class=""><span class="t">🧰 Tools</span></summary><ul><li><a href="https://cyber.peterjaycox.com/tools/cve-attack-matrix.html"><span class="t">🛰️ CVE × MITRE ATT&amp;CK / D3FEND matrix</span></a></li><li><a href="https://cyber.peterjaycox.com/tools/actor-atlas.html"><span class="t">🕸️ Actor Atlas</span></a></li><li><a href="https://cyber.peterjaycox.com/flashcards.html"><span class="t">🗂️ Flashcards</span></a></li><li><a href="https://cyber.peterjaycox.com/tools/drafts/index.html"><span class="t">🧪 Drafts</span></a></li></ul></details></li><li><a href="https://peterjaycox.com"><span class="t">🏡 Hub</span></a></li></ul></div></details><div class="theme-toggle" role="button" tabindex="0" aria-label="Appearance" title="Appearance" onclick="window.__cdTheme.cycle(event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.__cdTheme.cycle(event)}"><span class="tt-auto" aria-hidden="true">🌗</span><span class="tt-light" aria-hidden="true">☀️</span><span class="tt-dark" aria-hidden="true">🌙</span></div></div></nav><main class="container">
@@ -781,36 +873,72 @@ svg stop[stop-color="#52c7bd"]{stop-color:var(--tag-blue-text)}
   <div class="d-sechead"><div class="d-secnum">07</div><h2>Campaign ledger</h2></div>
   <p class="d-lead">A representative record of incidents attributed to, or claimed by, the ShinyHunters brand. Where a figure is the actor's own claim it is marked; where a regulator or the victim has confirmed it, that is noted.</p>
 
-  <div class="d-tbl-wrap">
+  <div class="d-cx">
+  <div class="d-cx-controls">
+    <fieldset><legend class="d-cx-label">Highlight by era</legend>
+      <div class="d-cx-eras">
+        <button type="button" data-era="" aria-pressed="true">All eras</button>
+        <button type="button" data-era="1" aria-pressed="false" title="Data brokering">2020–21</button>
+        <button type="button" data-era="2" aria-pressed="false" title="BreachForums and the cloud pivot">2022–24</button>
+        <button type="button" data-era="3" aria-pressed="false" title="Identity and SaaS">2025</button>
+        <button type="button" data-era="4" aria-pressed="false" title="Industrialisation and exploitation">2026</button>
+      </div>
+    </fieldset>
+    <div class="d-cx-accessrow">
+      <div>
+        <label class="d-cx-label" for="d-cx-access">Or highlight by access category</label>
+        <select class="d-cx-access" id="d-cx-access">
+          <option value="">All access categories</option>
+          <option value="exposure">Data or configuration exposure</option>
+          <option value="credentials">Credentials or account access</option>
+          <option value="vishing">Voice phishing</option>
+          <option value="integration">SaaS tokens or integrations</option>
+          <option value="software">Enterprise or web software exposure</option>
+          <option value="notspec">Access not specified in the ledger</option>
+        </select>
+      </div>
+      <button type="button" class="d-cx-jump" hidden>Jump to first match ↓</button>
+    </div>
+    <p class="d-cx-count" role="status" aria-atomic="true">All 23 ledger entries · one row may cover multiple organisations.</p>
+  </div>
+
+  <div class="d-cx-ledger" role="region" tabindex="0" aria-label="Campaign ledger, chronological, filterable by era and access category">
   <table>
-    <thead><tr><th style="width:76px">Date</th><th style="width:150px">Victim</th><th style="width:150px">Vector</th><th>Outcome</th></tr></thead>
+    <thead><tr><th scope="col">Date</th><th scope="col">Victim</th><th scope="col">Access</th><th scope="col">Outcome and evidence</th></tr></thead>
     <tbody>
-      <tr><td>May 2020</td><td><strong>Tokopedia</strong></td><td>Exposed database / credential theft</td><td>91 million accounts offered for sale on Empire Market</td></tr>
-      <tr><td>May 2020</td><td><strong>Microsoft (GitHub)</strong></td><td>Misconfigured private repository</td><td>500 GB of source code claimed; Microsoft confirmed and secured the repository</td></tr>
-      <tr><td>Jul 2020</td><td><strong>Wattpad</strong></td><td>Database theft</td><td>270 million user records</td></tr>
-      <tr><td>2020–21</td><td><strong>Mathway, Pixlr, Nitro PDF, Animal Jam, Bonobos</strong></td><td>Exposed storage, credential stuffing</td><td>Mass credential dumps; Nitro PDF's 77 million records released free</td></tr>
-      <tr><td>2021</td><td><strong>AT&amp;T</strong></td><td>Data theft</td><td>70 million subscriber records offered; AT&amp;T denied until 2024</td></tr>
-      <tr><td>May 2024</td><td><strong>Ticketmaster / Live Nation</strong></td><td>Snowflake credentials, no MFA</td><td>560 million customer records claimed; US$500,000 asking price</td></tr>
-      <tr><td>May 2024</td><td><strong>Santander</strong></td><td>Snowflake credentials</td><td>30 million customer records and staff data across Spain, Chile and Uruguay</td></tr>
-      <tr><td>Jul 2024</td><td><strong>AT&amp;T</strong></td><td>Snowflake credentials</td><td>Call and text records for about 109 million customers; a US$370,000 payment was reported</td></tr>
-      <tr><td>2024</td><td><strong>Neiman Marcus, Advance Auto Parts, LendingTree, LAUSD, Pure Storage</strong></td><td>Snowflake credentials</td><td>Up to 165 organisations potentially exposed in the campaign</td></tr>
-      <tr><td>Dec 2024</td><td><strong>PowerSchool</strong></td><td>Compromised contractor account</td><td>62.4 million students and 9.5 million teachers; US$2.85 million paid</td></tr>
-      <tr><td>2025</td><td><strong>Google, Cisco, Workday, Farmers Insurance, Allianz Life, LVMH brands, Adidas</strong></td><td>Salesforce vishing and OAuth</td><td>Customer and prospect data stolen; follow-on extortion</td></tr>
-      <tr><td>Jun–Jul 2025</td><td><strong>Qantas</strong></td><td>Vishing of a Manila contact-centre agent</td><td>5.7 million customers, about 5.12 million Australian; published 12 October 2025</td></tr>
-      <tr><td>Aug 2025</td><td><strong>700+ Salesforce customers</strong> incl. Cloudflare, Zscaler, Tenable, CyberArk, Proofpoint, Palo Alto Networks</td><td>Salesloft Drift OAuth tokens</td><td>Bulk CRM export; actor claims 1.5 billion records from 760 companies</td></tr>
-      <tr><td>Nov 2025</td><td><strong>200+ Salesforce instances</strong> via Gainsight</td><td>Published-app OAuth tokens</td><td>Persistent API access; data queried in bulk</td></tr>
-      <tr><td>Jan 2026</td><td><strong>Panera Bread, Grubhub, Wynn Resorts</strong></td><td>SSO vishing, Entra misconfiguration</td><td>About 5 million records at Panera; 800,000 customer records claimed at Wynn</td></tr>
-      <tr><td>Mar 2026</td><td><strong>Salesforce Experience Cloud estate</strong></td><td>Guest-user misconfiguration</td><td>About 400 sites claimed; Snowflake, Okta, LastPass and Salesforce itself named</td></tr>
-      <tr><td>Mar 2026</td><td><strong>Telus</strong></td><td>Not disclosed</td><td>700 TB claimed, including PII, call recordings and source code</td></tr>
-      <tr><td>Apr 2026</td><td><strong>Rockstar Games</strong></td><td>Anodot integration into Snowflake</td><td>Nearly 80 million records claimed; internal analytics leaked after deadline</td></tr>
-      <tr><td>Apr–May 2026</td><td><strong>Instructure / Canvas</strong></td><td>Free-for-Teacher account abuse</td><td>3.65 TB and about 275 million records claimed across ~8,800 institutions; agreement reached 11 May</td></tr>
-      <tr><td>May–Jun 2026</td><td><strong>100+ organisations, 68% higher education</strong></td><td>Oracle PeopleSoft CVE-2026-35273 (zero-day)</td><td>Data published on the leak site 9 June; University of Nottingham confirmed a breach</td></tr>
-      <tr><td>Jun 2026</td><td><strong>195 Klue customer organisations</strong> incl. Huntress, Recorded Future</td><td>Dormant test credential</td><td>OAuth tokens harvested; Salesforce data queried for ~24 hours</td></tr>
-      <tr><td>Sep 2026</td><td><strong>Clop (another criminal group)</strong></td><td>Grav CMS CVE-2026-42608</td><td>Leak site defaced and seized; eight-figure demand; Clop moved to a new onion address</td></tr>
-      <tr><td>Sep 2026</td><td><strong>FBI — apply.fbijobs.gov</strong></td><td>Oracle PeopleSoft</td><td>2–3 TB claimed on agents and applicants; FBI confirmed an incident and removed a contractor</td></tr>
+      <tr class="d-cx-era"><th scope="colgroup" colspan="4">2020–21 · Data brokering</th></tr>
+      <tr class="d-cx-entry" data-era="1" data-access="exposure credentials"><td class="d-cx-date">May 2020</td><th scope="row"><strong>Tokopedia</strong></th><td class="d-cx-vector">Exposed database / credential theft</td><td class="d-cx-outcome">91 million accounts offered for sale on Empire Market<details class="d-cx-ev"><summary>Evidence note</summary><div class="d-cx-note"><dl><dt>Incident</dt><dd>The briefing records the Tokopedia dump in the brand&#x27;s early data-broker period.</dd><dt>Impact</dt><dd>The 91 million figure describes accounts offered for sale, not a verified count of records taken.</dd><dt>Attribution</dt><dd>Early reporting attributes the dump to actors using the ShinyHunters name; it does not establish the operation&#x27;s structure.</dd></dl><p class="d-cx-srchead">Sources cited in the briefing</p><ul><li><a href="https://www.wired.com/story/shinyhunters-hacking-group-data-breach-spree/">Wired — ShinyHunters on a data breach spree</a></li></ul></div></details></td></tr>
+      <tr class="d-cx-entry" data-era="1" data-access="exposure"><td class="d-cx-date">May 2020</td><th scope="row"><strong>Microsoft (GitHub)</strong></th><td class="d-cx-vector">Misconfigured private repository</td><td class="d-cx-outcome">500 GB of source code claimed; Microsoft confirmed and secured the repository<details class="d-cx-ev"><summary>Evidence note</summary><div class="d-cx-note"><p>The outcome contains a figure the actor itself has claimed. The briefing does not present it as verified.</p><p>Row-level source mapping has not been added for this entry; see the source list. <a href="#sources">Browse the source list</a>.</p></div></details></td></tr>
+      <tr class="d-cx-entry" data-era="1" data-access="notspec"><td class="d-cx-date">Jul 2020</td><th scope="row"><strong>Wattpad</strong></th><td class="d-cx-vector">Database theft</td><td class="d-cx-outcome">270 million user records<details class="d-cx-ev"><summary>Evidence note</summary><div class="d-cx-note"><p>The ledger does not record a claim figure for this entry.</p><p>Row-level source mapping has not been added for this entry; see the source list. <a href="#sources">Browse the source list</a>.</p></div></details></td></tr>
+      <tr class="d-cx-entry" data-era="1" data-access="exposure credentials"><td class="d-cx-date">2020–21</td><th scope="row"><strong>Mathway, Pixlr, Nitro PDF, Animal Jam, Bonobos</strong></th><td class="d-cx-vector">Exposed storage, credential stuffing</td><td class="d-cx-outcome">Mass credential dumps; Nitro PDF's 77 million records released free<details class="d-cx-ev"><summary>Evidence note</summary><div class="d-cx-note"><p>The ledger does not record a claim figure for this entry.</p><p>Row-level source mapping has not been added for this entry; see the source list. <a href="#sources">Browse the source list</a>.</p></div></details></td></tr>
+      <tr class="d-cx-entry" data-era="1" data-access="notspec"><td class="d-cx-date">2021</td><th scope="row"><strong>AT&amp;T</strong></th><td class="d-cx-vector">Data theft</td><td class="d-cx-outcome">70 million subscriber records offered; AT&amp;T denied until 2024<details class="d-cx-ev"><summary>Evidence note</summary><div class="d-cx-note"><p>The ledger does not record a claim figure for this entry.</p><p>Row-level source mapping has not been added for this entry; see the source list. <a href="#sources">Browse the source list</a>.</p></div></details></td></tr>
+      <tr class="d-cx-era"><th scope="colgroup" colspan="4">2022–24 · BreachForums and the cloud pivot</th></tr>
+      <tr class="d-cx-entry" data-era="2" data-access="credentials"><td class="d-cx-date">May 2024</td><th scope="row"><strong>Ticketmaster / Live Nation</strong></th><td class="d-cx-vector">Snowflake credentials, no MFA</td><td class="d-cx-outcome">560 million customer records claimed; US$500,000 asking price<details class="d-cx-ev"><summary>Evidence note</summary><div class="d-cx-note"><dl><dt>Incident</dt><dd>The briefing records Ticketmaster in the 2024 Snowflake credential campaign.</dd><dt>Impact</dt><dd>The 560 million record count is an actor claim; the asking price is a reported demand, not a payment.</dd><dt>Attribution</dt><dd>The cited report places the intrusion in a wider campaign against Snowflake customers; that is distinct from identifying who operated under the brand.</dd></dl><p class="d-cx-srchead">Sources cited in the briefing</p><ul><li><a href="https://arstechnica.com/security/2024/06/ticketmaster-and-several-other-snowflake-customers-hacked">Ars Technica — Ticketmaster and the Snowflake campaign</a></li></ul></div></details></td></tr>
+      <tr class="d-cx-entry" data-era="2" data-access="credentials"><td class="d-cx-date">May 2024</td><th scope="row"><strong>Santander</strong></th><td class="d-cx-vector">Snowflake credentials</td><td class="d-cx-outcome">30 million customer records and staff data across Spain, Chile and Uruguay<details class="d-cx-ev"><summary>Evidence note</summary><div class="d-cx-note"><p>The ledger does not record a claim figure for this entry.</p><p>Row-level source mapping has not been added for this entry; see the source list. <a href="#sources">Browse the source list</a>.</p></div></details></td></tr>
+      <tr class="d-cx-entry" data-era="2" data-access="credentials"><td class="d-cx-date">Jul 2024</td><th scope="row"><strong>AT&amp;T</strong></th><td class="d-cx-vector">Snowflake credentials</td><td class="d-cx-outcome">Call and text records for about 109 million customers; a US$370,000 payment was reported<details class="d-cx-ev"><summary>Evidence note</summary><div class="d-cx-note"><p>The ledger does not record a claim figure for this entry.</p><p>Row-level source mapping has not been added for this entry; see the source list. <a href="#sources">Browse the source list</a>.</p></div></details></td></tr>
+      <tr class="d-cx-entry" data-era="2" data-access="credentials"><td class="d-cx-date">2024</td><th scope="row"><strong>Neiman Marcus, Advance Auto Parts, LendingTree, LAUSD, Pure Storage</strong></th><td class="d-cx-vector">Snowflake credentials</td><td class="d-cx-outcome">Up to 165 organisations potentially exposed in the campaign<details class="d-cx-ev"><summary>Evidence note</summary><div class="d-cx-note"><p>The ledger does not record a claim figure for this entry.</p><p>Row-level source mapping has not been added for this entry; see the source list. <a href="#sources">Browse the source list</a>.</p></div></details></td></tr>
+      <tr class="d-cx-entry" data-era="2" data-access="credentials"><td class="d-cx-date">Dec 2024</td><th scope="row"><strong>PowerSchool</strong></th><td class="d-cx-vector">Compromised contractor account</td><td class="d-cx-outcome">62.4 million students and 9.5 million teachers; US$2.85 million paid<details class="d-cx-ev"><summary>Evidence note</summary><div class="d-cx-note"><dl><dt>Incident</dt><dd>The briefing describes an intrusion and extortion case.</dd><dt>Impact</dt><dd>The ledger reports affected students and teachers as separate figures.</dd><dt>Attribution</dt><dd>Reporting on the guilty plea identifies one individual. It does not identify everyone operating under the wider brand.</dd></dl><p class="d-cx-srchead">Sources cited in the briefing</p><ul><li><a href="https://www.bleepingcomputer.com/news/security/powerschool-hacker-pleads-guilty-to-student-data-extortion-scheme/">BleepingComputer — PowerSchool hacker pleads guilty</a></li></ul></div></details></td></tr>
+      <tr class="d-cx-era"><th scope="colgroup" colspan="4">2025 · Identity and SaaS</th></tr>
+      <tr class="d-cx-entry" data-era="3" data-access="vishing integration"><td class="d-cx-date">2025</td><th scope="row"><strong>Google, Cisco, Workday, Farmers Insurance, Allianz Life, LVMH brands, Adidas</strong></th><td class="d-cx-vector">Salesforce vishing and OAuth</td><td class="d-cx-outcome">Customer and prospect data stolen; follow-on extortion<details class="d-cx-ev"><summary>Evidence note</summary><div class="d-cx-note"><p>The ledger does not record a claim figure for this entry.</p><p>Row-level source mapping has not been added for this entry; see the source list. <a href="#sources">Browse the source list</a>.</p></div></details></td></tr>
+      <tr class="d-cx-entry" data-era="3" data-access="vishing"><td class="d-cx-date">Jun–Jul 2025</td><th scope="row"><strong>Qantas</strong></th><td class="d-cx-vector">Vishing of a Manila contact-centre agent</td><td class="d-cx-outcome">5.7 million customers, about 5.12 million Australian; published 12 October 2025<details class="d-cx-ev"><summary>Evidence note</summary><div class="d-cx-note"><dl><dt>Incident</dt><dd>The OAIC report documents a helpdesk social-engineering intrusion at Qantas.</dd><dt>Impact</dt><dd>About 5.7 million customers affected, about 5.12 million of them Australian.</dd><dt>Attribution</dt><dd>The OAIC report establishes the incident and the access method. It is not a regulator finding on operator identity.</dd></dl><p class="d-cx-srchead">Sources cited in the briefing</p><ul><li><a href="https://www.oaic.gov.au/privacy/privacy-assessments-and-decisions/privacy-decisions/Investigation-inquiry-reports/report-into-preliminary-inquiries-of-qantas">OAIC — Report into preliminary inquiries of Qantas</a></li><li><a href="https://www.cybersecuritydive.com/news/qantas-cyberattack-57-million-customers/752571/">Cybersecurity Dive — Qantas says 5.7 million customers affected</a></li></ul></div></details></td></tr>
+      <tr class="d-cx-entry" data-era="3" data-access="integration"><td class="d-cx-date">Aug 2025</td><th scope="row"><strong>700+ Salesforce customers</strong> incl. Cloudflare, Zscaler, Tenable, CyberArk, Proofpoint, Palo Alto Networks</th><td class="d-cx-vector">Salesloft Drift OAuth tokens</td><td class="d-cx-outcome">Bulk CRM export; actor claims 1.5 billion records from 760 companies<details class="d-cx-ev"><summary>Evidence note</summary><div class="d-cx-note"><dl><dt>Incident</dt><dd>The briefing cites the FBI and reporting on the Salesloft Drift token campaign.</dd><dt>Impact</dt><dd>The 1.5 billion record / 760 company figures are the actor&#x27;s own claim. A customer-environment count is a different measure.</dd><dt>Attribution</dt><dd>Google tracks this activity as UNC6395 and, as the briefing notes, did not directly attribute the intrusions to ShinyHunters.</dd></dl><p class="d-cx-srchead">Sources cited in the briefing</p><ul><li><a href="https://www.ic3.gov/CSA/2025/250912.pdf">FBI IC3 — UNC6040 and UNC6395 compromising Salesforce instances</a></li><li><a href="https://www.bleepingcomputer.com/news/security/shinyhunters-claims-15-billion-salesforce-records-stolen-in-drift-hacks">BleepingComputer — ShinyHunters claims 1.5 billion Salesforce records</a></li></ul></div></details></td></tr>
+      <tr class="d-cx-entry" data-era="3" data-access="integration"><td class="d-cx-date">Nov 2025</td><th scope="row"><strong>200+ Salesforce instances</strong> via Gainsight</th><td class="d-cx-vector">Published-app OAuth tokens</td><td class="d-cx-outcome">Persistent API access; data queried in bulk<details class="d-cx-ev"><summary>Evidence note</summary><div class="d-cx-note"><p>The ledger does not record a claim figure for this entry.</p><p>Row-level source mapping has not been added for this entry; see the source list. <a href="#sources">Browse the source list</a>.</p></div></details></td></tr>
+      <tr class="d-cx-era"><th scope="colgroup" colspan="4">2026 · Industrialisation and exploitation</th></tr>
+      <tr class="d-cx-entry" data-era="4" data-access="vishing exposure"><td class="d-cx-date">Jan 2026</td><th scope="row"><strong>Panera Bread, Grubhub, Wynn Resorts</strong></th><td class="d-cx-vector">SSO vishing, Entra misconfiguration</td><td class="d-cx-outcome">About 5 million records at Panera; 800,000 customer records claimed at Wynn<details class="d-cx-ev"><summary>Evidence note</summary><div class="d-cx-note"><p>The outcome contains a figure the actor itself has claimed. The briefing does not present it as verified.</p><p>Row-level source mapping has not been added for this entry; see the source list. <a href="#sources">Browse the source list</a>.</p></div></details></td></tr>
+      <tr class="d-cx-entry" data-era="4" data-access="exposure"><td class="d-cx-date">Mar 2026</td><th scope="row"><strong>Salesforce Experience Cloud estate</strong></th><td class="d-cx-vector">Guest-user misconfiguration</td><td class="d-cx-outcome">About 400 sites claimed; Snowflake, Okta, LastPass and Salesforce itself named<details class="d-cx-ev"><summary>Evidence note</summary><div class="d-cx-note"><dl><dt>Incident</dt><dd>The cited article reports the campaign against Experience Cloud sites.</dd><dt>Impact</dt><dd>About 400 sites is an actor claim, not a confirmed victim total.</dd><dt>Attribution</dt><dd>The article reports actors using the brand; it does not establish operator identity.</dd></dl><p class="d-cx-srchead">Sources cited in the briefing</p><ul><li><a href="https://www.theregister.com/2026/03/09/shinyhunters_claims_more_highprofile_victims">The Register — ShinyHunters claims more Salesforce victims</a></li></ul></div></details></td></tr>
+      <tr class="d-cx-entry" data-era="4" data-access="notspec"><td class="d-cx-date">Mar 2026</td><th scope="row"><strong>Telus</strong></th><td class="d-cx-vector">Not disclosed</td><td class="d-cx-outcome">700 TB claimed, including PII, call recordings and source code<details class="d-cx-ev"><summary>Evidence note</summary><div class="d-cx-note"><p>The outcome contains a figure the actor itself has claimed. The briefing does not present it as verified.</p><p>Row-level source mapping has not been added for this entry; see the source list. <a href="#sources">Browse the source list</a>.</p></div></details></td></tr>
+      <tr class="d-cx-entry" data-era="4" data-access="integration"><td class="d-cx-date">Apr 2026</td><th scope="row"><strong>Rockstar Games</strong></th><td class="d-cx-vector">Anodot integration into Snowflake</td><td class="d-cx-outcome">Nearly 80 million records claimed; internal analytics leaked after deadline<details class="d-cx-ev"><summary>Evidence note</summary><div class="d-cx-note"><p>The outcome contains a figure the actor itself has claimed. The briefing does not present it as verified.</p><p>Row-level source mapping has not been added for this entry; see the source list. <a href="#sources">Browse the source list</a>.</p></div></details></td></tr>
+      <tr class="d-cx-entry" data-era="4" data-access="credentials"><td class="d-cx-date">Apr–May 2026</td><th scope="row"><strong>Instructure / Canvas</strong></th><td class="d-cx-vector">Free-for-Teacher account abuse</td><td class="d-cx-outcome">3.65 TB and about 275 million records claimed across ~8,800 institutions; agreement reached 11 May<details class="d-cx-ev"><summary>Evidence note</summary><div class="d-cx-note"><dl><dt>Incident</dt><dd>The FBI published a public advisory on attacks against the LMS.</dd><dt>Impact</dt><dd>The 3.65 TB, record and institution figures in the ledger are actor claims.</dd><dt>Attribution</dt><dd>The advisory uses the ShinyHunters label. That does not establish who performed each role.</dd></dl><p class="d-cx-srchead">Sources cited in the briefing</p><ul><li><a href="https://www.ic3.gov/PSA/2026/PSA260515">FBI IC3 — PSA on attacks against a learning management system</a></li><li><a href="https://www.bleepingcomputer.com/news/security/instructure-hacker-claims-data-theft-from-8-800-schools-universities/">BleepingComputer — Instructure hacker claims 8,800 institutions</a></li></ul></div></details></td></tr>
+      <tr class="d-cx-entry" data-era="4" data-access="software"><td class="d-cx-date">May–Jun 2026</td><th scope="row"><strong>100+ organisations, 68% higher education</strong></th><td class="d-cx-vector">Oracle PeopleSoft CVE-2026-35273 (zero-day)</td><td class="d-cx-outcome">Data published on the leak site 9 June; University of Nottingham confirmed a breach<details class="d-cx-ev"><summary>Evidence note</summary><div class="d-cx-note"><dl><dt>Incident</dt><dd>Vendor reporting documents exploitation of CVE-2026-35273 against PeopleSoft.</dd><dt>Impact</dt><dd>The higher-education share is the campaign&#x27;s composition, not a count of confirmed breaches.</dd><dt>Attribution</dt><dd>See the cited report for its campaign assessment rather than inferring attribution for every notified organisation.</dd></dl><p class="d-cx-srchead">Sources cited in the briefing</p><ul><li><a href="https://cloud.google.com/blog/topics/threat-intelligence/shinyhunters-targets-education-sector-oracle-exploit">Google Cloud — ShinyHunters targets Oracle PeopleSoft in education</a></li></ul></div></details></td></tr>
+      <tr class="d-cx-entry" data-era="4" data-access="credentials"><td class="d-cx-date">Jun 2026</td><th scope="row"><strong>195 Klue customer organisations</strong> incl. Huntress, Recorded Future</th><td class="d-cx-vector">Dormant test credential</td><td class="d-cx-outcome">OAuth tokens harvested; Salesforce data queried for ~24 hours<details class="d-cx-ev"><summary>Evidence note</summary><div class="d-cx-note"><dl><dt>Incident</dt><dd>Microsoft&#x27;s reporting documents the Klue intrusion.</dd><dt>Impact</dt><dd>195 describes customer organisations in scope of the harvested tokens, not a record count.</dd><dt>Attribution</dt><dd>Microsoft tracks this intrusion as Storm-3138 — a label for this cluster, not a synonym for all ShinyHunters activity.</dd></dl><p class="d-cx-srchead">Sources cited in the briefing</p><ul><li><a href="https://www.microsoft.com/en-us/security/blog/2026/07/13/defending-saas-based-applications-against-shinyhunters-oauth-abuse">Microsoft — Defending SaaS applications against ShinyHunters OAuth abuse</a></li></ul></div></details></td></tr>
+      <tr class="d-cx-entry" data-era="4" data-access="software"><td class="d-cx-date">Sep 2026</td><th scope="row"><strong>Clop (another criminal group)</strong></th><td class="d-cx-vector">Grav CMS CVE-2026-42608</td><td class="d-cx-outcome">Leak site defaced and seized; eight-figure demand; Clop moved to a new onion address<details class="d-cx-ev"><summary>Evidence note</summary><div class="d-cx-note"><p>The ledger does not record a claim figure for this entry.</p><p>Row-level source mapping has not been added for this entry; see the source list. <a href="#sources">Browse the source list</a>.</p></div></details></td></tr>
+      <tr class="d-cx-entry" data-era="4" data-access="software"><td class="d-cx-date">Sep 2026</td><th scope="row"><strong>FBI — apply.fbijobs.gov</strong></th><td class="d-cx-vector">Oracle PeopleSoft</td><td class="d-cx-outcome">2–3 TB claimed on agents and applicants; FBI confirmed an incident and removed a contractor<details class="d-cx-ev"><summary>Evidence note</summary><div class="d-cx-note"><dl><dt>Incident</dt><dd>The FBI confirmed an incident affecting the jobs portal.</dd><dt>Impact</dt><dd>The 2–3 TB figure is an actor claim; the briefing does not treat the scope as confirmed.</dd><dt>Attribution</dt><dd>The public claim uses the ShinyHunters brand. Incident confirmation does not establish who carried out each role.</dd></dl><p class="d-cx-srchead">Sources cited in the briefing</p><ul><li><a href="https://www.bleepingcomputer.com/news/security/shinyhunters-claims-fbi-hack-data-theft-in-peoplesoft-zero-day-breach/">BleepingComputer — ShinyHunters claims FBI PeopleSoft breach</a></li><li><a href="https://thehackernews.com/2026/10/fbi-removes-accenture-contractor-after.html">The Hacker News — FBI removes contractor after patch failure</a></li></ul></div></details></td></tr>
     </tbody>
   </table>
   </div>
+  <p style="font-size:12px;color:var(--d-dim);margin-top:10px">Highlighting is a reading aid: era and access categories are assigned from the ledger's own Vector column, not from a new analytic judgement. Figures marked <em>claimed</em> remain actor claims.</p>
+  <script src="assets/campaign-explorer.js" defer></script>
+</div>
 
   <figure>
     <img src="assets/fbi_deface.jpg" alt="Screenshot of the defaced FBI jobs portal showing ShinyHunters branding">
