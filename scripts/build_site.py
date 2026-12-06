@@ -2191,7 +2191,8 @@ def build_index(stories):
 
     # Dossiers: full-length briefings, surfaced on the homepage because they are
     # the deepest thing on the site and the least discoverable by navigation.
-    dossiers = _briefings_load()[:3]
+    dossiers = [b for b in _briefings_load()
+                if str(b["fm"].get("kind", "")).strip().lower() != "evidence review"][:3]
     if dossiers:
         dcards = []
         for b in dossiers:
@@ -3781,7 +3782,9 @@ def build_briefings(briefings):
     for b in briefings:
         fm = b["fm"]
         title = fm.get("title") or b["slug"].replace("-", " ").title()
-        page = head(f"{title} — threat actor dossier", "reports/", root="../")
+        page = head(f"{title} — threat actor dossier" if str(fm.get("kind", "")).strip().lower() == "threat-actor"
+                    else f"{title} — {str(fm.get('kind', 'dossier')).replace('-', ' ')}",
+                    "reports/", root="../")
         page = page.replace("</head>", f"<style>{css}</style>\n</head>", 1)
         page += b["body"]
         page += foot()

@@ -55,7 +55,7 @@ if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded'
             <div class="container">
             <div class="crumb"><a href="../../index.html">Home</a> · <a href="../../wiki/index.html">Wiki</a> · Entities &amp; Threat Actors</div>
             <div class="brief-banner"><span class="bb-flag">Dossier</span><span class="bb-t">A full assessment of this actor is published.</span><a href="../../briefings/shinyhunters.html">Read the dossier →</a></div>
-            <div class="wiki-body"><div class="frontmatter">type: entity · created: 2026-08-28 · updated: 2026-09-09 · tags: [cybercrime-group, le-action, campaign, supply-chain, government] · confidence: high · affected_sectors: [technology, healthcare, retail, finance, education, media] · au_impact: true</div><h1>ShinyHunters</h1>
+            <div class="wiki-body"><div class="frontmatter">type: entity · created: 2026-08-28 · updated: 2026-12-05 · tags: [cybercrime-group, le-action, campaign, supply-chain, government] · confidence: high · affected_sectors: [technology, healthcare, retail, finance, education, media] · au_impact: true</div><h1>ShinyHunters</h1>
 <p><strong>ShinyHunters</strong> (leader persona <strong>shinycorp</strong>; affiliated with <strong>The Com</strong>) is a black-hat criminal hacker and data-extortion group active since about 2020. It is among the most prolific data-theft and extortion operations in the world, built around large-scale credential theft, SaaS/cloud intrusions and a "pay-or-leak" extortion model rather than bare ransomware encryption. Its name derives from <em>Shiny Pokémon</em> — "shiny hunting" in the Pokémon games. It overlaps heavily with <a href="scattered-spider.html">Scattered Spider</a> and cybercrime forums such as The Com.<sup class="cite-wrap"><a class="cite" href="../../daily/2026-08-28.html" title="Sourced from the Cyber Digest of 2026-08-28">2026-08-28</a></sup></p>
 <h2>TTPs</h2>
 <ul>
@@ -84,6 +84,61 @@ if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded'
 </ul>
 <h2>Australian angle</h2>
 <p>ShinyHunters is a direct and repeated threat to Australian and New Zealand organisations and consumers. Health-ISAC has warned of its increasing targeting of <strong>healthcare data</strong> — directly relevant under APRA CPS 234 and the OAIC Notifiable Data Breaches scheme given AU health sector concentration risk. The Baxter and Carhartt breaches expose AU/NZ retail and health consumers to downstream phishing and fraud; AU/NZ retailers should treat analytics/data platforms (Databricks, Salesforce, Snowflake) holding customer data as a widening target. See also <a href="../incidents/health-isac-warns-of-increasing-shinyhunters-healthcare-data-theft-attacks.html">Health Isac Warns Of Increasing Shinyhunters Healthcare Data Theft Attacks</a>. </p>
+<h2>Legal record (2024–2026)</h2>
+<p>Court documents are now the best primary evidence on this actor's economics and personnel, and they describe individuals and specific intrusions rather than an organisation. <strong>No charging document in any jurisdiction names "ShinyHunters" as an enterprise.</strong> The 2026 Lane information never uses the name; the 2025 Jubair complaint names the group four times as <a href="scattered-spider.html">Scattered Spider</a> and never uses it once; the 2024 Raoult material uses it as a forum seller handle. Six years of prosecutions have produced no count and no organisational theory — the strongest available evidence for the brand-not-crew judgement.</p>
+<table>
+<thead>
+<tr>
+<th>Individual</th>
+<th>Matter</th>
+<th>Outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sébastien Raoult</td>
+<td>W.D. Wash. 2:21-cr-00109</td>
+<td>Three years, about US$5m in restitution and forfeiture (Jan 2024); more than 60 victim companies, loss above US$6m</td>
+</tr>
+<tr>
+<td>Connor Riley Moucka</td>
+<td>W.D. Wash. 2:24-cr-00180</td>
+<td>Pleaded guilty 5 Aug 2026 to four counts: 165 organisations, 100m+ individuals, US$2.5m+ ransom from three or more victims, US$9.5m+ victim losses; sentencing 27 Jan 2027</td>
+</tr>
+<tr>
+<td>Cameron John Wagenius</td>
+<td>W.D. Wash. (AT&amp;T / Snowflake)</td>
+<td>70 months and almost US$295,000 restitution (25 Sep 2026); the heaviest sentence in the record</td>
+</tr>
+<tr>
+<td>Matthew Lane</td>
+<td>D. Mass. 4:25-cr-40015</td>
+<td>Four years, US$14.08m restitution, US$160,981 forfeiture, US$25,000 fine (14 Oct 2025), for the PowerSchool intrusion</td>
+</tr>
+<tr>
+<td>Thalha Jubair</td>
+<td>D.N.J. mag. (Sep 2025); Woolwich Crown Court</td>
+<td>Five and a half years in the UK (16 Jul 2026) with Tyler Robert Buchanan Flowers, for the TfL intrusion; US charges remain open</td>
+</tr>
+<tr>
+<td>Pepijn van der Stap ("Umbreon")</td>
+<td>ECLI:NL:RBAMS:2023:6967</td>
+<td>Four years, one suspended, in 2023 on a near-full confession, with a partial acquittal on a handling count; remanded again in 2026</td>
+</tr>
+<tr>
+<td>Edward Dubrovsky</td>
+<td>E.D. Pa. 2:26-mj-01973 → E.D. Tex. 6:26-mj-00168</td>
+<td>Ransomware negotiator charged with extortion; complaint sealed; detained and transferred to Texas</td>
+</tr>
+</tbody>
+</table>
+<p>Three economic facts come out of these filings and not out of vendor reporting:</p>
+<ul>
+<li><strong>Revenue is a power law.</strong> Seven payments across five victim companies in the Jubair affidavit total about <strong>US$89.5m</strong> of the US$115m attributed to that cluster — roughly 78 per cent from five victims. The median victim pays nothing.</li>
+<li><strong>Payment does not end exposure, and the defendants have admitted it.</strong> Moucka admitted re-extorting a victim after payment using stolen data about a government officer and that officer's family; Lane's victim replied in writing that he had earlier told them <em>not</em> to pay because copies were already circulating.</li>
+<li><strong>Dwell time is the detection window.</strong> In the PowerSchool intrusion, access on 4 September 2024 preceded the first demand on 28 December 2024 by 115 days, with 107 days of unimpeded access before any exfiltration.</li>
+</ul>
+<p>The full reading of the filings — ten findings and four corrections to the actor dossier — is published as a companion dossier on the site. Individual profiles and the disruption chronology live in the dossier, not here.</p>
 <h2>Related Pages</h2>
 <ul>
 <li><a href="scattered-spider.html">Scattered Spider</a> — overlapping, collaborating cybercrime group (0ktapus / Muddled Libra)</li>
@@ -91,7 +146,7 @@ if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded'
 <li><a href="../incidents/carhartt-breach-shinyhunters-releases-data-of-12-9-million-accounts.html">Carhartt Breach Shinyhunters Releases Data Of 12 9 Million Accounts</a> — ShinyHunters Carhartt breach (Aug 2026)</li>
 <li><a href="../incidents/reliaquest-failed-shinyhunters-vishing-attack-2026-08-24.html">Reliaquest Failed Shinyhunters Vishing Attack 2026 08 24</a> — the failed ReliaQuest vishing attack</li>
 <li><a href="../incidents/shinyhunters-infiltrates-teampcp.html">Shinyhunters Infiltrates Teampcp</a> — reported infiltration of TeamPCP's Cybercats chat (unconfirmed)</li>
-</ul><section class="wiki-sources"><h2>Sources</h2><ul><li><a href="../../daily/2026-09-09.html">Cyber Digest, 2026-09-09</a></li><li><a href="../../daily/2026-08-28.html">Cyber Digest, 2026-08-28</a></li><li><a href="../../daily/2026-08-27.html">Cyber Digest, 2026-08-27</a></li><li><a href="../../daily/2026-08-25.html">Cyber Digest, 2026-08-25</a></li></ul></section></div>
+</ul><section class="wiki-sources"><h2>Sources</h2><ul><li><a href="../../daily/2026-09-09.html">Cyber Digest, 2026-09-09</a></li><li><a href="../../daily/2026-08-28.html">Cyber Digest, 2026-08-28</a></li><li><a href="../../daily/2026-08-27.html">Cyber Digest, 2026-08-27</a></li><li><a href="../../daily/2026-08-25.html">Cyber Digest, 2026-08-25</a></li><li><a href="https://www.justice.gov/d9/2025-05/us_v._matthew_lane_-_information.pdf" rel="noopener">justice.gov/d9/2025-05/us_v._matthew_lane_-_information.pdf</a></li><li><a href="https://flashpoint.io/wp-content/uploads/Criminal-Complaint-USA-v.-Thalha-Jubair.pdf" rel="noopener">flashpoint.io/wp-content/uploads/Criminal-Complaint-USA-v.-Thalha-Jubair.pdf</a></li><li><a href="https://www.courtlistener.com/docket/69362701/united-states-v-moucka/" rel="noopener">courtlistener.com/docket/69362701/united-states-v-moucka</a></li><li><a href="https://www.justice.gov/opa/pr/canadian-man-pleads-guilty-hacking-us-cloud-storage-provider-and-extorting-its-customers" rel="noopener">justice.gov/opa/pr/canadian-man-pleads-guilty-hacking-us-cloud-storage-provider-and-extorting-its-customers</a></li><li><a href="https://uitspraken.rechtspraak.nl/details?id=ECLI:NL:RBAMS:2023:6967" rel="noopener">uitspraken.rechtspraak.nl/details?id=ECLI:NL:RBAMS:2023:6967</a></li></ul></section></div>
             </div></main>
 <div class="footer">
   <div class="links">

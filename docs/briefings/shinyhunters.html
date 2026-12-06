@@ -496,7 +496,7 @@ svg stop[stop-color="#52c7bd"]{stop-color:var(--tag-blue-text)}
     </g>
   </svg>
   <div class="d-inner">
-    <span class="d-flag">Dossier · full assessment</span><div class="d-eyebrow">Threat Actor Briefing · 28 November 2026</div>
+    <span class="d-flag">Dossier · full assessment</span><div class="d-eyebrow">Threat Actor Briefing · 28 November 2026 · revised 5 December 2026</div>
     <h1>Shiny<em>Hunters</em></h1>
     <p class="d-dek">A data-theft and extortion brand that has outlived three arrest waves — and rebuilt itself around identity, SaaS platforms and the people who hold the keys.</p>
     <div class="d-metaline">
@@ -507,7 +507,7 @@ svg stop[stop-color="#52c7bd"]{stop-color:var(--tag-blue-text)}
     </div>
     <div class="d-kpis">
       <div class="d-kpi"><div class="d-n">140+</div><div class="d-l">Organisations breached since 2025 — FBI, Sept 2026</div></div>
-      <div class="d-kpi"><div class="d-n">US$70m+</div><div class="d-l">Extortion payments attributed by the FBI</div></div>
+      <div class="d-kpi"><div class="d-n">US$89.5m</div><div class="d-l">Paid by five victims in seven documented transactions — court record</div></div>
       <div class="d-kpi"><div class="d-n">1.5bn</div><div class="d-l">Salesforce records claimed from Drift OAuth theft</div></div>
       <div class="d-kpi"><div class="d-n">3</div><div class="d-l">Arrest waves survived since 2022</div></div>
     </div>
@@ -521,7 +521,8 @@ svg stop[stop-color="#52c7bd"]{stop-color:var(--tag-blue-text)}
 
   <ol class="d-judge">
     <li><span class="d-k">The brand is the capability, not the crew.</span> ShinyHunters operates as a shared identity under which multiple clusters intrude, exfiltrate and extort. Google tracks at least five distinct clusters behind 2025–2026 activity, and MITRE's group entry carries two associated labels. This modularity — social engineers for access, specialists for collection, a branded extortion arm for pressure — explains why arrests have repeatedly removed individuals without degrading tempo. <span class="d-chip d-high">High confidence</span></li>
-    <li><span class="d-k">The centre of gravity has moved from data theft to identity compromise.</span> Since mid-2025 the group's access model has been voice phishing into single sign-on, then abuse of OAuth consent and integration tokens to reach SaaS data directly. The actor rarely needs malware; it needs a helpdesk that will believe a caller and an authorisation prompt that a user will approve. <span class="d-chip d-high">High confidence</span></li>
+    <li><span class="d-k">No charging document names the brand as an organisation.</span> The Lane information, which sets out the PowerSchool conduct in 23 paragraphs, never uses the name. The Jubair complaint names the group four times as "Scattered Spider" and never uses it once. Only the 2024 Raoult material uses "ShinyHunters" in a charging context, and there it is a forum seller handle, not a charged enterprise. Six years of prosecutions have produced no count, no enterprise allegation and no organisational theory. The brand exists in marketing and in reporting; the state prosecutes intrusions and individuals. <span class="d-chip d-high">High confidence</span></li>
+      <li><span class="d-k">The centre of gravity has moved from data theft to identity compromise.</span> Since mid-2025 the group's access model has been voice phishing into single sign-on, then abuse of OAuth consent and integration tokens to reach SaaS data directly. The actor rarely needs malware; it needs a helpdesk that will believe a caller and an authorisation prompt that a user will approve. <span class="d-chip d-high">High confidence</span></li>
     <li><span class="d-k">The platform multiplier is the strategic innovation.</span> By targeting shared platforms — Salesforce tenants, the Canvas LMS, Oracle PeopleSoft — one weakness yields hundreds or thousands of victims. The actor is not attacking the hardest target; it is attacking the target whose compromise is inherited by everyone downstream. <span class="d-chip d-high">High confidence</span></li>
     <li><span class="d-k">2026 marked a genuine capability step-change into exploitation.</span> The May–June 2026 PeopleSoft campaign used CVE-2026-35273 as a zero-day against more than 100 organisations, 68 per cent of them in higher education. That is a different skill set from vishing, and it broadens the addressable target set to any organisation running unpatched enterprise software. <span class="d-chip d-mod">Moderate confidence</span></li>
     <li><span class="d-k">Arrests produce a dip, not a discontinuity.</span> The September–October 2026 arrests coincided with a measurable fall in new phishing-domain registrations and the disappearance of the leak site for roughly eight weeks. Activity resumed in November under new branding with consistent infrastructure and tradecraft. Expect the brand to survive the people. <span class="d-chip d-mod">Moderate confidence</span></li>
@@ -1042,6 +1043,26 @@ svg stop[stop-color="#52c7bd"]{stop-color:var(--tag-blue-text)}
     <div class="d-stat"><div class="d-n">8 weeks</div><div class="d-l">Approximate operational pause following the September–October 2026 arrests</div></div>
   </div>
 
+  <h3>What the filings show was paid</h3>
+  <p>The strongest evidence on revenue is no longer the Bureau's aggregate but a probable-cause affidavit, which has to put numbers on the record. Seven payments across five victim companies, from the FBI complaint against Thalha Jubair:</p>
+
+  <div class="d-tbl-wrap">
+  <table>
+    <thead><tr><th style="width:170px">Victim</th><th style="width:200px">Business</th><th style="width:150px">Payment</th><th>Bitcoin at the time</th></tr></thead>
+    <tbody>
+      <tr><td>Company-1</td><td>US manufacturer</td><td>~US$7.0m</td><td>265.55 BTC</td></tr>
+      <tr><td>Company-2</td><td>US entertainment</td><td>~US$7.7m then ~US$7.5m</td><td>297.7 then 277.6 BTC</td></tr>
+      <tr><td>Company-3</td><td>US retail</td><td>~US$3.7m then ~US$2.4m</td><td>107.38 then 63.7 BTC</td></tr>
+      <tr><td>Company-4</td><td>US financial services</td><td>~US$25m</td><td>712.7 BTC</td></tr>
+      <tr><td>Company-5</td><td>US financial services</td><td>~US$36.2m</td><td>964 BTC (multiple payments)</td></tr>
+      <tr><td><strong>Total</strong></td><td>Five victims</td><td><strong>~US$89.5m</strong></td><td>—</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p>Against that, the same complaint puts the cluster's total at more than US$115 million across at least 120 intrusions and 47 US victims. Five victims therefore account for roughly 78 per cent of all documented revenue. The distribution is a power law: the median victim pays nothing, six payments carry the remainder, and any "average ransom" figure describes almost no actual victim. It also explains the two strategies visible in the campaign ledger — financial services for revenue, education for volume — and why they are best treated as different parts of the ecosystem rather than one actor's choices.</p>
+  <p>The same discipline applies to the Snowflake campaign, where the court record is much smaller: about US$2.5 million across at least three victims, against more than US$9.5 million in total victim losses across 165 organisations. That campaign's significance was volume and reputational damage, not revenue.</p>
+
   <h3>Why these sectors</h3>
   <p>The victim profile is not random. Education, healthcare, financial services and retail recur because each combines three properties the actor monetises: <strong>large volumes of personal data</strong>, <strong>concentrated in a small number of platforms</strong>, and <strong>heavy regulatory consequence if that data is published</strong>. The compliance exposure does much of the negotiating. A university facing FERPA, a hospital facing HIPAA, or a bank facing APRA and the Privacy Act has a stronger incentive to make a problem disappear than a retailer does.</p>
   <p>Education is the clearest case. Canvas reaches roughly 40 per cent of US schools; PeopleSoft runs the student and HR systems of a large share of the world's universities. Neither sector is well funded for defence, and both operate platforms where a single misconfiguration is shared across thousands of tenants.</p>
@@ -1066,13 +1087,15 @@ svg stop[stop-color="#52c7bd"]{stop-color:var(--tag-blue-text)}
       <tr><td>Jan 2024</td><td>Sentencing — US</td><td>Raoult sentenced in Seattle to three years' imprisonment and about US$5 million in restitution and forfeiture. DOJ describes more than 60 victim companies.</td></tr>
       <tr><td>Nov 2024</td><td>Indictment — US</td><td>Connor Riley Moucka and John Erin Binns charged over the Snowflake campaign (tracked separately as UNC5537): billions of records from more than ten organisations and roughly US$2.5 million extorted from at least three victims.</td></tr>
       <tr><td>May–Jun 2025</td><td>Arrests — France</td><td>Four individuals linked to the group and to BreachForums detained. Reporting at the time described the action as a significant blow to the crew's infrastructure.</td></tr>
-      <tr><td>Jun 2025</td><td>Guilty plea — US</td><td>Matthew Lane, 19, pleads guilty to the PowerSchool intrusion; sentenced in November 2025 to four years, three years' supervised release, a US$25,000 fine and US$14.08 million in restitution.</td></tr>
+      <tr><td>Jun 2025</td><td>Guilty plea — US</td><td>Matthew Lane, 19, pleads guilty to the PowerSchool intrusion; sentenced on <strong>14 October 2025</strong> in the District of Massachusetts to four years, three years' supervised release, a US$25,000 fine and US$14.08 million in restitution, against a US$160,981 forfeiture order.</td></tr>
       <tr><td>Oct 2025</td><td>Seizure — FBI and partners</td><td>BreachForums domains seized and, according to the group's own Telegram statement, backend servers "seized and destroyed" along with database backups back to 2023.</td></tr>
       <tr><td>15 Sep 2026</td><td>Arrest — Netherlands</td><td>A 24-year-old Amsterdam man detained by the Dutch High Tech Crime Unit with FBI support. Identified in reporting as Pepijn van der Stap, previously known as "Umbreon". Also suspected of attempting to procure two murders abroad. Remanded for 90 days.</td></tr>
       <tr><td>29 Sep 2026</td><td>Detention — Jordan</td><td>A suspect known as "Rey" or Saif al-Din Khader detained and reportedly cooperating with US authorities.</td></tr>
       <tr><td>30 Sep 2026</td><td>Leak site offline</td><td>The ShinyHunters data leak site goes dark one day after its deadline for the FBI to retract the May advisory. Reuters could not establish why; the FBI declined to say whether it had acted.</td></tr>
-      <tr><td>Oct 2026</td><td>Arrest — United States</td><td>Edward Dubrovsky, a Canadian cyber-security executive, arrested in Pennsylvania in an extortion investigation reportedly linked to the group. Separately, the FBI announces a further arrest of a suspected co-conspirator.</td></tr>
+      <tr><td>Oct 2026</td><td>Arrest — United States</td><td>Edward Dubrovsky, a Canadian cyber-security executive, arrested in Pennsylvania on 8 October 2026 and charged by criminal complaint in the Eastern District of Pennsylvania. The complaint is sealed; the public docket shows federal-defender representation, a stipulation to identity and probable cause, detention, and transfer to the Eastern District of Texas, where an initial appearance was listed for 9 November 2026. Separately, the FBI announces a further arrest of a suspected co-conspirator.</td></tr>
       <tr><td>6 Oct 2026</td><td>Contractor removed</td><td>The FBI removes an Accenture contractor after finding that a security patch issued for the affected PeopleSoft platform had not been implemented.</td></tr>
+      <tr><td>5 Aug 2026</td><td>Plea — US</td><td>Connor Riley Moucka pleads guilty in the Western District of Washington to four counts — conspiracy, wire fraud, aggravated identity theft and a Computer Fraud and Abuse Act count. The plea establishes 165 victim organisations, more than 100 million individuals, at least US$2.5m in ransom from three or more victims, more than US$9.5m in victim losses, and about US$495,000 obtained personally. He also admits re-extorting a victim after payment using stolen data about a government officer and that officer's family. Sentencing was continued on joint motion to <strong>27 January 2027</strong>.</td></tr>
+      <tr><td>25 Sep 2026</td><td>Sentencing — US</td><td>Cameron John Wagenius, a former US Army soldier, sentenced to 70 months and almost US$295,000 in restitution over the AT&amp;T and Snowflake extortion attempts. The heaviest sentence in the record to date, and the one that breaks the pattern of four-to-six-year outcomes.</td></tr>
     </tbody>
   </table>
   </div>
@@ -1092,7 +1115,12 @@ svg stop[stop-color="#52c7bd"]{stop-color:var(--tag-blue-text)}
     <p>Clop moved to a new onion address and said the hijacked server "contained nothing but content". No list of paying victims was published. The episode matters less for what it achieved than for what it demonstrates: an appetite for spectacle, a willingness to attack other criminals, and a working knowledge of web application exploitation that sits oddly beside the group's usual identity-first approach.</p>
   </div>
 
-  <p>There is also a cautionary lesson in the enforcement record. The people convicted in the Snowflake and PowerSchool cases were not the historic ShinyHunters core, and the brand continued to operate throughout their prosecutions. Treating a conviction as a disruption of "ShinyHunters" overstates what was achieved. Treating it as irrelevant understates the genuine cost imposed on individuals — Raoult's three years, Lane's four, and a US$14 million restitution order are real deterrents to the people who might otherwise take the work.</p>
+    <div class="d-callout">
+    <div class="d-lbl">Evidence review — companion dossier</div>
+    <p>The filings behind this section are read in full in <a href="shinyhunters-court-record.html"><b>What the court record actually says</b></a>: ten findings from the charging documents, plea agreements, judgments and injunctions, plus the four corrections the record imposes on this dossier. The headline finding is that no charging document in any jurisdiction names ShinyHunters as an enterprise — the decision to attack a brand rather than an organisation is now documented rather than inferred.</p>
+  </div>
+
+<p>There is also a cautionary lesson in the enforcement record. The people convicted in the Snowflake and PowerSchool cases were not the historic ShinyHunters core, and the brand continued to operate throughout their prosecutions. Treating a conviction as a disruption of "ShinyHunters" overstates what was achieved. Treating it as irrelevant understates the genuine cost imposed on individuals — Raoult's three years, Lane's four, and a US$14 million restitution order are real deterrents to the people who might otherwise take the work.</p>
 
   <div class="d-panel d-tight">
     <h4>Where to go next</h4>
@@ -1308,6 +1336,15 @@ svg stop[stop-color="#52c7bd"]{stop-color:var(--tag-blue-text)}
     <li><strong>The labour is recruited early and retained loosely.</strong> Scattered Spider and LAPSUS$ drew members from gaming platforms in their early teens. Several had prior cautions or rehabilitation orders before their major offences — Flowers received a Youth Rehabilitation Order in 2023 and was committing the TfL attack a year later.</li>
     <li><strong>Insiders are the highest-value target for defenders and investigators alike.</strong> Dubrovsky, if the allegation is proven, and van der Stap, in a different way, both show that the boundary between the criminal crew and the professional services industry is porous.</li>
     <li><strong>Cooperation is the real disruption mechanism.</strong> Khader's decision to talk is worth more than any single arrest in this wave, because it converts a node with visibility across four clusters into a map.</li>
+  </ul>
+
+  <h3>What the court record adds to these profiles</h3>
+  <p>Four details in the filings are not in the reporting the profiles above rely on, and each changes how the individual should be read.</p>
+  <ul>
+    <li><strong>Jubair entered his plea on the trial date.</strong> The guilty pleas in the TfL case came on 22 June 2026, the day the trial was due to open, and the court heard that both men had been found with contraband phones in custody and had discussed further attacks from prison. Intention survived detention; only capability was interrupted.</li>
+    <li><strong>Van der Stap's 2023 judgment is not a clean conviction.</strong> The Amsterdam court acquitted him on one count on a point of law — handling non-public data he had himself obtained falls outside the handling offence — and awarded four of six civil claims. His sentence was four years with one suspended against a prosecution demand of six, and the discount was expressly for the confession and for youth.</li>
+    <li><strong>Dubrovsky's charging document is sealed.</strong> Everything published about the substance comes from a prosecutor's remarks at a detention hearing. The docket confirms the case, the custody, the transfer and the Texas venue; it does not confirm any allegation. Treat the reporting as reporting.</li>
+    <li><strong>Wagenius is the outlier that tests the thesis.</strong> Seventy months, against three years for Raoult and four for Lane, on conduct of the same family. What separates him is not the harm but his pre-arrest conduct — attempting to sell stolen data to a foreign intelligence service and researching defection — which is the kind of fact that drives a sentence up independently of the intrusion itself.</li>
   </ul>
 </section>
 
@@ -1638,6 +1675,8 @@ svg stop[stop-color="#52c7bd"]{stop-color:var(--tag-blue-text)}
   </table>
   </div>
 
+  <p>Two of these gaps have narrowed since the November edition. <strong>Membership and hierarchy</strong> is now better evidenced negatively: the charging documents describe individuals, specific intrusions and specific victims, and no filing alleges an enterprise, a roster or a membership agreement — which is itself a finding, and the strongest available support for the brand-not-organisation judgement. <strong>Total revenue</strong> has a documented floor for the first time, with approximately US$89.5 million across seven transactions in a single affidavit, alongside the US$2.5 million established in the Snowflake plea. Neither gap is closed, but the collection tasking has changed: the next increment of understanding will come from plea agreements and sentencing memoranda, not from vendor reporting.</p>
+
   <div class="d-panel d-tight">
     <h4>Method note</h4>
     <p style="margin-bottom:0">This assessment applied a key assumptions check and an analysis of competing hypotheses to the central question — whether the 2026 activity represents one actor or several operating under a shared brand. The single-actor hypothesis was rejected on the weight of inconsistent evidence: differing cluster behaviour, Google's explicit separation of intrusion from extortion, the observed time gap between theft and demand, and the group's own public denials of incidents later attributed to it. The residual uncertainty is not whether the brand is shared, but how much coordination sits behind the sharing.</p>
@@ -1660,6 +1699,22 @@ svg stop[stop-color="#52c7bd"]{stop-color:var(--tag-blue-text)}
     <li><a href="https://www.oaic.gov.au/privacy/privacy-assessments-and-decisions/privacy-decisions/Investigation-inquiry-reports/report-into-preliminary-inquiries-of-qantas">Report into preliminary inquiries of Qantas</a><br><span class="d-pub">Office of the Australian Information Commissioner · 16 July 2026</span></li>
     <li><a href="https://www.oracle.com/security-alerts/alert-cve-2026-35273.html">Security Alert — CVE-2026-35273</a><br><span class="d-pub">Oracle · 10 June 2026</span></li>
     <li><a href="https://github.com/getgrav/grav/security/advisories/GHSA-hmcx-ch82-3fv2">Grav CMS path traversal advisory (CVE-2026-42608)</a><br><span class="d-pub">Grav · April 2026</span></li>
+  </ol>
+
+  <h3>Court documents and dockets</h3>
+  <ol class="d-srcs" style="--srcstart:76" start="77">
+    <li><a href="https://www.justice.gov/d9/2025-05/us_v._matthew_lane_-_information.pdf">United States v. Lane — Criminal Information</a><br><span class="d-pub">District of Massachusetts · 4:25-cr-40015 · filed May 2025</span></li>
+    <li><a href="https://www.justice.gov/d9/2025-05/us_v._matthew_lane_-_plea_agreement.pdf">United States v. Lane — Plea Agreement</a><br><span class="d-pub">District of Massachusetts · filed 20 May 2025</span></li>
+    <li><a href="https://flashpoint.io/wp-content/uploads/Criminal-Complaint-USA-v.-Thalha-Jubair.pdf">United States v. Jubair — Criminal Complaint and Affidavit</a><br><span class="d-pub">District of New Jersey · unsealed 18 September 2025</span></li>
+    <li><a href="https://www.courtlistener.com/docket/69362701/united-states-v-moucka/">United States v. Moucka — docket</a><br><span class="d-pub">Western District of Washington · 2:24-cr-00180</span></li>
+    <li><a href="https://www.justice.gov/opa/pr/canadian-man-pleads-guilty-hacking-us-cloud-storage-provider-and-extorting-its-customers">Canadian man pleads guilty to hacking US cloud storage provider and extorting its customers</a><br><span class="d-pub">US Department of Justice · 5 August 2026</span></li>
+    <li><a href="https://www.justice.gov/opa/pr/united-kingdom-national-charged-connection-multiple-cyber-attacks-including-critical">United Kingdom national charged in connection with multiple cyber attacks, including on critical infrastructure</a><br><span class="d-pub">US Department of Justice · 18 September 2025</span></li>
+    <li><a href="https://www.courtlistener.com/docket/74942095/united-states-v-dobrovsky/">United States v. Dobrovsky — docket</a><br><span class="d-pub">E.D. Pennsylvania 2:26-mj-01973 → E.D. Texas 6:26-mj-00168</span></li>
+    <li><a href="https://uitspraken.rechtspraak.nl/details?id=ECLI:NL:RBAMS:2023:6967">Judgment ECLI:NL:RBAMS:2023:6967</a><br><span class="d-pub">Amsterdam District Court · 3 November 2023</span></li>
+    <li><a href="https://www.austlii.edu.au/cgi-bin/viewdb/au/cases/nsw/NSWSC/">Qantas Airways Ltd v Persons Unknown [2025] NSWSC 776</a><br><span class="d-pub">Supreme Court of New South Wales · Kunc J · 2025</span></li>
+    <li><a href="https://www.reuters.com/legal/government/massachusetts-man-behind-powerschool-hacking-gets-4-years-prison-2025-10-14/">Massachusetts man behind PowerSchool hacking gets 4 years in prison</a><br><span class="d-pub">Reuters · 14 October 2025</span></li>
+    <li><a href="https://databreaches.net/2025/10/04/just-days-before-its-data-might-be-leaked-qantas-airways-obtained-a-permanent-injunction">Just days before its data might be leaked, Qantas Airways obtained a permanent injunction</a><br><span class="d-pub">DataBreaches.net · 4 October 2025</span></li>
+    <li><a href="https://cyberscoop.com/cameron-wagenius-att-snowflake-attacks-sentenced/">Former Army soldier sentenced to 70 months in AT&amp;T, Snowflake extortion case</a><br><span class="d-pub">CyberScoop · September 2026</span></li>
   </ol>
 
   <h3>Vendor threat intelligence</h3>
