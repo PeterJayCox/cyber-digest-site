@@ -473,10 +473,17 @@ svg stop[stop-color="#52c7bd"]{stop-color:var(--tag-blue-text)}
    reliable cue in the light theme, where --d-amber resolves to the accent blue.
    Card copy comes from docs/data/xref.json (see assets/xref.js); if that fetch
    fails the link still works and only the preview is lost. */
+/* The site's theme re-points --d-amber at the accent, which in the shipped
+   palette is the same cyan family as --d-teal — so colour alone stops separating
+   "another file of ours" from "someone else's page". The resting wash plus the
+   dashed underline and the superscript mark are the cues that survive any
+   palette: an internal reference reads as an annotation, not a hyperlink. */
 a.xref{color:var(--d-amber);text-decoration:none;cursor:help;
-  border-bottom:1px dashed currentColor;padding-bottom:.5px}
-a.xref:hover{background:rgba(224,169,74,.10);
-  background:color-mix(in srgb,var(--d-amber) 10%,transparent)}
+  background-color:transparent;
+  background-color:color-mix(in srgb,currentColor 9%,transparent);
+  border-bottom:1px dashed currentColor;padding:1px 2px .5px}
+a.xref:hover{background-color:transparent;
+  background-color:color-mix(in srgb,currentColor 17%,transparent)}
 a.xref:focus-visible{outline:1px solid var(--d-amber);outline-offset:2px}
 a.xref .g{font-family:var(--d-mono);font-size:.72em;vertical-align:.5em;
   color:var(--d-amber);opacity:.75;margin-left:2px;letter-spacing:0}
