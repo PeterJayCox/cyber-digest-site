@@ -3792,6 +3792,30 @@ def _wiki_dek(body):
     return ""
 
 
+_EMOJI_RUN = re.compile(
+    "[\U0001F000-\U0001FAFF\u2190-\u21FF\u2300-\u27BF\u2B00-\u2BFF"
+    "\u25A0-\u25FF\u2500-\u257F\uFE0F\u20E3]")
+
+
+def _clean_dek(s, limit=180):
+    """A card subtitle that is safe to print.
+
+    `load_wiki_summaries()` strips the dashboard's trailing confidence glyphs
+    (`●◐○`), but severity runs are written with emoji (`· 🔴 · 🔴 …`) and survive
+    that strip — a vulnerability card then renders a wall of red circles. Remove
+    symbol runs, tidy the separators they leave behind, and cut on a word
+    boundary so the card never ends mid-word.
+    """
+    s = _EMOJI_RUN.sub(" ", str(s or ""))
+    s = re.sub(r"\s*[\u00b7\u2022\u00b7]\s*(?=[\u00b7\u2022]|$)", " ", s)
+    s = re.sub(r"(\s*[\u00b7\u2022]\s*)+$", "", s)
+    s = re.sub(r"\s+", " ", s).strip(" -\u2013\u2014,")
+    if len(s) > limit:
+        cut = s[:limit].rsplit(" ", 1)[0].rstrip(",;:-")
+        return cut + "\u2026"
+    return s
+
+
 def _xref_index():
     """{`type:slug` -> card metadata} for every citable file on the site.
 
@@ -3816,7 +3840,7 @@ def _xref_index():
             "t": fm.get("title") or b["slug"].replace("-", " ").title(),
             "d": fm.get("revised") or fm.get("date") or "",
             "r": fm.get("revised") or "",
-            "p": fm.get("subtitle", ""),
+            "p": _clean_dek(fm.get("subtitle", "")),
             "m": " \u00b7 ".join(bits),
         }
     pages = WIKI_PAGES or scan_wiki()[0]
@@ -3834,7 +3858,7 @@ def _xref_index():
                 "t": fm.get("title") or slug.replace("-", " "),
                 "d": str(fm.get("updated") or fm.get("created") or ""),
                 "r": "",
-                "p": sums.get(slug) or _wiki_dek(p["body"]),
+                "p": _clean_dek(sums.get(slug) or _wiki_dek(p["body"])),
                 "m": " \u00b7 ".join(bits) or f"Wiki {ttype}",
             }
     _XREF_INDEX_CACHE[0] = idx
@@ -3871,8 +3895,8 @@ def _xref_resolve(html, root, where="", used=None, citing_date=""):
     def rep(m):
         key = _xref_key(m.group(1), m.group(2), where)
         ent = idx.get(key)
-        if used is not None:
-            used.add(key)
+        if used is not None and key not in used:
+            used.append(key)   # ordered by first appearance: card order must be stable
         badge = ""
         if ent.get("r") and citing_date and ent["r"] > str(citing_date):
             badge = '<span class="stale">revised since</span>'
@@ -3933,7 +3957,7 @@ def _dossier_thread_html(b, idx, cites, root="../"):
             f'<span class="xt">{esc(e["t"])}</span>'
             f'<span class="xp">{esc(e["p"])}</span>'
             f'<span class="xm">{esc(e["m"])}</span></a>')
-        if len(cards) >= 3:
+        if len(cards) >= 4:      # four fits the auto-fit grid; a fifth cramps it
             break
     back = [c for c in cites.get("dossier:" + b["slug"], []) if c != b["slug"]]
     if not cards and not back:
@@ -3996,7 +4020,7 @@ def build_briefings(briefings):
     cites = {}                      # target key -> [citing dossier slugs]
     for b in briefings:
         fm = b["fm"]
-        used = set()
+        used = []
         b["_used"] = used
         b["body"] = _xref_resolve(
             b["body"], "../", where=f"Wiki/briefings/{b['slug']}.md", used=used,
