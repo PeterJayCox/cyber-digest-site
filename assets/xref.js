@@ -67,8 +67,6 @@
   function arm(el) {
     el.addEventListener('mouseenter', function () { clearTimeout(timer); show(el); });
     el.addEventListener('mouseleave', function () { timer = setTimeout(hide, 110); });
-    el.addEventListener('focus', function () { show(el); });
-    el.addEventListener('blur', hide);
     el.addEventListener('click', function () { hide(); });
   }
 
@@ -80,7 +78,7 @@
        arms for keyboards either way. */
     var canHover = !window.matchMedia || window.matchMedia('(hover: hover)').matches;
     links.forEach(function (el) {
-      el.addEventListener('focus', function () { show(el); });
+      el.addEventListener('focus', function () { clearTimeout(timer); show(el); });
       el.addEventListener('blur', hide);
       if (canHover) arm(el);
     });
@@ -89,8 +87,15 @@
       card.addEventListener('mouseleave', function () { timer = setTimeout(hide, 110); });
     }
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
-    window.addEventListener('scroll', hide, { passive: true });
-    window.addEventListener('resize', hide);
+    /* A keyboard focus scrolls the link into view, which fires scroll before the
+       card has settled — hiding it made the card unreachable by Tab. When the
+       card was opened by focus, keep it and move it with the link instead. */
+    function settle() {
+      if (owner && owner === document.activeElement) { place(owner); return; }
+      hide();
+    }
+    window.addEventListener('scroll', settle, { passive: true });
+    window.addEventListener('resize', settle);
   }
 
   if (window.fetch) {
