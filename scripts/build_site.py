@@ -4019,6 +4019,12 @@ def build_briefings(briefings):
             f.write(page)
     print(f"🔗 xref: {_write_xref_json(idx, set(cites) | {k for k in idx if k.startswith('dossier:')})} "
           f"card(s) indexed, {sum(len(v) for v in cites.values())} resolved link(s)")
+    # A dossier that links nowhere has no way of showing the reader that the rest
+    # of the corpus exists. Warn rather than fail: a brand-new dossier may legitimately
+    # land before the files it should point at.
+    orphan = [b["slug"] for b in briefings if not b["_used"]]
+    if orphan:
+        print(f"⚠️  dossiers with no cross-references: {', '.join(orphan)}")
 
     cards = []
     for b in briefings:
