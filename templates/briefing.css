@@ -422,15 +422,14 @@ svg stop[stop-color="#52c7bd"]{stop-color:var(--tag-blue-text)}
    Card copy comes from docs/data/xref.json (see assets/xref.js); if that fetch
    fails the link still works and only the preview is lost. */
 a.xref{color:var(--d-amber);text-decoration:none;cursor:help;
-  border-bottom:1px dashed color-mix(in srgb,var(--d-amber) 55%,transparent);
-  padding-bottom:.5px}
-a.xref:hover{background:color-mix(in srgb,var(--d-amber) 9%,transparent);
-  border-bottom-color:var(--d-amber)}
+  border-bottom:1px dashed currentColor;padding-bottom:.5px}
+a.xref:hover{background:rgba(224,169,74,.10);
+  background:color-mix(in srgb,var(--d-amber) 10%,transparent)}
 a.xref:focus-visible{outline:1px solid var(--d-amber);outline-offset:2px}
 a.xref .g{font-family:var(--d-mono);font-size:.72em;vertical-align:.5em;
   color:var(--d-amber);opacity:.75;margin-left:2px;letter-spacing:0}
 .stale{font-family:var(--d-mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;
-  color:var(--d-red);border:1px solid color-mix(in srgb,var(--d-red) 45%,transparent);
+  color:var(--d-red);border:1px solid currentColor;
   padding:1px 5px;margin-left:6px;vertical-align:1px;white-space:nowrap}
 
 #xcard{position:fixed;z-index:60;width:312px;background:var(--d-panel);
@@ -464,7 +463,7 @@ a.xref .g{font-family:var(--d-mono);font-size:.72em;vertical-align:.5em;
 @media(min-width:620px){.d-thread-grid{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}}
 a.xcard{display:block;background:var(--d-panel2);padding:14px 14px 13px;border:0;
   color:inherit;text-decoration:none}
-a.xcard:hover{background:color-mix(in srgb,var(--d-amber) 7%,var(--d-panel2))}
+a.xcard:hover{background:var(--d-panel);background:color-mix(in srgb,var(--d-amber) 7%,var(--d-panel2))}
 a.xcard .xk{display:block;font-family:var(--d-mono);font-size:8.5px;letter-spacing:.16em;
   text-transform:uppercase;color:var(--d-amber-dim);margin-bottom:7px}
 a.xcard .xt{display:block;font-family:var(--d-serif);font-weight:600;font-size:16px;
