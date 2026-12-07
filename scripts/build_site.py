@@ -581,6 +581,15 @@ def _css_version():
 
 CSS_VER = _css_version()
 
+
+def _asset_version(relpath):
+    """Cache-buster for a repo asset, by content hash (see _css_version)."""
+    try:
+        with open(os.path.join(ROOT, relpath), "rb") as fh:
+            return hashlib.sha1(fh.read()).hexdigest()[:10]
+    except OSError:
+        return "0"
+
 # Page-specific CSS blocks, keyed by name. Generators register a block here and
 # write_site_css() emits them once, in a fixed order, on top of the source
 # stylesheet. See write_site_css() for why this is not done in place.
@@ -3718,7 +3727,9 @@ def _prov_count(v):
         return 0
     if isinstance(v, (list, tuple)):
         return len(v)
-    s = str(v)
+    s = str(v).strip()
+    if s.isdigit():          # dossiers declare `sources: 88` — a count, not a list
+        return int(s)
     items = re.findall(r"['\"]([^'\"]+)['\"]", s)
     if not items:
         items = [x for x in re.split(r"[,\[\]\s]+", s) if x]
@@ -3738,6 +3749,208 @@ def _briefing_entities():
         _BRIEF_ENTITY_CACHE[0] = {b["fm"]["entity"]: b for b in _briefings_load()
                                   if b["fm"].get("entity")}
     return _BRIEF_ENTITY_CACHE[0]
+
+
+# ---------------- Cross-references between files ----------------
+# A dossier body may point at another file of ours — another dossier, a wiki
+# entity, an incident record — with a token the build resolves:
+#
+#     [[dossier:shinyhunters-court-record|what the court record actually says]]
+#     [[entity:lapsus|LAPSUS$]]
+#
+# The token, not a bare href, is the authoring form. A hard-coded
+# `href="slug.html"` only resolves while the file sits in the same output
+# directory, breaks Obsidian's graph and its link audit, and rots silently when
+# a slug is renamed. An unresolved token is a build error, not a dead link in
+# production.
+# The target half accepts an exact slug (`entity:lapsus`) or a free-text title
+# fragment (`incident:salesforce and servicenow portals`). Incident slugs run to
+# 80 characters, so requiring the exact slug made the token unusable; a fragment
+# is resolved against titles and must match exactly one file, or the build stops.
+XREF_RE = re.compile(r"\[\[(dossier|entity|concept|incident|vulnerability):"
+                     r"([^\]|\n]+?)\|([^\]\n]+)\]\]")
+XREF_GLYPH = '<span class="g" aria-hidden="true">&#8250;</span>'
+_WIKI_TYPE_DIR = {"entity": "entities", "concept": "concepts",
+                  "incident": "incidents", "vulnerability": "vulnerabilities"}
+_XREF_LABEL = {"entity": "Actor / entity file", "incident": "Incident record",
+               "concept": "Concept note", "vulnerability": "Vulnerability note"}
+_XREF_INDEX_CACHE: list = [None]
+WIKI_PAGES = {}          # set by main() so the xref index reuses the scan
+
+
+def _wiki_dek(body):
+    """First prose line of a wiki page, as a card subtitle."""
+    for line in (body or "").splitlines():
+        s = line.strip()
+        if not s or s.startswith(("#", "|", ">", "---")):
+            continue
+        s = re.sub(r"\[\[([^\]|]+)\|([^\]]+)\]\]", r"\2", s)
+        s = re.sub(r"\[\[([^\]]+)\]\]", r"\1", s)
+        s = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", s)
+        s = re.sub(r"[*_`]", "", s)
+        return (s[:177] + "\u2026") if len(s) > 180 else s
+    return ""
+
+
+def _xref_index():
+    """{`type:slug` -> card metadata} for every citable file on the site.
+
+    Cards are metadata only — the body prose stays in the source markdown. The
+    hover copy is served from docs/data/xref.json, so only the fields a card
+    shows travel to the browser.
+    """
+    if _XREF_INDEX_CACHE[0] is not None:
+        return _XREF_INDEX_CACHE[0]
+    idx = {}
+    for b in _briefings_load():
+        fm = b["fm"]
+        kind = str(fm.get("kind", "dossier")).strip().lower()
+        bits = []
+        if fm.get("words"):
+            bits.append(f"{fm['words']} words")
+        if _prov_count(fm.get("sources")):
+            bits.append(f"{_prov_count(fm.get('sources'))} sources")
+        idx["dossier:" + b["slug"]] = {
+            "url": f"briefings/{b['slug']}.html",
+            "k": "Threat actor file" if kind == "threat-actor" else "Dossier",
+            "t": fm.get("title") or b["slug"].replace("-", " ").title(),
+            "d": fm.get("revised") or fm.get("date") or "",
+            "r": fm.get("revised") or "",
+            "p": fm.get("subtitle", ""),
+            "m": " \u00b7 ".join(bits),
+        }
+    pages = WIKI_PAGES or scan_wiki()[0]
+    sums = load_wiki_summaries()
+    for ttype, subdir in _WIKI_TYPE_DIR.items():
+        for slug, p in (pages.get(subdir) or {}).items():
+            fm = p["fm"]
+            n = _prov_count(fm.get("sources"))
+            bits = [f"{n} source{'' if n == 1 else 's'}"] if n else []
+            if fm.get("confidence"):
+                bits.append(f"{fm['confidence']} confidence")
+            idx[f"{ttype}:{slug}"] = {
+                "url": f"wiki/{subdir}/{slug}.html",
+                "k": _XREF_LABEL[ttype],
+                "t": fm.get("title") or slug.replace("-", " "),
+                "d": str(fm.get("updated") or fm.get("created") or ""),
+                "r": "",
+                "p": sums.get(slug) or _wiki_dek(p["body"]),
+                "m": " \u00b7 ".join(bits) or f"Wiki {ttype}",
+            }
+    _XREF_INDEX_CACHE[0] = idx
+    return idx
+
+
+def _xref_key(ttype, raw, where=""):
+    """`type:slug` -> resolved index key, accepting a unique title fragment."""
+    raw = re.sub(r"\s+", " ", raw).strip()
+    if re.fullmatch(r"[a-z0-9][a-z0-9-]*", raw):
+        key = f"{ttype}:{raw}"
+        if key in _xref_index():
+            return key
+        raise SystemExit(f"\u2717 cross-reference target not found: [[{key}]] in {where}")
+    needle = raw.lower()
+    hits = [k for k, e in _xref_index().items()
+            if k.split(":", 1)[0] == ttype and needle in str(e.get("t") or "").lower()]
+    if len(hits) == 1:
+        return hits[0]
+    if not hits:
+        raise SystemExit(f"\u2717 no {ttype} page matching \"{raw}\" (from {where})")
+    raise SystemExit(f"\u2717 ambiguous cross-reference \"{raw}\" in {where}: {', '.join(hits[:6])}")
+
+
+def _xref_resolve(html, root, where="", used=None, citing_date=""):
+    """Rewrite `[[type:slug|text]]` tokens into resolved, styled links.
+
+    Raises SystemExit on an unknown target: a cross-reference that silently
+    renders as plain text is worse than a failed build, because the reader never
+    learns the file is missing.
+    """
+    idx = _xref_index()
+
+    def rep(m):
+        key = _xref_key(m.group(1), m.group(2), where)
+        ent = idx.get(key)
+        if used is not None:
+            used.add(key)
+        badge = ""
+        if ent.get("r") and citing_date and ent["r"] > str(citing_date):
+            badge = '<span class="stale">revised since</span>'
+        return (f'<a class="xref" href="{root}{ent["url"]}" data-x="{esc(key)}">'
+                f'{m.group(3)}{XREF_GLYPH}</a>{badge}')
+
+    return XREF_RE.sub(rep, html)
+
+
+def _write_xref_json(idx, keys):
+    """docs/data/xref.json — the hover-card copy, for referenced files only."""
+    payload = {k: {f: idx[k][f] for f in ("k", "t", "d", "p", "m")}
+               for k in sorted(keys) if k in idx}
+    out_dir = os.path.join(DOCS, "data")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "xref.json"), "w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, separators=(",", ":"))
+    return len(payload)
+
+
+def _xref_targets(fm):
+    """Dossier frontmatter `companion:` + `related:` as a list of target keys.
+
+    `related` accepts bare slugs (read as dossiers) or explicit `type:slug`.
+    """
+    out = []
+    comp = str(fm.get("companion", "")).strip()
+    if comp:
+        out.append(comp if ":" in comp else f"dossier:{comp}")
+    rel = fm.get("related")
+    items = rel if isinstance(rel, (list, tuple)) else re.findall(
+        r"[\w:-]+", str(rel or ""))
+    for r in items:
+        r = str(r).strip().strip("'\"")
+        if r and ":" not in r:
+            r = f"dossier:{r}"
+        if r and r not in out:
+            out.append(r)
+    return out
+
+
+def _dossier_thread_html(b, idx, cites, root="../"):
+    """End-of-file modules: what this file continues into, and who cites it.
+
+    Both halves are data, not decoration: the outgoing cards come from the
+    dossier's own resolved links (plus `companion:`/`related:`), the incoming
+    list from the same link graph read backwards.
+    """
+    cards, seen = [], set()
+    for key in _xref_targets(b["fm"]) + list(b["_used"]):
+        if key in seen or key not in idx:
+            continue
+        seen.add(key)
+        e = idx[key]
+        cards.append(
+            f'<a class="xcard" href="{root}{e["url"]}">'
+            f'<span class="xk">{esc(e["k"])}</span>'
+            f'<span class="xt">{esc(e["t"])}</span>'
+            f'<span class="xp">{esc(e["p"])}</span>'
+            f'<span class="xm">{esc(e["m"])}</span></a>')
+        if len(cards) >= 3:
+            break
+    back = [c for c in cites.get("dossier:" + b["slug"], []) if c != b["slug"]]
+    if not cards and not back:
+        return ""
+    out = ['<div class="d-thread">']
+    if cards:
+        out.append('<div class="d-thread-head"><span>The file continues</span>'
+                   '<em>linked from this dossier</em></div>'
+                   '<div class="d-thread-grid">' + "".join(cards) + '</div>')
+    if back:
+        links = "".join(
+            f'<a href="{root}briefings/{esc(s)}.html">'
+            f'{esc(idx["dossier:" + s]["t"] if "dossier:" + s in idx else s)}</a>'
+            for s in back)
+        out.append(f'<div class="d-cited"><b>Cited in</b> {links}</div>')
+    out.append("</div>")
+    return "".join(out)
 
 
 def _wiki_tier(p):
@@ -3779,6 +3992,17 @@ def build_briefings(briefings):
     if os.path.isdir(src_assets):
         shutil.copytree(src_assets, os.path.join(out_dir, "assets"), dirs_exist_ok=True)
     css = _briefing_css()
+    idx = _xref_index()
+    cites = {}                      # target key -> [citing dossier slugs]
+    for b in briefings:
+        fm = b["fm"]
+        used = set()
+        b["_used"] = used
+        b["body"] = _xref_resolve(
+            b["body"], "../", where=f"Wiki/briefings/{b['slug']}.md", used=used,
+            citing_date=str(fm.get("revised") or fm.get("date") or ""))
+        for key in used:
+            cites.setdefault(key, []).append(b["slug"])
     for b in briefings:
         fm = b["fm"]
         title = fm.get("title") or b["slug"].replace("-", " ").title()
@@ -3787,9 +4011,14 @@ def build_briefings(briefings):
                     "reports/", root="../")
         page = page.replace("</head>", f"<style>{css}</style>\n</head>", 1)
         page += b["body"]
+        page += _dossier_thread_html(b, idx, cites)
+        page += (f'<script src="../assets/xref.js?v={_asset_version("assets/xref.js")}" '
+                 f'data-xrefs="../data/xref.json"></script>\n')
         page += foot()
         with open(os.path.join(out_dir, b["slug"] + ".html"), "w", encoding="utf-8") as f:
             f.write(page)
+    print(f"🔗 xref: {_write_xref_json(idx, set(cites) | {k for k in idx if k.startswith('dossier:')})} "
+          f"card(s) indexed, {sum(len(v) for v in cites.values())} resolved link(s)")
 
     cards = []
     for b in briefings:
@@ -4627,6 +4856,8 @@ def main():
                        or datetime.now().strftime("%Y-%m-%d"))
     pages,linkmap=scan_wiki()
     FLAT_LINKMAP=linkmap
+    global WIKI_PAGES
+    WIKI_PAGES=pages
     reports=_reports_load()
     briefings=_briefings_load()
     days,months=build_index(stories)

@@ -465,6 +465,71 @@ svg stop[stop-color="#52c7bd"]{stop-color:var(--tag-blue-text)}
   .d-cx-era th{color:#333 !important;background:#fff !important}
   .d-cx-ev{display:none}
 }
+
+/* ---------- cross-references between files ----------
+   Teal links leave the site. Links that stay inside the file system — another
+   dossier, a wiki entity, an incident record — carry the accent colour AND a
+   dashed underline AND a superscript marker, because colour alone stops being a
+   reliable cue in the light theme, where --d-amber resolves to the accent blue.
+   Card copy comes from docs/data/xref.json (see assets/xref.js); if that fetch
+   fails the link still works and only the preview is lost. */
+a.xref{color:var(--d-amber);text-decoration:none;cursor:help;
+  border-bottom:1px dashed color-mix(in srgb,var(--d-amber) 55%,transparent);
+  padding-bottom:.5px}
+a.xref:hover{background:color-mix(in srgb,var(--d-amber) 9%,transparent);
+  border-bottom-color:var(--d-amber)}
+a.xref:focus-visible{outline:1px solid var(--d-amber);outline-offset:2px}
+a.xref .g{font-family:var(--d-mono);font-size:.72em;vertical-align:.5em;
+  color:var(--d-amber);opacity:.75;margin-left:2px;letter-spacing:0}
+.stale{font-family:var(--d-mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--d-red);border:1px solid color-mix(in srgb,var(--d-red) 45%,transparent);
+  padding:1px 5px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+
+#xcard{position:fixed;z-index:60;width:312px;background:var(--d-panel);
+  border:1px solid var(--d-line2);border-top:2px solid var(--d-amber);
+  padding:13px 14px 12px;opacity:0;pointer-events:none;transform:translateY(4px);
+  transition:opacity .12s ease,transform .12s ease;
+  box-shadow:0 18px 40px var(--d-shadow,rgba(0,0,0,.55))}
+#xcard.on{opacity:1;transform:translateY(0)}
+#xcard .k{font-family:var(--d-mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--d-amber);margin-bottom:6px;display:flex;justify-content:space-between;gap:8px}
+#xcard .k em{font-style:normal;color:var(--d-dim)}
+#xcard .t{display:block;font-family:var(--d-serif);font-weight:600;font-size:16px;
+  line-height:1.22;color:var(--d-head);margin:0 0 6px}
+#xcard .p{display:block;font-size:12.5px;line-height:1.5;color:var(--d-muted);margin:0 0 8px}
+#xcard .m{display:block;font-family:var(--d-mono);font-size:9px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--d-dim);border-top:1px solid var(--d-line);padding-top:7px}
+@media (prefers-reduced-motion:reduce){#xcard{transition:none}}
+
+/* ---------- end-of-file link modules ---------- */
+.d-thread{margin:40px 0 10px;border-top:1px solid var(--d-line);padding-top:20px}
+.d-thread-head{display:flex;justify-content:space-between;align-items:baseline;
+  gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.d-thread-head span{font-family:var(--d-mono);font-size:9.5px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--d-amber)}
+.d-thread-head em{font-style:normal;font-family:var(--d-mono);font-size:9.5px;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--d-dim)}
+.d-thread-grid{display:grid;grid-template-columns:1fr;gap:1px;background:var(--d-line);
+  border:1px solid var(--d-line)}
+/* auto-fit, not repeat(3): a dossier that links only two files must not leave an
+   empty third cell painted in the divider colour. */
+@media(min-width:620px){.d-thread-grid{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}}
+a.xcard{display:block;background:var(--d-panel2);padding:14px 14px 13px;border:0;
+  color:inherit;text-decoration:none}
+a.xcard:hover{background:color-mix(in srgb,var(--d-amber) 7%,var(--d-panel2))}
+a.xcard .xk{display:block;font-family:var(--d-mono);font-size:8.5px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--d-amber-dim);margin-bottom:7px}
+a.xcard .xt{display:block;font-family:var(--d-serif);font-weight:600;font-size:16px;
+  line-height:1.22;color:var(--d-head);margin-bottom:6px}
+a.xcard .xp{display:block;font-size:12px;line-height:1.45;color:var(--d-muted);margin-bottom:8px}
+a.xcard .xm{display:block;font-family:var(--d-mono);font-size:8.5px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--d-dim)}
+.d-cited{margin-top:14px;font-family:var(--d-mono);font-size:9.5px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--d-dim);line-height:1.9}
+.d-cited b{color:var(--d-amber-dim);letter-spacing:.18em;margin-right:6px}
+.d-cited a{color:var(--d-muted);text-decoration:none;border-bottom:1px dotted var(--d-line2)}
+.d-cited a:hover{color:var(--d-amber)}
+@media print{a.xref{border-bottom:0}.stale{color:#8a2f2f}#xcard{display:none}}
 </style>
 </head><body>
 <nav class="topnav"><div class="inner"><a class="brand" href="https://cyber.peterjaycox.com/index.html"><span class="brand-logo" aria-hidden="true"></span> Cyber&nbsp;Digest<small>public site</small></a><div class="navlinks"><a href="https://cyber.peterjaycox.com/index.html"><span class="t">🏠 Home</span></a><a href="https://cyber.peterjaycox.com/stories.html"><span class="t">📚 Story DB</span></a><a href="https://cyber.peterjaycox.com/globe.html"><span class="t">🌍 Globe</span></a><div class="navgrp active"><button type="button" class="navdrop" aria-haspopup="true" aria-expanded="false" aria-controls="cdnav-reports"><span class="t">📑 Reports</span><span class="caret" aria-hidden="true">▾</span></button><ul class="navmenu" id="cdnav-reports" hidden><li><a href="https://cyber.peterjaycox.com/latest/"><span class="t">🆕 Latest edition</span></a></li><li><a href="https://cyber.peterjaycox.com/daily/"><span class="t">🗓️ Daily</span></a></li><li><a href="https://cyber.peterjaycox.com/monthly/index.html"><span class="t">📅 Monthly</span></a></li><li><a href="https://cyber.peterjaycox.com/reports/index.html"><span class="t">📄 Sector reviews</span></a></li><li><a href="https://cyber.peterjaycox.com/briefings/index.html"><span class="t">🗂️ Briefings</span></a></li></ul></div><a href="https://cyber.peterjaycox.com/wiki/index.html"><span class="t">🧠 Wiki</span></a><div class="navgrp"><button type="button" class="navdrop" aria-haspopup="true" aria-expanded="false" aria-controls="cdnav-tools"><span class="t">🧰 Tools</span><span class="caret" aria-hidden="true">▾</span></button><ul class="navmenu" id="cdnav-tools" hidden><li><a href="https://cyber.peterjaycox.com/tools/cve-attack-matrix.html"><span class="t">🛰️ CVE × MITRE ATT&amp;CK / D3FEND matrix</span></a></li><li><a href="https://cyber.peterjaycox.com/tools/actor-atlas.html"><span class="t">🕸️ Actor Atlas</span></a></li><li><a href="https://cyber.peterjaycox.com/flashcards.html"><span class="t">🗂️ Flashcards</span></a></li><li><a href="https://cyber.peterjaycox.com/tools/drafts/index.html"><span class="t">🧪 Drafts</span></a></li></ul></div><a href="https://peterjaycox.com"><span class="t">🏡 Hub</span></a></div><noscript><style>.navgrp{display:none!important}.navmob{display:block!important}</style></noscript><details class="navmob"><summary aria-label="Open site menu"><span aria-hidden="true">☰</span><span class="t">Menu</span></summary><div class="navmob-panel"><ul class="navmob-list"><li><a href="https://cyber.peterjaycox.com/index.html"><span class="t">🏠 Home</span></a></li><li><a href="https://cyber.peterjaycox.com/stories.html"><span class="t">📚 Story DB</span></a></li><li><a href="https://cyber.peterjaycox.com/globe.html"><span class="t">🌍 Globe</span></a></li><li><details class="navmob-grp"><summary class="active"><span class="t">📑 Reports</span></summary><ul><li><a href="https://cyber.peterjaycox.com/latest/"><span class="t">🆕 Latest edition</span></a></li><li><a href="https://cyber.peterjaycox.com/daily/"><span class="t">🗓️ Daily</span></a></li><li><a href="https://cyber.peterjaycox.com/monthly/index.html"><span class="t">📅 Monthly</span></a></li><li><a href="https://cyber.peterjaycox.com/reports/index.html"><span class="t">📄 Sector reviews</span></a></li><li><a href="https://cyber.peterjaycox.com/briefings/index.html"><span class="t">🗂️ Briefings</span></a></li></ul></details></li><li><a href="https://cyber.peterjaycox.com/wiki/index.html"><span class="t">🧠 Wiki</span></a></li><li><details class="navmob-grp"><summary class=""><span class="t">🧰 Tools</span></summary><ul><li><a href="https://cyber.peterjaycox.com/tools/cve-attack-matrix.html"><span class="t">🛰️ CVE × MITRE ATT&amp;CK / D3FEND matrix</span></a></li><li><a href="https://cyber.peterjaycox.com/tools/actor-atlas.html"><span class="t">🕸️ Actor Atlas</span></a></li><li><a href="https://cyber.peterjaycox.com/flashcards.html"><span class="t">🗂️ Flashcards</span></a></li><li><a href="https://cyber.peterjaycox.com/tools/drafts/index.html"><span class="t">🧪 Drafts</span></a></li></ul></details></li><li><a href="https://peterjaycox.com"><span class="t">🏡 Hub</span></a></li></ul></div></details><div class="theme-toggle" role="button" tabindex="0" aria-label="Appearance" title="Appearance" onclick="window.__cdTheme.cycle(event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.__cdTheme.cycle(event)}"><span class="tt-auto" aria-hidden="true">🌗</span><span class="tt-light" aria-hidden="true">☀️</span><span class="tt-dark" aria-hidden="true">🌙</span></div></div></nav><main class="container">
@@ -1117,7 +1182,7 @@ svg stop[stop-color="#52c7bd"]{stop-color:var(--tag-blue-text)}
 
     <div class="d-callout">
     <div class="d-lbl">Evidence review — companion dossier</div>
-    <p>The filings behind this section are read in full in <a href="shinyhunters-court-record.html"><b>What the court record actually says</b></a>: ten findings from the charging documents, plea agreements, judgments and injunctions, plus the four corrections the record imposes on this dossier. The headline finding is that no charging document in any jurisdiction names ShinyHunters as an enterprise — the decision to attack a brand rather than an organisation is now documented rather than inferred.</p>
+    <p>The filings behind this section are read in full in <a class="xref" href="../briefings/shinyhunters-court-record.html" data-x="dossier:shinyhunters-court-record"><b>What the court record actually says</b><span class="g" aria-hidden="true">&#8250;</span></a>: ten findings from the charging documents, plea agreements, judgments and injunctions, plus the four corrections the record imposes on this dossier. The headline finding is that no charging document in any jurisdiction names ShinyHunters as an enterprise — the decision to attack a brand rather than an organisation is now documented rather than inferred.</p>
   </div>
 
 <p>There is also a cautionary lesson in the enforcement record. The people convicted in the Snowflake and PowerSchool cases were not the historic ShinyHunters core, and the brand continued to operate throughout their prosecutions. Treating a conviction as a disruption of "ShinyHunters" overstates what was achieved. Treating it as irrelevant understates the genuine cost imposed on individuals — Raoult's three years, Lane's four, and a US$14 million restitution order are real deterrents to the people who might otherwise take the work.</p>
@@ -1353,7 +1418,7 @@ svg stop[stop-color="#52c7bd"]{stop-color:var(--tag-blue-text)}
   <p class="d-lead">LAPSUS$ is the ancestor, not the sibling. It ran for roughly eighteen months, was dismantled by arrests in 2022, and never operated at ShinyHunters' scale — but it wrote the playbook the 2026 campaigns run, and several of its members moved directly into the groups that now carry the ShinyHunters brand.</p>
 
   <h3>What LAPSUS$ was</h3>
-  <p>LAPSUS$ emerged in 2021 as a loose, English-speaking collective of teenagers and young adults, tracked by Microsoft as <strong>Strawberry Tempest</strong> (and earlier as DEV-0537). It hit an unusual roster of targets in a short period: Nvidia, Samsung, Microsoft, Okta, Vodafone, Revolut and BT among them. Its method was not malware. It was <strong>social engineering at the helpdesk</strong> — calling service desks, impersonating employees and contractors, MFA fatigue, SIM swapping — plus open recruitment of insiders on Telegram, where it advertised for employees at telecom and technology companies willing to sell access.</p>
+  <p><a class="xref" href="../wiki/entities/lapsus.html" data-x="entity:lapsus">LAPSUS$<span class="g" aria-hidden="true">&#8250;</span></a> emerged in 2021 as a loose, English-speaking collective of teenagers and young adults, tracked by Microsoft as <strong>Strawberry Tempest</strong> (and earlier as DEV-0537). It hit an unusual roster of targets in a short period: Nvidia, Samsung, Microsoft, Okta, Vodafone, Revolut and BT among them. Its method was not malware. It was <strong>social engineering at the helpdesk</strong> — calling service desks, impersonating employees and contractors, MFA fatigue, SIM swapping — plus open recruitment of insiders on Telegram, where it advertised for employees at telecom and technology companies willing to sell access.</p>
   <p>Its monetisation model was also the model ShinyHunters later industrialised: steal data, threaten publication, do not bother encrypting. LAPSUS$ was loud, public and interested in reputation as much as revenue — behaviour that reads now as the prototype for SLSH's branding strategy.</p>
 
   <div class="d-callout">
@@ -1794,6 +1859,7 @@ svg stop[stop-color="#52c7bd"]{stop-color:var(--tag-blue-text)}
 
   <p style="font-size:12.5px;color:var(--dim);margin-top:26px">Access to some sources requires a subscription. Where a report was available only as a summary or was quoted extensively in secondary reporting, that secondary reporting is listed. No source has been paraphrased beyond what its text supports.</p>
 </section>
+<div class="d-thread"><div class="d-thread-head"><span>The file continues</span><em>linked from this dossier</em></div><div class="d-thread-grid"><a class="xcard" href="../briefings/shinyhunters-court-record.html"><span class="xk">Dossier</span><span class="xt">ShinyHunters — what the court record says</span><span class="xp">Ten findings from the primary legal record behind the 28 November dossier — and four corrections it imposes.</span><span class="xm">6600 words · 18 sources</span></a><a class="xcard" href="../wiki/entities/lapsus.html"><span class="xk">Actor / entity file</span><span class="xt">LAPSUS$ — Criminal Threat Actor</span><span class="xp">Unattributed-linked ecrime actor (ATT&amp;CK G1004)</span><span class="xm">1 source · medium confidence</span></a></div><div class="d-cited"><b>Cited in</b> <a href="../briefings/shinyhunters-court-record.html">ShinyHunters — what the court record says</a></div></div><script src="../assets/xref.js?v=93e7487e23" data-xrefs="../data/xref.json"></script>
 </main>
 <div class="footer">
   <div class="links">
@@ -1812,7 +1878,7 @@ svg stop[stop-color="#52c7bd"]{stop-color:var(--tag-blue-text)}
     <a href="https://cyber.peterjaycox.com/security.html">Security</a>
     <a href="https://cyber.peterjaycox.com/about.html">About</a>
   </div>
-  Cyber Digest public site · content current to 2026-12-07
+  Cyber Digest public site · content current to 2026-12-08
 </div>
 <script id="cd-nav-shared-js">
 (function(){

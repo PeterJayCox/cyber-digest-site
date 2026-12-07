@@ -413,3 +413,68 @@ svg stop[stop-color="#52c7bd"]{stop-color:var(--tag-blue-text)}
   .d-cx-era th{color:#333 !important;background:#fff !important}
   .d-cx-ev{display:none}
 }
+
+/* ---------- cross-references between files ----------
+   Teal links leave the site. Links that stay inside the file system — another
+   dossier, a wiki entity, an incident record — carry the accent colour AND a
+   dashed underline AND a superscript marker, because colour alone stops being a
+   reliable cue in the light theme, where --d-amber resolves to the accent blue.
+   Card copy comes from docs/data/xref.json (see assets/xref.js); if that fetch
+   fails the link still works and only the preview is lost. */
+a.xref{color:var(--d-amber);text-decoration:none;cursor:help;
+  border-bottom:1px dashed color-mix(in srgb,var(--d-amber) 55%,transparent);
+  padding-bottom:.5px}
+a.xref:hover{background:color-mix(in srgb,var(--d-amber) 9%,transparent);
+  border-bottom-color:var(--d-amber)}
+a.xref:focus-visible{outline:1px solid var(--d-amber);outline-offset:2px}
+a.xref .g{font-family:var(--d-mono);font-size:.72em;vertical-align:.5em;
+  color:var(--d-amber);opacity:.75;margin-left:2px;letter-spacing:0}
+.stale{font-family:var(--d-mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--d-red);border:1px solid color-mix(in srgb,var(--d-red) 45%,transparent);
+  padding:1px 5px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+
+#xcard{position:fixed;z-index:60;width:312px;background:var(--d-panel);
+  border:1px solid var(--d-line2);border-top:2px solid var(--d-amber);
+  padding:13px 14px 12px;opacity:0;pointer-events:none;transform:translateY(4px);
+  transition:opacity .12s ease,transform .12s ease;
+  box-shadow:0 18px 40px var(--d-shadow,rgba(0,0,0,.55))}
+#xcard.on{opacity:1;transform:translateY(0)}
+#xcard .k{font-family:var(--d-mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--d-amber);margin-bottom:6px;display:flex;justify-content:space-between;gap:8px}
+#xcard .k em{font-style:normal;color:var(--d-dim)}
+#xcard .t{display:block;font-family:var(--d-serif);font-weight:600;font-size:16px;
+  line-height:1.22;color:var(--d-head);margin:0 0 6px}
+#xcard .p{display:block;font-size:12.5px;line-height:1.5;color:var(--d-muted);margin:0 0 8px}
+#xcard .m{display:block;font-family:var(--d-mono);font-size:9px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--d-dim);border-top:1px solid var(--d-line);padding-top:7px}
+@media (prefers-reduced-motion:reduce){#xcard{transition:none}}
+
+/* ---------- end-of-file link modules ---------- */
+.d-thread{margin:40px 0 10px;border-top:1px solid var(--d-line);padding-top:20px}
+.d-thread-head{display:flex;justify-content:space-between;align-items:baseline;
+  gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.d-thread-head span{font-family:var(--d-mono);font-size:9.5px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--d-amber)}
+.d-thread-head em{font-style:normal;font-family:var(--d-mono);font-size:9.5px;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--d-dim)}
+.d-thread-grid{display:grid;grid-template-columns:1fr;gap:1px;background:var(--d-line);
+  border:1px solid var(--d-line)}
+/* auto-fit, not repeat(3): a dossier that links only two files must not leave an
+   empty third cell painted in the divider colour. */
+@media(min-width:620px){.d-thread-grid{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}}
+a.xcard{display:block;background:var(--d-panel2);padding:14px 14px 13px;border:0;
+  color:inherit;text-decoration:none}
+a.xcard:hover{background:color-mix(in srgb,var(--d-amber) 7%,var(--d-panel2))}
+a.xcard .xk{display:block;font-family:var(--d-mono);font-size:8.5px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--d-amber-dim);margin-bottom:7px}
+a.xcard .xt{display:block;font-family:var(--d-serif);font-weight:600;font-size:16px;
+  line-height:1.22;color:var(--d-head);margin-bottom:6px}
+a.xcard .xp{display:block;font-size:12px;line-height:1.45;color:var(--d-muted);margin-bottom:8px}
+a.xcard .xm{display:block;font-family:var(--d-mono);font-size:8.5px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--d-dim)}
+.d-cited{margin-top:14px;font-family:var(--d-mono);font-size:9.5px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--d-dim);line-height:1.9}
+.d-cited b{color:var(--d-amber-dim);letter-spacing:.18em;margin-right:6px}
+.d-cited a{color:var(--d-muted);text-decoration:none;border-bottom:1px dotted var(--d-line2)}
+.d-cited a:hover{color:var(--d-amber)}
+@media print{a.xref{border-bottom:0}.stale{color:#8a2f2f}#xcard{display:none}}
