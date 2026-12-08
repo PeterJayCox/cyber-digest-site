@@ -15,6 +15,11 @@ DB    = os.path.join(VAULT, "Cyber Digest", "cyber-digest.db")
 NASSP = os.path.expanduser("~/Desktop/Hermes/Cyber Digest/scripts")
 
 SITE_BASE = "https://cyber.peterjaycox.com"
+# Site-wide fallback description. Pages that need their own (dossiers, editions)
+# pass it through head(og={"description": ...}).
+SITE_DESC = ("Curated sector-by-sector roundup of global cybersecurity developments "
+             "with source-reliability indexing, AU/NZ context, and searchable "
+             "knowledge base.")
 
 def xml_esc(s):
     """Escape a string for XML text/attributes (fuller than html.escape: also \n)."""
@@ -685,7 +690,22 @@ THEME_TOGGLE = ('<div class="theme-toggle" role="button" tabindex="0"'
     '<span class="tt-light" aria-hidden="true">\u2600\ufe0f</span>'
     '<span class="tt-dark" aria-hidden="true">\U0001f319</span></div>')
 
-def head(title, active="", root=""):
+def head(title, active="", root="", og=None):
+    """`<head>` for one page.
+
+    `og` overrides the site-wide social metadata for a single page —
+    description, url, type, image, canonical, jsonld. Everything else inherits
+    the site defaults, so an ordinary page emits the same bytes it did before:
+    the build is diffed on every deploy, and per-page churn is expensive.
+    """
+    og = og or {}
+    og_type = og.get("type") or "website"
+    og_desc = og.get("description") or SITE_DESC
+    og_url = og.get("url") or (SITE_BASE + "/")
+    og_img = og.get("image") or (SITE_BASE + "/assets/img/og-image.png")
+    canonical = og.get("canonical") or ""
+    jsonld = og.get("jsonld") or JSONLD
+    canon_tag = f'<link rel="canonical" href="{esc(canonical)}">\n' if canonical else ""
     return f'''<!DOCTYPE html><html lang="en" data-theme="dark"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 {THEME_HEAD}
@@ -695,15 +715,15 @@ def head(title, active="", root=""):
 <link rel="apple-touch-icon" sizes="180x180" href="{root}assets/img/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="Cyber Digest" href="https://cyber.peterjaycox.com/feed.xml">
 <link rel="alternate" type="application/rss+xml" title="Cyber Digest — Monthly Editions" href="https://cyber.peterjaycox.com/feed-monthly.xml">
-<meta property="og:type" content="website">
+{canon_tag}<meta property="og:type" content="{esc(og_type)}">
 <meta property="og:title" content="{esc(title)}">
-<meta property="og:description" content="Curated sector-by-sector roundup of global cybersecurity developments with source-reliability indexing, AU/NZ context, and searchable knowledge base.">
-<meta property="og:url" content="https://cyber.peterjaycox.com/">
-<meta property="og:image" content="https://cyber.peterjaycox.com/assets/img/og-image.png">
+<meta property="og:description" content="{esc(og_desc)}">
+<meta property="og:url" content="{esc(og_url)}">
+<meta property="og:image" content="{esc(og_img)}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-{JSONLD}
+{jsonld}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{root}{SHARE_CSS}?v={CSS_VER}"></head><body>
@@ -4093,6 +4113,159 @@ def _wiki_tier(p):
             else "stub"), s
 
 
+# ---- dossier record card ------------------------------------------------
+# Eight fixed fields, fixed order, frontmatter-driven. The point is
+# comparability: a reader who has learned dossier #1 can read dossier #4 at a
+# glance, and the wiki entity page renders the same keys in short form.
+_RECORD_CHIP = {"high": "d-high", "moderate": "d-mod", "mod-high": "d-high",
+                "moderate-high": "d-high", "low": "d-low"}
+
+
+def _record_date(v):
+    """ISO date -> '5 Dec 2026'. Anything unparseable passes through unchanged."""
+    s = str(v or "").strip()
+    m = re.match(r"^(\d{4}-\d{2}-\d{2})", s)
+    if not m:
+        return s
+    try:
+        return datetime.strptime(m.group(1), "%Y-%m-%d").strftime("%d %b %Y").lstrip("0")
+    except ValueError:
+        return s
+
+
+def _dossier_record(fm, body):
+    """The record card that opens a threat-actor dossier.
+
+    Everything is frontmatter: a dossier that omits a key renders one fewer cell
+    and the grid reflows, so nothing ever prints an empty label. A non-actor
+    file — an evidence review — gets no card at all, because every field would
+    be empty by definition.
+    """
+    if str(fm.get("kind", "")).strip().lower() != "threat-actor":
+        return ""
+    cells = []
+
+    def cell(label, value, note="", mono=False):
+        value = str(value or "").strip()
+        if not value:
+            return
+        cls = "d-rv d-rmono" if mono else "d-rv"
+        cells.append('<div class="d-rec"><div class="d-rk">%s</div>'
+                     '<div class="%s">%s%s</div></div>'
+                     % (esc(label), cls, value,
+                        '<small>%s</small>' % note if note else ""))
+
+    cell("Actor class", fm.get("actor_class"), fm.get("actor_note"))
+    cell("State sponsor", fm.get("sponsor"), fm.get("sponsor_note"))
+    cell("Tracking", fm.get("tracking"), fm.get("tracking_note"), mono=True)
+    cell("Operational status", fm.get("status"), fm.get("status_note"))
+    cell("First observed", fm.get("first_observed"), fm.get("first_observed_note"))
+
+    n_ledger = body.count('class="d-cx-entry"')
+    if n_ledger:
+        cell("Attributed incidents", "%d ledger entries" % n_ledger,
+             fm.get("ledger_note"))
+    elif fm.get("incidents"):
+        cell("Attributed incidents", fm.get("incidents"))
+
+    conf = str(fm.get("confidence") or "").strip()
+    if conf:
+        chip = _RECORD_CHIP.get(conf.lower(), "")
+        cell("Confidence", '<span class="d-chip%s">%s</span>'
+             % (" " + chip if chip else "", esc(conf)),
+             fm.get("confidence_note"))
+
+    reviewed = fm.get("reviewed") or fm.get("revised") or fm.get("date")
+    published = fm.get("date")
+    cell("Last reviewed", _record_date(reviewed),
+         "First published %s" % _record_date(published)
+         if published and str(published) != str(reviewed) else "")
+
+    if not cells:
+        return ""
+    bits = []
+    if fm.get("words"):
+        bits.append("%s words" % (f"{int(fm['words']):,}" if str(fm["words"]).isdigit()
+                                  else fm["words"]))
+    if _prov_count(fm.get("sources")):
+        bits.append("%d sources" % _prov_count(fm.get("sources")))
+    if reviewed:
+        bits.append("reviewed %s" % _record_date(reviewed))
+    return ('<div class="d-record"><div class="d-record-head">'
+            '<span class="d-rt">Record</span><span class="d-rsp"></span>'
+            '<span class="d-rrev">%s</span></div>'
+            '<div class="d-record-grid">%s</div></div>'
+            % (esc(" \u00b7 ".join(bits)), "".join(cells)))
+
+
+def _dossier_jsonld(fm, slug, title):
+    """Article/Report structured data for one dossier.
+
+    The site-wide JSONLD describes the WebSite; a 16,000-word assessment needs
+    its own object with a date, or search engines treat it as an undated page.
+    """
+    kind = str(fm.get("kind", "")).strip().lower()
+    url = "%s/briefings/%s.html" % (SITE_BASE, slug)
+    obj = {
+        "@context": "https://schema.org",
+        "@type": "Article" if kind == "evidence review" else "Report",
+        "headline": title,
+        "description": fm.get("subtitle", ""),
+        "url": url,
+        "mainEntityOfPage": url,
+        "datePublished": fm.get("date", ""),
+        "dateModified": fm.get("revised") or fm.get("date", ""),
+        "inLanguage": "en-AU",
+        "isPartOf": {"@type": "WebSite", "name": "Cyber Digest",
+                     "url": SITE_BASE + "/"},
+        "publisher": {"@type": "Organization", "name": "Cyber Digest",
+                      "url": SITE_BASE + "/"},
+    }
+    if kind == "threat-actor":
+        obj["about"] = {"@type": "Thing", "name": title}
+    if str(fm.get("words", "")).isdigit():
+        obj["wordCount"] = int(fm["words"])
+    obj = {k: v for k, v in obj.items() if v not in ("", None)}
+    return ('<script type="application/ld+json">%s</script>'
+            % json.dumps(obj, ensure_ascii=False))
+
+
+BRIEF_INDEX_CSS = """<style>
+/* Briefings index — promotion bar + nested companions. Site tokens only, so the
+   light/dark switch needs no extra rules. */
+.d-promo{margin:26px 0 34px;border:1px solid var(--border-light);background:var(--surface);border-radius:10px;overflow:hidden}
+.d-promohead{display:flex;align-items:center;gap:12px;padding:11px 18px;border-bottom:1px solid var(--border);background:var(--surface2)}
+.d-promot{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--text-dim)}
+.d-promosp{flex:1}
+.d-promon{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;color:var(--text-dim)}
+.d-promogrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--border)}
+.d-promocell{background:var(--surface);padding:16px 18px}
+.d-promonum{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;color:var(--accent-text);margin-bottom:8px}
+.d-promocrit{font-size:14px;font-weight:600;letter-spacing:-.1px;margin-bottom:6px}
+.d-promothr{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--tag-amber-text);background:var(--tag-amber-bg);padding:2px 7px;border-radius:3px;margin-bottom:9px}
+.d-promocell p{font-size:12.5px;color:var(--text-muted);line-height:1.5;margin:0}
+.d-promofoot{padding:11px 18px;border-top:1px solid var(--border);font-size:12.5px;color:var(--text-dim)}
+.d-promofoot b{color:var(--text-secondary);font-weight:600}
+.d-shelf-grid{display:flex;flex-direction:column;gap:18px}
+.d-shelf p{max-width:80ch}
+.d-shelf h3{margin:0 0 2px}
+.d-shelf h3 a{color:var(--text)}
+.d-shelf.d-feature{border-left:3px solid var(--accent);padding:22px 24px}
+.d-cardmeta{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-dim);margin-top:10px}
+.d-shelf .go a{color:var(--accent-text)}
+.d-comp{margin-top:16px;padding:14px 0 0 32px;border-top:1px solid var(--border);position:relative}
+.d-comp::before{content:"\\21b3";position:absolute;left:6px;top:12px;color:var(--text-dim);font-size:14px}
+.d-complab{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--text-dim);margin-bottom:5px}
+.d-comp h4{font-size:14.5px;font-weight:600;margin:0 0 4px;letter-spacing:-.1px}
+.d-comp h4 a{color:var(--text)}
+.d-comp p{font-size:12.5px;color:var(--text-muted);line-height:1.5;margin:0;flex:0}
+.d-compmeta{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim);margin-top:7px}
+.d-compmeta a{color:var(--accent-text)}
+@media(max-width:860px){.d-promogrid{grid-template-columns:1fr}}
+@media print{.d-promo{break-inside:avoid}}
+</style>"""
+
+
 def build_briefings(briefings):
     """docs/briefings/<slug>.html for each dossier, plus the index."""
     if not briefings:
@@ -4117,11 +4290,22 @@ def build_briefings(briefings):
     for b in briefings:
         fm = b["fm"]
         title = fm.get("title") or b["slug"].replace("-", " ").title()
-        page = head(f"{title} — threat actor dossier" if str(fm.get("kind", "")).strip().lower() == "threat-actor"
-                    else f"{title} — {str(fm.get('kind', 'dossier')).replace('-', ' ')}",
-                    "reports/", root="../")
+        page_title = (f"{title} — threat actor dossier"
+                      if str(fm.get("kind", "")).strip().lower() == "threat-actor"
+                      else f"{title} — {str(fm.get('kind', 'dossier')).replace('-', ' ')}")
+        url = f"{SITE_BASE}/briefings/{b['slug']}.html"
+        page = head(page_title, "reports/", root="../", og={
+            "type": "article",
+            "description": fm.get("subtitle", ""),
+            "url": url,
+            "canonical": url,
+            "jsonld": _dossier_jsonld(fm, b["slug"], title),
+        })
         page = page.replace("</head>", f"<style>{css}</style>\n</head>", 1)
         pre, docwrap = _dossier_rail(b["body"], tail=_dossier_thread_html(b, idx, cites))
+        record = _dossier_record(fm, b["body"])
+        if record and "</header>" in pre:
+            pre = pre.replace("</header>", "</header>\n" + record, 1)
         page += pre + docwrap
         page += DOSSIER_RAIL_JS
         page += (f'<script src="../assets/xref.js?v={_asset_version("assets/xref.js")}" '
@@ -4138,30 +4322,144 @@ def build_briefings(briefings):
     if orphan:
         print(f"⚠️  dossiers with no cross-references: {', '.join(orphan)}")
 
-    cards = []
+    # Coverage, not just resolution. The resolver proves every token points at a
+    # real file; it says nothing about the files the prose names without linking
+    # to them. Report the gap — a warning, never a failure, because a named
+    # subject with no wiki page yet is legitimate.
     for b in briefings:
+        text = re.sub(r"<[^>]+>", " ", b["body"])
+        linked = set(b["_used"])
+        own = {"dossier:" + b["slug"]}
+        if b["fm"].get("entity"):
+            own.add("entity:" + str(b["fm"]["entity"]).strip())
+        hits = []
+        for key, e in idx.items():
+            if key in linked or key in own:
+                continue
+            t = str(e.get("t") or "").strip()
+            # Wiki titles carry a classifier ("LAPSUS$ — Criminal Threat Actor");
+            # the prose only ever names the head of it. A single common word
+            # ("Silence") is a false positive in running prose, so keep
+            # multi-word names and names carrying a digit or symbol.
+            heads = {t} | {t.split(sep, 1)[0].strip()
+                           for sep in (" \u2014 ", " \u2013 ", " (", ": ") if sep in t}
+            for name in sorted(heads, key=len, reverse=True):
+                if len(name) < 4 or not (len(name.split()) >= 2
+                                         or any(not c.isalnum() for c in name)):
+                    continue
+                n = len(re.findall(r"(?<![\w-])" + re.escape(name) + r"(?![\w-])", text))
+                if n:
+                    hits.append((n, name))
+                    break
+        if hits:
+            hits.sort(reverse=True)
+            print(f"\u2139\ufe0f  xref coverage {b['slug']}: {len(linked)} linked, "
+                  f"{len(hits)} named-but-unlinked target(s) \u2014 "
+                  + ", ".join(f"{t} \u00d7{n}" for n, t in hits[:6]))
+
+    # ---- index: promotion bar, then one card per subject -------------------
+    # A file that names another dossier in `companion:` is a derivative of it —
+    # the court-record review belongs to the ShinyHunters dossier. Listing both
+    # as peers gave the shelf two cards for one subject and made an evidence
+    # review look like a second actor file.
+    slugs = {b["slug"] for b in briefings}
+    by_slug = {b["slug"]: b for b in briefings}
+
+    def _rank(b):
+        """0 = a full dossier, 1 = anything narrower. Used to break the
+        mutual `companion:` reference the two ShinyHunters files carry."""
+        return 0 if str(b["fm"].get("kind", "")).strip().lower() in ("threat-actor", "dossier") else 1
+
+    parent_of = {}
+    for b in briefings:
+        c = str(b["fm"].get("companion") or "").strip()
+        if c not in slugs or c == b["slug"]:
+            continue
+        back = str(by_slug[c]["fm"].get("companion") or "").strip() == b["slug"]
+        # Both files name each other, so the edge needs a direction: the broader
+        # file is the parent, the narrower one is nested inside it.
+        if back and _rank(b) <= _rank(by_slug[c]):
+            continue
+        parent_of.setdefault(c, []).append(b)
+    children = {k["slug"] for kids in parent_of.values() for k in kids}
+
+    def _meta(fm):
+        bits = [str(fm.get("kind", "")).replace("-", " "), fm.get("date", "")]
+        if fm.get("words"):
+            bits.append(f"{int(fm['words']):,} words" if str(fm["words"]).isdigit()
+                        else f"{fm['words']} words")
+        n = _prov_count(fm.get("sources"))
+        if n:
+            bits.append(f"{n} sources")
+        if fm.get("confidence"):
+            bits.append(f"{fm['confidence']} confidence")
+        return " · ".join(x for x in bits if x)
+
+    def card(b, feature=False):
         fm = b["fm"]
         title = fm.get("title") or b["slug"].replace("-", " ").title()
-        bits = [fm.get("kind", "").replace("-", " "), fm.get("date", "")]
-        if fm.get("words"):
-            bits.append(f"{fm['words']} words")
-        if fm.get("sources"):
-            bits.append(f"{fm['sources']} sources")
-        meta = " · ".join(x for x in bits if x)
-        cards.append(
-            f'<a class="card" href="{esc(b["slug"])}.html">'
-            f'<h3>{esc(title)}</h3>'
-            f'<p>{esc(fm.get("subtitle", ""))}</p>'
-            f'<div style="font-family:\'JetBrains Mono\',monospace;font-size:10.5px;'
-            f'letter-spacing:.06em;text-transform:uppercase;color:var(--text-dim);margin-top:10px">{esc(meta)}</div>'
-            f'<span class="go">Read the dossier →</span></a>')
+        kids = "".join(
+            '<div class="d-comp"><div class="d-complab">Companion · %s</div>'
+            '<h4><a href="%s.html">%s</a></h4><p>%s</p>'
+            '<div class="d-compmeta">%s</div></div>'
+            % (esc(str(k["fm"].get("kind", "review")).replace("-", " ")),
+               esc(k["slug"]), esc(k["fm"].get("title") or k["slug"]),
+               esc(k["fm"].get("subtitle", "")),
+               esc(_meta(k["fm"]) + " · ") +
+               '<a href="%s.html">Read \u2192</a>' % esc(k["slug"]))
+            for k in parent_of.get(b["slug"], []))
+        return ('<div class="card d-shelf%s">'
+                '<h3><a href="%s.html">%s</a></h3>'
+                '<p>%s</p><div class="d-cardmeta">%s</div>'
+                '<span class="go"><a href="%s.html">Read the dossier \u2192</a></span>%s</div>'
+                % (" d-feature" if feature else "", esc(b["slug"]), esc(title),
+                   esc(fm.get("subtitle", "")), esc(_meta(fm)), esc(b["slug"]), kids))
 
-    html = head("Briefings", "reports/", root="../") + (
+    tops = [b for b in briefings if b["slug"] not in children] or briefings
+    cards = [card(b, feature=(i == 0 and b["slug"] in parent_of))
+             for i, b in enumerate(tops)]
+
+    pages = WIKI_PAGES or scan_wiki()[0]
+    n_wiki = sum(len(v) for v in pages.values())
+    wiki_line = (f"<b>Everything else lives in the Wiki</b> — {n_wiki:,} entries. "
+                 "Dossiers are promoted out of it, never written beside it."
+                 if n_wiki else
+                 "<b>Everything else lives in the Wiki.</b> Dossiers are promoted "
+                 "out of it, never written beside it.")
+    crit = [
+        ("Scope", "\u2265 3,000 words",
+         "A subject that cannot be answered in a wiki entry: an actor's history, "
+         "structure and trajectory, not one incident."),
+        ("Evidence", "\u2265 12 cited sources, primary or official",
+         "Court records, indictments, regulator filings, vendor primary reporting, "
+         "ATT&amp;CK. Not a stack of news rewrites."),
+        ("Analysis", "Named judgements + confidence",
+         "Explicit key judgements, each with a confidence chip, an ATT&amp;CK mapping "
+         "and a stated outlook \u2014 the parts a reader can hold you to."),
+    ]
+    promo = ('<div class="d-promo"><div class="d-promohead">'
+             '<span class="d-promot">What qualifies as a dossier</span>'
+             '<span class="d-promosp"></span><span class="d-promon">all three required</span>'
+             '</div><div class="d-promogrid">'
+             + "".join('<div class="d-promocell"><div class="d-promonum">%02d</div>'
+                       '<div class="d-promocrit">%s</div><span class="d-promothr">%s</span>'
+                       '<p>%s</p></div>' % (i, c, t, w)
+                       for i, (c, t, w) in enumerate(crit, 1))
+             + '</div><div class="d-promofoot"><span>' + wiki_line + '</span></div></div>')
+
+    idx_url = SITE_BASE + "/briefings/"
+    html = head("Briefings — dossiers", "reports/", root="../", og={
+        "description": ("Full-length threat-actor and campaign dossiers: sourcing, "
+                        "chronology, key judgements and confidence."),
+        "url": idx_url,
+        "canonical": idx_url,
+    }) + (
         '<div class="hero hero-band"><div class="kicker">// dossiers</div>'
         '<h1>Briefings</h1>'
         '<p class="sub">Full-length assessments of the actors behind the incidents — '
         'sourcing, chronology, judgements and confidence.</p></div>'
-        '<div class="section"><div class="grid cards">' + "".join(cards) + '</div></div>'
+        + BRIEF_INDEX_CSS + promo +
+        '<div class="section"><div class="d-shelf-grid">' + "".join(cards) + '</div></div>'
         + foot())
     with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
         f.write(html)

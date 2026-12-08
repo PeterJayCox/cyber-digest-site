@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Briefings index — promotion bar + companion nesting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0e1a; --surface:#111827; --surface2:#1a2332; --surface-hover:#1e293b;
+  --text:#e2e8f0; --text-secondary:#b0c0d0; --text-muted:#8a9cb6; --text-dim:#8b9cb8;
+  --border:rgba(255,255,255,0.06); --border-light:rgba(255,255,255,0.1);
+  --accent:#00b4d8; --accent-text:#00b4d8; --accent-glow:rgba(0,180,216,.08); --accent-bg:rgba(0,180,216,.1);
+  --kicker-color:#22d3ee; --kicker-bg:rgba(0,180,216,.08); --kicker-border:rgba(0,180,216,.2);
+  --tag-blue-bg:rgba(0,180,216,.1); --tag-blue-text:#22d3ee;
+  --tag-amber-bg:rgba(245,158,11,.1); --tag-amber-text:#fbbf24;
+  --tag-purple-bg:rgba(139,92,246,.1); --tag-purple-text:#a78bfa;
+  --green:#22c55e; --amber:#f59e0b;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+}
+[data-theme="light"]{
+  --bg:#ffffff; --surface:#fafafa; --surface2:#f3f4f5; --surface-hover:#ebebeb;
+  --text:#171717; --text-secondary:#4d4d4d; --text-muted:#666; --text-dim:#5b6673;
+  --border:rgba(0,0,0,0.06); --border-light:rgba(0,0,0,0.1);
+  --accent:#0072f5; --accent-text:#005fcc; --accent-glow:rgba(0,114,245,.06); --accent-bg:#ebf5ff;
+  --kicker-color:#0068d6; --kicker-bg:#ebf5ff; --kicker-border:rgba(0,114,245,.2);
+  --tag-blue-bg:#ebf5ff; --tag-blue-text:#0068d6;
+  --tag-amber-bg:#fffbeb; --tag-amber-text:#b45309;
+  --tag-purple-bg:#f4f0ff; --tag-purple-text:#6b3fa0;
+  --green:#15803d; --amber:#b45309;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.container{max-width:1180px;margin:0 auto;padding:0 28px 70px}
+a{text-decoration:none;color:inherit}
+
+.mk-bar{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:14px;padding:12px 28px;background:var(--surface);border-bottom:1px solid var(--border-light);font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--text-dim)}
+.mk-bar b{color:var(--accent-text);font-weight:500}
+.mk-bar .sp{flex:1}
+.mk-bar button{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;background:transparent;color:var(--text);border:1px solid var(--border-light);padding:5px 12px;cursor:pointer}
+.mk-note{margin:26px 0;border:1px dashed var(--border-light);padding:14px 18px;font-family:var(--mono);font-size:11.5px;line-height:1.7;color:var(--text-muted);background:var(--surface)}
+.mk-note b{color:var(--accent-text);font-weight:500}
+
+/* page head */
+.pg{padding:46px 0 10px}
+.kicker{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:1px;color:var(--kicker-color);display:inline-block;padding:5px 16px;border-radius:6px;background:var(--kicker-bg);border:1px solid var(--kicker-border);margin-bottom:16px}
+h1{font-size:clamp(30px,4vw,42px);font-weight:700;letter-spacing:-.8px;margin:0 0 8px}
+.pg p.lede{max-width:70ch;color:var(--text-muted);font-size:15px;margin:0}
+
+/* ============ PROPOSAL 1: promotion bar ============ */
+.promo{margin:26px 0 34px;border:1px solid var(--border-light);background:var(--surface);border-radius:10px;overflow:hidden}
+.promo-head{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid var(--border);background:var(--surface2)}
+.promo-head .t{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--text-dim)}
+.promo-head .sp{flex:1}
+.promo-head .n{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--text-dim)}
+.promo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--border)}
+.promo-cell{background:var(--surface);padding:16px 18px}
+.promo-cell .num{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--accent-text);margin-bottom:8px}
+.promo-cell .crit{font-size:14px;font-weight:600;letter-spacing:-.1px;margin-bottom:5px}
+.promo-cell .thr{font-family:var(--mono);font-size:11px;color:var(--tag-amber-text);background:var(--tag-amber-bg);border:1px solid transparent;display:inline-block;padding:2px 7px;border-radius:3px;margin-bottom:9px}
+.promo-cell .why{font-size:12.5px;color:var(--text-muted);line-height:1.5;margin:0}
+.promo-foot{padding:11px 18px;border-top:1px solid var(--border);font-size:12.5px;color:var(--text-dim);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.promo-foot b{color:var(--text-secondary);font-weight:600}
+
+/* cards */
+.shelf{display:flex;flex-direction:column;gap:18px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:22px 24px;transition:all .2s;display:block}
+.card:hover{border-color:var(--border-light)}
+.card-feature{border-left:3px solid var(--accent);padding:24px 26px}
+.card h2{font-size:20px;font-weight:600;letter-spacing:-.3px;margin:0 0 8px;line-height:1.25}
+.card h2 a{color:var(--text)}
+.comp h3 a{color:var(--text)}
+.card .tag{display:inline-block;font-size:11px;font-weight:500;padding:3px 10px;border-radius:999px;letter-spacing:.3px;background:var(--tag-blue-bg);color:var(--tag-blue-text);margin-right:6px}
+.card .tag.amber{background:var(--tag-amber-bg);color:var(--tag-amber-text)}
+.card .tag.purple{background:var(--tag-purple-bg);color:var(--tag-purple-text)}
+.card p.sum{font-size:13.5px;color:var(--text-muted);line-height:1.55;margin:8px 0 0;max-width:80ch}
+.card .facts{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim)}
+.card .facts b{color:var(--text-secondary);font-weight:500}
+.card .go{font-size:13px;font-weight:500;color:var(--accent-text);margin-top:14px;display:inline-flex;align-items:center;gap:5px}
+
+/* companion row nested inside the parent card */
+.comp{margin:18px 0 0 0;padding:14px 0 0 34px;border-top:1px solid var(--border);position:relative}
+.comp::before{content:"↳";position:absolute;left:8px;top:14px;color:var(--text-dim);font-size:14px}
+.comp .lab{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--text-dim);margin-bottom:4px}
+.comp h3{font-size:14.5px;font-weight:600;margin:0 0 4px;letter-spacing:-.1px}
+.comp p{margin:0;font-size:12.5px;color:var(--text-muted);line-height:1.5}
+.comp .foot{margin-top:7px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim)}
+.comp .foot a{color:var(--accent-text)}
+
+@media (max-width:860px){.promo-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="mk-bar">
+  <b>Mockup</b><span>Briefings index · promotion bar + companion nesting</span><span class="sp"></span><span>not committed</span>
+  <button id="tt">Theme</button>
+</div>
+
+<div class="container">
+  <div class="pg">
+    <span class="kicker">// dossiers</span>
+    <h1>Briefings</h1>
+    <p class="lede">Full-length assessments of the actors behind the incidents — sourcing, chronology, judgements and confidence.</p>
+  </div>
+
+  <!-- ===== PROPOSAL 1 ===== -->
+  <div class="promo">
+    <div class="promo-head">
+      <span class="t">What qualifies as a dossier</span><span class="sp"></span>
+      <span class="n">3 of 3 required</span>
+    </div>
+    <div class="promo-grid">
+      <div class="promo-cell">
+        <div class="num">01</div>
+        <div class="crit">Scope</div>
+        <span class="thr">≥ 3,000 words</span>
+        <p class="why">A subject that cannot be answered in a wiki entry: an actor's history, structure and trajectory, not one incident.</p>
+      </div>
+      <div class="promo-cell">
+        <div class="num">02</div>
+        <div class="crit">Evidence</div>
+        <span class="thr">≥ 12 primary or official sources</span>
+        <p class="why">Court records, indictments, regulator filings, vendor primary reporting, ATT&amp;CK. Not a stack of news rewrites.</p>
+      </div>
+      <div class="promo-cell">
+        <div class="num">03</div>
+        <div class="crit">Analysis</div>
+        <span class="thr">Named judgements + confidence</span>
+        <p class="why">Explicit key judgements, each with a confidence chip, an ATT&amp;CK mapping and a stated outlook — the parts a reader can hold you to.</p>
+      </div>
+    </div>
+    <div class="promo-foot">
+      <span><b>Everything else lives in the Wiki</b> — 1,771 entries. Dossiers are promoted out of it, never written beside it.</span>
+    </div>
+  </div>
+
+  <!-- ===== PROPOSAL 2: shelf ===== -->
+  <div class="shelf">
+
+    <div class="card card-feature">
+      <span class="tag">dossier · threat actor</span><span class="tag purple">88 sources</span>
+      <h2><a href="#">ShinyHunters</a></h2>
+      <p class="sum">A data-theft and extortion brand that has outlived three arrest waves — and rebuilt itself around identity, SaaS platforms and the people who hold the keys.</p>
+      <div class="facts"><span>2026-11-28</span><span><b>16,400</b> words</span><span><b>88</b> sources · 61 primary</span><span>confidence <b>moderate–high</b></span><span>reviewed <b>2026-12-05</b></span></div>
+      <a class="go" href="#">Read the dossier →</a>
+
+      <!-- nested companion, same card -->
+      <div class="comp">
+        <div class="lab">Companion · evidence review</div>
+        <h3><a href="#">What the court record says</a></h3>
+        <p>Ten findings from the primary legal record behind this dossier — and four corrections it imposes.</p>
+        <div class="foot">2026-12-05 · 6,600 words · 18 sources · <a href="#">Read →</a></div>
+      </div>
+    </div>
+
+    <div class="mk-note">
+      <b>Why nest:</b> the court-record page is a derivative of the ShinyHunters dossier — its own frontmatter already says
+      <b>companion: shinyhunters</b>, which the build ignores. Listing it as a peer gives the index two cards for one subject and
+      makes an evidence review look like a second actor dossier. Nesting keeps the shelf honest and lets the parent card carry the
+      headline numbers.
+    </div>
+  </div>
+
+  <div class="mk-note">
+    <b>How the bar reads against what you already have:</b> ShinyHunters passes all three (16,400 words, 88 sources incl. DOJ filings and ATT&amp;CK, 10 named judgements).
+    The court record fails scope and analysis — correctly, it is an evidence review, not a dossier, and now sits under its parent.
+    A subject with no wiki page and one news source (Qantas, today) stays in the wiki; the bar is what tells you that, instead of leaving it to mood.
+  </div>
+</div>
+
+<script>
+document.getElementById('tt').onclick=function(){
+  var d=document.documentElement;
+  d.setAttribute('data-theme', d.getAttribute('data-theme')==='dark'?'light':'dark');
+};
+</script>
+</body>
+</html>

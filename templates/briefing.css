@@ -53,6 +53,25 @@ h1 em{font-style:normal;color:var(--d-amber)}
 .d-kpi .d-n{font-family:var(--d-serif);font-size:clamp(26px,3.4vw,34px);font-weight:500;color:var(--d-amber);line-height:1;letter-spacing:-.02em}
 .d-kpi .d-l{font-family:var(--d-mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--d-dim);margin-top:9px;line-height:1.5}
 
+/* ---------- record card (standard dossier opener) ----------
+   Eight fixed fields in a fixed order, generated from frontmatter by
+   _dossier_record(). The KPI strip follows it, inside the same frame. */
+.d-record{margin:34px 0 0;border:1px solid var(--d-line2);background:var(--d-panel2)}
+.d-record-head{display:flex;align-items:center;gap:12px;padding:9px 16px;
+  border-bottom:1px solid var(--d-line2);background:var(--d-panel)}
+.d-record-head .d-rt{font-family:var(--d-mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--d-amber)}
+.d-record-head .d-rsp{flex:1}
+.d-record-head .d-rrev{font-family:var(--d-mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--d-dim);text-align:right}
+.d-record-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--d-line)}
+.d-rec{background:var(--d-panel2);padding:13px 15px 14px;min-width:0}
+.d-rec .d-rk{font-family:var(--d-mono);font-size:8.5px;letter-spacing:.17em;text-transform:uppercase;
+  color:var(--d-dim);margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.d-rec .d-rv{font-size:13.5px;line-height:1.35;color:var(--d-text);font-weight:500}
+.d-rec .d-rv.d-rmono{font-family:var(--d-mono);font-size:12.5px;letter-spacing:.02em}
+.d-rec .d-rv small{display:block;font-weight:400;font-size:11.5px;color:var(--d-muted);margin-top:3px;line-height:1.4}
+@media(max-width:820px){.d-record-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{.d-record{break-inside:avoid}}
+
 /* ---------- sections ---------- */
 section{padding:54px 0 8px;border-top:1px solid var(--d-line)}
 section:first-of-type{border-top:0}
@@ -316,8 +335,12 @@ svg stop[stop-color="#52c7bd"]{stop-color:var(--tag-blue-text)}
 [data-theme="light"] .d-keystat{background:#f6f8fa;border-color:#cbd5e1;color:#334155}
 [data-theme="light"] .d-hero{background:none}
 
-/* --d-red is the site's bright red, which is 3.76:1 on white. */
-[data-theme="light"]{--d-red:#b91c1c}
+/* The palette itself is reconciled to the site's tokens further down (see
+   "site reconciliation"), so light/dark comes from site.css. Only the two
+   hard-coded dark values below need a light-mode counterpart. */
+[data-theme="light"] a:hover{color:#0b5f57}
+[data-theme="light"] tr:hover td{background:rgba(0,0,0,.025)}
+[data-theme="light"] .d-chip.d-mod{color:#92400e;border-color:#fde68a;background:#fffbeb}
 
 /* Placeholder tiles in light theme: grey-on-grey at 4.2:1. */
 [data-theme="light"] .d-shot .d-none span{color:#334155}

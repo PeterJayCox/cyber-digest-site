@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dossier record card — mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Tokens copied verbatim from templates/briefing.css + assets/site.css */
+:root{
+  --d-bg:#0a0d12; --d-bg2:#0c1118; --d-panel:#111721; --d-panel2:#0e141c;
+  --d-line:#1d2734; --d-line2:#2a3849;
+  --d-text:#dde5ef; --d-muted:#8a9bb0; --d-dim:#64748b;
+  --d-amber:#e0a94a; --d-amber-dim:#8a6a2e;
+  --d-teal:#52c7bd; --d-red:#d95c5c; --d-violet:#9b8cd8;
+  --d-serif:"Fraunces",ui-serif,Georgia,serif;
+  --d-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --d-sans:"Inter",-apple-system,BlinkMacSystemFont,sans-serif;
+  --d-maxw:1180px;
+  --surface:#111827; --surface2:#1a2332; --border:rgba(255,255,255,0.06);
+  --text-dim:#8b9cb8; --accent:#00b4d8; --accent-text:#00b4d8;
+  --kicker-color:#22d3ee; --kicker-bg:rgba(0,180,216,.08); --kicker-border:rgba(0,180,216,.2);
+  --tag-blue-bg:rgba(0,180,216,.1); --tag-blue-text:#22d3ee;
+  --tag-amber-bg:rgba(245,158,11,.1); --tag-amber-text:#fbbf24;
+}
+[data-theme="light"]{
+  --d-bg:#ffffff; --d-bg2:#fafafa; --d-panel:#fafafa; --d-panel2:#f6f8fa;
+  --d-line:#e3e8ee; --d-line2:#cbd5e1;
+  --d-text:#1f2937; --d-muted:#4b5563; --d-dim:#6b7280;
+  --d-amber:#a16207; --d-amber-dim:#d6b370;
+  --d-teal:#0f766e; --d-red:#b91c1c; --d-violet:#6d28d9;
+  --surface:#fff; --surface2:#f3f4f5; --border:rgba(0,0,0,.08);
+  --text-dim:#5b6673; --accent:#0072f5; --accent-text:#005fcc;
+  --kicker-color:#0068d6; --kicker-bg:#ebf5ff; --kicker-border:rgba(0,114,245,.2);
+  --tag-blue-bg:#ebf5ff; --tag-blue-text:#0068d6;
+  --tag-amber-bg:#fffbeb; --tag-amber-text:#b45309;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--d-bg);color:var(--d-text);font-family:var(--d-sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+.wrap{max-width:var(--d-maxw);margin:0 auto;padding:0 26px}
+a{color:var(--d-teal);text-decoration:none;border-bottom:1px solid rgba(82,199,189,.28)}
+
+/* --- mockup chrome (not part of the proposal) --- */
+.mk-bar{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:14px;padding:12px 26px;background:var(--d-bg2);border-bottom:1px solid var(--d-line2);font-family:var(--d-mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--d-dim)}
+.mk-bar b{color:var(--d-amber);font-weight:500}
+.mk-bar .sp{flex:1}
+.mk-bar button{font-family:var(--d-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;background:transparent;color:var(--d-text);border:1px solid var(--d-line2);padding:5px 12px;cursor:pointer}
+.mk-note{margin:26px 0;border:1px dashed var(--d-amber-dim);padding:14px 18px;font-family:var(--d-mono);font-size:11px;line-height:1.7;letter-spacing:.02em;color:var(--d-muted)}
+.mk-note b{color:var(--d-amber);font-weight:500}
+.mk-note .ph{color:var(--d-red)}
+.mk-label{font-family:var(--d-mono);font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--d-dim);margin:44px 0 10px;padding-bottom:7px;border-bottom:1px solid var(--d-line)}
+
+/* --- dossier hero (trimmed copy of the live one) --- */
+.d-hero{position:relative;padding:52px 0 30px;border-bottom:1px solid var(--d-line);overflow:hidden;
+  background:radial-gradient(900px 500px at 78% -8%, rgba(224,169,74,.07), transparent 60%),
+             radial-gradient(700px 420px at 8% 6%, rgba(82,199,189,.05), transparent 62%)}
+.d-flag{display:inline-block;font-family:var(--d-mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;padding:3px 9px;border:1px solid var(--d-amber-dim);color:var(--d-amber);background:rgba(224,169,74,.07);margin-bottom:20px}
+.d-eyebrow{font-family:var(--d-mono);font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--d-amber);margin-bottom:20px}
+h1{font-family:var(--d-serif);font-weight:300;font-size:clamp(44px,7vw,84px);line-height:.94;letter-spacing:-.03em;margin:0 0 6px;color:var(--d-text)}
+h1 em{font-style:normal;color:var(--d-amber)}
+.d-dek{font-family:var(--d-serif);font-weight:300;font-size:clamp(18px,2.2vw,23px);line-height:1.35;color:var(--d-muted);max-width:38ch;margin:14px 0 0}
+
+/* ===================== PROPOSAL: record card ===================== */
+.d-record{margin:32px 0 0;border:1px solid var(--d-line2);background:var(--d-panel2)}
+.d-record-head{display:flex;align-items:center;gap:12px;padding:9px 16px;border-bottom:1px solid var(--d-line2);background:var(--d-panel)}
+.d-record-head .t{font-family:var(--d-mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--d-amber)}
+.d-record-head .sp{flex:1}
+.d-record-head .rev{font-family:var(--d-mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--d-dim)}
+.d-record-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--d-line)}
+.d-rec{background:var(--d-panel2);padding:13px 15px 14px}
+.d-rec .k{font-family:var(--d-mono);font-size:8.5px;letter-spacing:.17em;text-transform:uppercase;color:var(--d-dim);margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.d-rec .v{font-size:13.5px;line-height:1.35;color:var(--d-text);font-weight:500}
+.d-rec .v small{display:block;font-weight:400;font-size:11.5px;color:var(--d-muted);margin-top:3px;line-height:1.4}
+.d-rec .v.mono{font-family:var(--d-mono);font-size:12.5px;letter-spacing:.02em}
+.d-chip{display:inline-block;font-family:var(--d-mono);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;padding:2.5px 7px;border:1px solid var(--d-line2);border-radius:2px;color:var(--d-muted);vertical-align:1px;white-space:nowrap}
+.d-chip.d-high{color:#8ee6a8;border-color:#2f5c3f;background:rgba(60,160,90,.09)}
+.d-chip.d-mod{color:var(--d-amber);border-color:var(--d-amber-dim);background:rgba(224,169,74,.08)}
+[data-theme="light"] .d-chip.d-high{color:#0f766e;border-color:#99f6e4;background:#f0fdfa}
+[data-theme="light"] .d-chip.d-mod{color:#92400e;border-color:#fde68a;background:#fffbeb}
+.d-rec .v .ph{color:var(--d-red);border-bottom:1px dotted var(--d-red)}
+
+.d-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--d-line);border:1px solid var(--d-line);border-top:0}
+.d-kpi{background:var(--d-panel2);padding:16px 15px}
+.d-kpi .d-n{font-family:var(--d-serif);font-size:clamp(24px,3vw,30px);font-weight:500;color:var(--d-amber);line-height:1;letter-spacing:-.02em}
+.d-kpi .d-l{font-family:var(--d-mono);font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--d-dim);margin-top:8px;line-height:1.5}
+
+/* wiki embed variant */
+.wiki-shell{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:0;overflow:hidden;max-width:760px}
+.wiki-head{padding:22px 24px 16px;border-bottom:1px solid var(--border)}
+.wiki-head .kick{font-family:var(--d-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--kicker-color);background:var(--kicker-bg);border:1px solid var(--kicker-border);padding:3px 9px;display:inline-block;margin-bottom:12px}
+.wiki-head h2{font-family:var(--d-sans);font-size:22px;font-weight:600;margin:0 0 6px;color:var(--d-text);letter-spacing:-.3px}
+.wiki-head p{margin:0;font-size:13.5px;color:var(--d-muted)}
+.wiki-body{padding:16px 24px 20px}
+.wiki-facts{display:grid;grid-template-columns:130px 1fr;gap:0}
+.wiki-facts div{padding:9px 0;border-bottom:1px solid var(--border);font-size:13px;display:flex;align-items:center}
+.wiki-facts .k{font-family:var(--d-mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--d-dim)}
+.wiki-facts .v{color:var(--d-text)}
+.wiki-cta{display:flex;align-items:center;gap:10px;margin-top:16px;padding:11px 14px;background:var(--tag-blue-bg);border:1px solid var(--kicker-border);border-radius:8px;font-size:13px;color:var(--tag-blue-text);font-weight:500}
+.wiki-cta .sp{flex:1}
+.wiki-cta .n{font-family:var(--d-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--d-dim)}
+@media (max-width:820px){.d-record-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.d-kpis{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="mk-bar">
+  <b>Mockup</b><span>Record card · dossier opener</span><span class="sp"></span>
+  <span>not committed</span>
+  <button id="tt">Theme</button>
+</div>
+
+<div class="wrap">
+  <div class="mk-note">
+    <b>What this is:</b> a fixed eight-field record card, inserted between the deck and the KPI strip.
+    Fields 1–4, 6, 7 read from the live <b>shinyhunters.md</b> frontmatter and body (23 campaign-ledger entries, 88 sources);
+    fields marked <span class="ph">red dotted</span> are placeholder values in this mockup only — they are the two fields the
+    frontmatter does not carry today and would need adding.
+  </div>
+
+  <!-- ============ the live hero (trimmed) ============ -->
+  <header class="d-hero">
+    <span class="d-flag">Dossier · full assessment</span>
+    <div class="d-eyebrow">Threat Actor Briefing · 28 November 2026 · revised 5 December 2026</div>
+    <h1>Shiny<em>Hunters</em></h1>
+    <p class="d-dek">A data-theft and extortion brand that has outlived three arrest waves — and rebuilt itself around identity, SaaS platforms and the people who hold the keys.</p>
+  </header>
+
+  <!-- ============ PROPOSAL ============ -->
+  <div class="d-record">
+    <div class="d-record-head">
+      <span class="t">Record</span>
+      <span class="sp"></span>
+      <span class="rev">Reviewed 5 Dec 2026 · sources checked 8 Dec 2026</span>
+    </div>
+    <div class="d-record-grid">
+      <div class="d-rec"><div class="k">Actor class</div><div class="v">Financially motivated cybercrime<small>Data theft &amp; extortion for ransom</small></div></div>
+      <div class="d-rec"><div class="k">State sponsor</div><div class="v">None assessed<small>No state direction or tasking found</small></div></div>
+      <div class="d-rec"><div class="k">Tracking</div><div class="v mono">MITRE ATT&amp;CK G1057<small>Campaign C0059 · Salesforce exfiltration</small></div></div>
+      <div class="d-rec"><div class="k">Operational status</div><div class="v">Active · re-branded<small>Post-arrest rebuild, Nov 2026</small></div></div>
+
+      <div class="d-rec"><div class="k">First observed</div><div class="v"><span class="ph">2022</span><small><span class="ph">Handle on BreachForums</span></small></div></div>
+      <div class="d-rec"><div class="k">Attributed incidents</div><div class="v mono">23 ledger entries<small>Across 3 clusters, 2023–2026</small></div></div>
+      <div class="d-rec"><div class="k">Confidence</div><div class="v"><span class="d-chip d-mod">Moderate–high</span><small>On the core cluster; lower on splinters</small></div></div>
+      <div class="d-rec"><div class="k">Span</div><div class="v mono">16,400 words · 88 sources<small><span class="ph">Durable link: /briefings/shinyhunters</span></small></div></div>
+    </div>
+    <div class="d-kpis">
+      <div class="d-kpi"><div class="d-n">140+</div><div class="d-l">Organisations breached since 2025 — FBI, Sept 2026</div></div>
+      <div class="d-kpi"><div class="d-n">US$89.5m</div><div class="d-l">Paid by five victims in seven transactions — court record</div></div>
+      <div class="d-kpi"><div class="d-n">1.5bn</div><div class="d-l">Salesforce records claimed from Drift OAuth theft</div></div>
+      <div class="d-kpi"><div class="d-n">3</div><div class="d-l">Arrest waves survived since 2023</div></div>
+    </div>
+  </div>
+
+  <div class="mk-note">
+    <b>Why these eight:</b> four come straight from the dossier's own <b>d-metaline</b> (class, sponsor, tracking, status) and the confidence argument the prose already makes — they move up here so the top of the page answers
+    <i>who is this, how sure are you, when did you last check</i>. The new ones are <b>first observed</b>, <b>attributed incidents</b> (a count the campaign ledger already computes) and <b>last reviewed</b>, which is the field that makes an ageing dossier honest.
+    Fixed field order means dossier #4 can be read against dossier #1 at a glance.
+  </div>
+
+  <div class="mk-label">Same component on a wiki entity page</div>
+  <div class="wiki-shell">
+    <div class="wiki-head">
+      <span class="kick">entity · threat actor</span>
+      <h2>ShinyHunters</h2>
+      <p>Financially motivated data-theft and extortion group; active since 2022.</p>
+    </div>
+    <div class="wiki-body">
+      <div class="wiki-facts">
+        <div class="k">Class</div><div class="v">Financially motivated cybercrime</div>
+        <div class="k">Tracking</div><div class="v" style="font-family:var(--d-mono);font-size:12.5px">MITRE ATT&amp;CK G1057</div>
+        <div class="k">Status</div><div class="v">Active · re-branded</div>
+        <div class="k">Dossier</div><div class="v">16,400 words · 88 sources · reviewed 5 Dec 2026</div>
+      </div>
+      <div class="wiki-cta"><span>Read the full dossier →</span><span class="sp"></span><span class="n">+ companion: court record</span></div>
+    </div>
+  </div>
+  <div class="mk-note">
+    <b>One source of truth:</b> the wiki block is the same frontmatter rendered short — no second edit, no drift. It also gives the 1,771 wiki pages a consistent tombstone for every actor that has a dossier.
+  </div>
+</div>
+
+<script>
+document.getElementById('tt').onclick=function(){
+  var d=document.documentElement;
+  d.setAttribute('data-theme', d.getAttribute('data-theme')==='dark'?'light':'dark');
+};
+</script>
+</body>
+</html>
