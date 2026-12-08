@@ -3710,13 +3710,17 @@ spy();
 """
 
 
-def _dossier_rail(body):
+def _dossier_rail(body, tail=""):
     """(pre_sections_html, rail+document wrapper) for a rendered dossier body.
 
     Everything before the first <section> (the hero, and any intro paragraph a
     dossier wants full-bleed) stays outside the two-column grid; the numbered
     sections go in the right-hand column beside the sticky rail. A body with no
     <section> at all is returned untouched so an unusual dossier still renders.
+
+    `tail` is appended inside the article column, after the last section, so
+    end-of-file modules (the cross-reference cards) line up with the prose rather
+    than with the rail's left edge.
     """
     body = _DOC_STRIP_RE.sub("", body, count=1)
     first = re.search(r'<section\s+id="', body)
@@ -3743,7 +3747,7 @@ def _dossier_rail(body):
             '<span class="d-rail-chev" aria-hidden="true">\u25be</span></button>'
             '<div id="dossier-toc-list">' + "".join(items) + '</div></nav>')
     return pre, (f'<div class="d-docwrap">{rail}'
-                 f'<div class="d-docmain">{rest}</div></div>')
+                 f'<div class="d-docmain">{rest}{tail}</div></div>')
 
 
 def _briefings_load():
@@ -4117,9 +4121,8 @@ def build_briefings(briefings):
                     else f"{title} — {str(fm.get('kind', 'dossier')).replace('-', ' ')}",
                     "reports/", root="../")
         page = page.replace("</head>", f"<style>{css}</style>\n</head>", 1)
-        pre, docwrap = _dossier_rail(b["body"])
+        pre, docwrap = _dossier_rail(b["body"], tail=_dossier_thread_html(b, idx, cites))
         page += pre + docwrap
-        page += _dossier_thread_html(b, idx, cites)
         page += DOSSIER_RAIL_JS
         page += (f'<script src="../assets/xref.js?v={_asset_version("assets/xref.js")}" '
                  f'data-xrefs="../data/xref.json"></script>\n')

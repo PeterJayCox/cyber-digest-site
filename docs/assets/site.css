@@ -289,7 +289,7 @@ background:var(--tag-blue-bg);color:var(--tag-blue-text);border:1px dashed curre
 
 /* ===== FOOTER ===== */
 .footer{margin-top:56px;padding:24px 0;color:var(--footer-text);font-size:12px;text-align:center;border-top:1px solid var(--border);transition:border .25s,color .25s}
-.footer .links{display:flex;justify-content:center;gap:24px;margin-bottom:8px}
+.footer .links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 24px;margin-bottom:8px;padding:0 16px}
 .footer .links a{color:var(--text-dim);font-size:12px;font-weight:500;transition:color .15s}
 .footer .links a:hover{color:var(--text-secondary)}
 
