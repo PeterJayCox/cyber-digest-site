@@ -27,12 +27,20 @@ the table.
 
 ## Work in flight in the integration checkout
 
-**2026-12-08 11:55 — uncommitted section-rail work.** `scripts/build_site.py` has a
-`_dossier_rail()` function and `templates/briefing.css` has a `.d-rail`/`.d-docwrap` block
-that are **not in HEAD and not live**. Its owner should commit it under its own name; nobody
-else should `git add -A` in this checkout while it sits there, and no deploy should run from
-this tree until it is either committed or reverted — a deploy builds the working tree, so
-whoever runs one publishes whatever is half-written at that moment.
+Nothing at 2026-12-08 12:10 — the tree is clean and HEAD is pushed.
+
+**Resolved same day:** the section-rail work that was uncommitted at 11:55 has since been
+committed and is live (`_dossier_rail()` in `build_site.py`, `.d-rail`/`.d-docwrap` in
+`templates/briefing.css`, 18 section links). One interaction worth recording: the rail wraps
+the sections in a two-column grid, so the cross-reference cards at the foot of a dossier had to
+move inside `.d-docmain` — `_dossier_rail(body, tail="")` now takes the end-of-file module as
+`tail` so the cards line up with the prose column instead of the rail's left edge.
+
+**⚠️ A Hermes deploy at 12:03 swept an uncommitted `assets/site.css` edit into the commit.**
+A stylesheet change shifts the `?v=` content hash in `head()`, so that one deploy rewrote
+~1,667 pages — the exact unreviewable-diff pattern the content-hash work was meant to stop.
+Nothing is broken live, but the CSS change shipped under a deploy commit rather than its
+author's, and the diff is noise. Deploy only from a clean tree.
 
 ## Scoring model (read before editing report pages)
 
