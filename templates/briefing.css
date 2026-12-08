@@ -484,3 +484,48 @@ a.xcard .xm{display:block;font-family:var(--d-mono);font-size:8.5px;letter-spaci
 .d-cited a{color:var(--d-muted);text-decoration:none;border-bottom:1px dotted var(--d-line2)}
 .d-cited a:hover{color:var(--d-amber)}
 @media print{a.xref{border-bottom:0}.stale{color:#8a2f2f}#xcard{display:none}}
+
+/* ===== section picker (rail) =====
+   Mirrors the daily digest's #toc rail: sticky on desktop, collapsible block
+   above the content on narrow screens, scrollspy-highlighted. The nav is built
+   from the dossier's own <section id> markup at build time (build_site.py
+   _dossier_rail), so it can never drift from the document the way the
+   hand-maintained .d-tocstrip did. Numbers reuse .d-secnum, not icons: the
+   dossier already numbers its sections, so a second icon vocabulary would
+   fight the design. */
+.d-docwrap{display:grid;grid-template-columns:1fr}
+.d-docmain{min-width:0}
+@media(min-width:1080px){
+  .d-docwrap{grid-template-columns:206px minmax(0,1fr);column-gap:44px;align-items:start}
+  .d-rail{position:sticky;top:84px;max-height:calc(100vh - 110px);overflow-y:auto}
+}
+.d-rail{font-size:12px;margin:24px 0 12px;padding:16px 12px;
+  background:var(--surface);border:1px solid var(--border);border-radius:12px}
+.d-rail h3{font-family:var(--d-mono);font-size:10px;font-weight:700;text-transform:uppercase;
+  letter-spacing:.14em;color:var(--accent-text);margin:0 0 10px}
+.d-rail a{display:flex;align-items:flex-start;gap:8px;text-decoration:none;
+  color:var(--text-secondary);padding:5px 8px;border-radius:7px;margin-bottom:1px;
+  border-left:2px solid transparent;line-height:1.35;
+  transition:background .16s,color .16s,border-color .16s}
+.d-rail a:hover{color:var(--text);background:var(--accent-bg)}
+.d-rail a.active{color:var(--accent-text);background:var(--accent-bg);
+  border-left-color:var(--accent-text)}
+.d-rail-n{font-family:var(--d-mono);font-size:9.5px;font-variant-numeric:tabular-nums;
+  color:var(--accent-text);opacity:.72;flex-shrink:0;padding-top:2px}
+.d-rail a.active .d-rail-n{opacity:1}
+.d-rail-label{flex:1;min-width:0}
+#dossier-toc-toggle{display:none}
+@media(max-width:1079px){
+  .d-rail{position:static}
+  #dossier-toc-toggle{display:flex;align-items:center;justify-content:space-between;gap:8px;
+    width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:8px;
+    padding:9px 12px;color:var(--text);font-family:inherit;font-size:11px;font-weight:700;
+    text-transform:uppercase;letter-spacing:.1em;cursor:pointer}
+  #dossier-toc-toggle:hover{border-color:var(--accent-text)}
+  #dossier-toc-toggle:focus-visible{outline:2px solid var(--accent-text);outline-offset:2px}
+  .d-rail-chev{font-size:10px;transition:transform .2s}
+  .d-rail.toc-collapsed .d-rail-chev{transform:rotate(-90deg)}
+  .d-rail.toc-collapsed #dossier-toc-list{display:none}
+  .d-rail.toc-collapsed h3{margin-bottom:4px}
+}
+@media print{.d-rail{display:none}}

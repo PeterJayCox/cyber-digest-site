@@ -536,6 +536,51 @@ a.xcard .xm{display:block;font-family:var(--d-mono);font-size:8.5px;letter-spaci
 .d-cited a{color:var(--d-muted);text-decoration:none;border-bottom:1px dotted var(--d-line2)}
 .d-cited a:hover{color:var(--d-amber)}
 @media print{a.xref{border-bottom:0}.stale{color:#8a2f2f}#xcard{display:none}}
+
+/* ===== section picker (rail) =====
+   Mirrors the daily digest's #toc rail: sticky on desktop, collapsible block
+   above the content on narrow screens, scrollspy-highlighted. The nav is built
+   from the dossier's own <section id> markup at build time (build_site.py
+   _dossier_rail), so it can never drift from the document the way the
+   hand-maintained .d-tocstrip did. Numbers reuse .d-secnum, not icons: the
+   dossier already numbers its sections, so a second icon vocabulary would
+   fight the design. */
+.d-docwrap{display:grid;grid-template-columns:1fr}
+.d-docmain{min-width:0}
+@media(min-width:1080px){
+  .d-docwrap{grid-template-columns:206px minmax(0,1fr);column-gap:44px;align-items:start}
+  .d-rail{position:sticky;top:84px;max-height:calc(100vh - 110px);overflow-y:auto}
+}
+.d-rail{font-size:12px;margin:24px 0 12px;padding:16px 12px;
+  background:var(--surface);border:1px solid var(--border);border-radius:12px}
+.d-rail h3{font-family:var(--d-mono);font-size:10px;font-weight:700;text-transform:uppercase;
+  letter-spacing:.14em;color:var(--accent-text);margin:0 0 10px}
+.d-rail a{display:flex;align-items:flex-start;gap:8px;text-decoration:none;
+  color:var(--text-secondary);padding:5px 8px;border-radius:7px;margin-bottom:1px;
+  border-left:2px solid transparent;line-height:1.35;
+  transition:background .16s,color .16s,border-color .16s}
+.d-rail a:hover{color:var(--text);background:var(--accent-bg)}
+.d-rail a.active{color:var(--accent-text);background:var(--accent-bg);
+  border-left-color:var(--accent-text)}
+.d-rail-n{font-family:var(--d-mono);font-size:9.5px;font-variant-numeric:tabular-nums;
+  color:var(--accent-text);opacity:.72;flex-shrink:0;padding-top:2px}
+.d-rail a.active .d-rail-n{opacity:1}
+.d-rail-label{flex:1;min-width:0}
+#dossier-toc-toggle{display:none}
+@media(max-width:1079px){
+  .d-rail{position:static}
+  #dossier-toc-toggle{display:flex;align-items:center;justify-content:space-between;gap:8px;
+    width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:8px;
+    padding:9px 12px;color:var(--text);font-family:inherit;font-size:11px;font-weight:700;
+    text-transform:uppercase;letter-spacing:.1em;cursor:pointer}
+  #dossier-toc-toggle:hover{border-color:var(--accent-text)}
+  #dossier-toc-toggle:focus-visible{outline:2px solid var(--accent-text);outline-offset:2px}
+  .d-rail-chev{font-size:10px;transition:transform .2s}
+  .d-rail.toc-collapsed .d-rail-chev{transform:rotate(-90deg)}
+  .d-rail.toc-collapsed #dossier-toc-list{display:none}
+  .d-rail.toc-collapsed h3{margin-bottom:4px}
+}
+@media print{.d-rail{display:none}}
 </style>
 </head><body>
 <nav class="topnav"><div class="inner"><a class="brand" href="https://cyber.peterjaycox.com/index.html"><span class="brand-logo" aria-hidden="true"></span> Cyber&nbsp;Digest<small>public site</small></a><div class="navlinks"><a href="https://cyber.peterjaycox.com/index.html"><span class="t">🏠 Home</span></a><a href="https://cyber.peterjaycox.com/stories.html"><span class="t">📚 Story DB</span></a><a href="https://cyber.peterjaycox.com/globe.html"><span class="t">🌍 Globe</span></a><div class="navgrp active"><button type="button" class="navdrop" aria-haspopup="true" aria-expanded="false" aria-controls="cdnav-reports"><span class="t">📑 Reports</span><span class="caret" aria-hidden="true">▾</span></button><ul class="navmenu" id="cdnav-reports" hidden><li><a href="https://cyber.peterjaycox.com/latest/"><span class="t">🆕 Latest edition</span></a></li><li><a href="https://cyber.peterjaycox.com/daily/"><span class="t">🗓️ Daily</span></a></li><li><a href="https://cyber.peterjaycox.com/monthly/index.html"><span class="t">📅 Monthly</span></a></li><li><a href="https://cyber.peterjaycox.com/reports/index.html"><span class="t">📄 Sector reviews</span></a></li><li><a href="https://cyber.peterjaycox.com/briefings/index.html"><span class="t">🗂️ Briefings</span></a></li></ul></div><a href="https://cyber.peterjaycox.com/wiki/index.html"><span class="t">🧠 Wiki</span></a><div class="navgrp"><button type="button" class="navdrop" aria-haspopup="true" aria-expanded="false" aria-controls="cdnav-tools"><span class="t">🧰 Tools</span><span class="caret" aria-hidden="true">▾</span></button><ul class="navmenu" id="cdnav-tools" hidden><li><a href="https://cyber.peterjaycox.com/tools/cve-attack-matrix.html"><span class="t">🛰️ CVE × MITRE ATT&amp;CK / D3FEND matrix</span></a></li><li><a href="https://cyber.peterjaycox.com/tools/actor-atlas.html"><span class="t">🕸️ Actor Atlas</span></a></li><li><a href="https://cyber.peterjaycox.com/flashcards.html"><span class="t">🗂️ Flashcards</span></a></li><li><a href="https://cyber.peterjaycox.com/tools/drafts/index.html"><span class="t">🧪 Drafts</span></a></li></ul></div><a href="https://peterjaycox.com"><span class="t">🏡 Hub</span></a></div><noscript><style>.navgrp{display:none!important}.navmob{display:block!important}</style></noscript><details class="navmob"><summary aria-label="Open site menu"><span aria-hidden="true">☰</span><span class="t">Menu</span></summary><div class="navmob-panel"><ul class="navmob-list"><li><a href="https://cyber.peterjaycox.com/index.html"><span class="t">🏠 Home</span></a></li><li><a href="https://cyber.peterjaycox.com/stories.html"><span class="t">📚 Story DB</span></a></li><li><a href="https://cyber.peterjaycox.com/globe.html"><span class="t">🌍 Globe</span></a></li><li><details class="navmob-grp"><summary class="active"><span class="t">📑 Reports</span></summary><ul><li><a href="https://cyber.peterjaycox.com/latest/"><span class="t">🆕 Latest edition</span></a></li><li><a href="https://cyber.peterjaycox.com/daily/"><span class="t">🗓️ Daily</span></a></li><li><a href="https://cyber.peterjaycox.com/monthly/index.html"><span class="t">📅 Monthly</span></a></li><li><a href="https://cyber.peterjaycox.com/reports/index.html"><span class="t">📄 Sector reviews</span></a></li><li><a href="https://cyber.peterjaycox.com/briefings/index.html"><span class="t">🗂️ Briefings</span></a></li></ul></details></li><li><a href="https://cyber.peterjaycox.com/wiki/index.html"><span class="t">🧠 Wiki</span></a></li><li><details class="navmob-grp"><summary class=""><span class="t">🧰 Tools</span></summary><ul><li><a href="https://cyber.peterjaycox.com/tools/cve-attack-matrix.html"><span class="t">🛰️ CVE × MITRE ATT&amp;CK / D3FEND matrix</span></a></li><li><a href="https://cyber.peterjaycox.com/tools/actor-atlas.html"><span class="t">🕸️ Actor Atlas</span></a></li><li><a href="https://cyber.peterjaycox.com/flashcards.html"><span class="t">🗂️ Flashcards</span></a></li><li><a href="https://cyber.peterjaycox.com/tools/drafts/index.html"><span class="t">🧪 Drafts</span></a></li></ul></details></li><li><a href="https://peterjaycox.com"><span class="t">🏡 Hub</span></a></li></ul></div></details><div class="theme-toggle" role="button" tabindex="0" aria-label="Appearance" title="Appearance" onclick="window.__cdTheme.cycle(event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.__cdTheme.cycle(event)}"><span class="tt-auto" aria-hidden="true">🌗</span><span class="tt-light" aria-hidden="true">☀️</span><span class="tt-dark" aria-hidden="true">🌙</span></div></div></nav><main class="container">
@@ -584,9 +629,7 @@ a.xcard .xm{display:block;font-family:var(--d-mono);font-size:8.5px;letter-spaci
     </div>
   </div>
 </header>
-<div class="d-tocstrip"><a href="#bluf"><b>01</b>Key judgements</a><a href="#profile"><b>02</b>Actor profile</a><a href="#evolution"><b>03</b>Origin and evolution</a><a href="#structure"><b>04</b>Structure and attribution</a><a href="#tradecraft"><b>05</b>Tradecraft</a><a href="#attack"><b>06</b>MITRE ATT&amp;CK mapping</a><a href="#campaigns"><b>07</b>Campaign ledger</a><a href="#scale"><b>08</b>Scale and impact</a><a href="#disruption"><b>09</b>Disruption and law enforcement</a><a href="#people"><b>10</b>The arrested: individual profiles</a><a href="#lapsus"><b>11</b>LAPSUS$ and the talent pipeline</a><a href="#status"><b>12</b>Current status — November 2026</a><a href="#outlook"><b>13</b>Outlook to end-2027</a><a href="#australia"><b>14</b>Implications for Australian organisations</a><a href="#defence"><b>15</b>Defensive posture</a><a href="#detection"><b>16</b>Detection opportunities</a><a href="#gaps"><b>17</b>Intelligence gaps</a><a href="#sources"><b>18</b>Sources</a></div>
-
-<section id="bluf">
+<div class="d-docwrap"><nav class="d-rail" id="dossier-toc" aria-label="Table of contents"><h3>Sections</h3><button type="button" id="dossier-toc-toggle" aria-expanded="true" aria-controls="dossier-toc-list"><span>Contents</span><span class="d-rail-chev" aria-hidden="true">▾</span></button><div id="dossier-toc-list"><a href="#bluf" data-section="bluf"><span class="d-rail-n">01</span><span class="d-rail-label">Key judgements</span></a><a href="#profile" data-section="profile"><span class="d-rail-n">02</span><span class="d-rail-label">Actor profile</span></a><a href="#evolution" data-section="evolution"><span class="d-rail-n">03</span><span class="d-rail-label">Origin and evolution</span></a><a href="#structure" data-section="structure"><span class="d-rail-n">04</span><span class="d-rail-label">Structure and attribution</span></a><a href="#tradecraft" data-section="tradecraft"><span class="d-rail-n">05</span><span class="d-rail-label">Tradecraft</span></a><a href="#attack" data-section="attack"><span class="d-rail-n">06</span><span class="d-rail-label">MITRE ATT&amp;CK mapping</span></a><a href="#campaigns" data-section="campaigns"><span class="d-rail-n">07</span><span class="d-rail-label">Campaign ledger</span></a><a href="#scale" data-section="scale"><span class="d-rail-n">08</span><span class="d-rail-label">Scale and impact</span></a><a href="#disruption" data-section="disruption"><span class="d-rail-n">09</span><span class="d-rail-label">Disruption and law enforcement</span></a><a href="#people" data-section="people"><span class="d-rail-n">10</span><span class="d-rail-label">The arrested: individual profiles</span></a><a href="#lapsus" data-section="lapsus"><span class="d-rail-n">11</span><span class="d-rail-label">LAPSUS$ and the talent pipeline</span></a><a href="#status" data-section="status"><span class="d-rail-n">12</span><span class="d-rail-label">Current status — November 2026</span></a><a href="#outlook" data-section="outlook"><span class="d-rail-n">13</span><span class="d-rail-label">Outlook to end-2027</span></a><a href="#australia" data-section="australia"><span class="d-rail-n">14</span><span class="d-rail-label">Implications for Australian organisations</span></a><a href="#defence" data-section="defence"><span class="d-rail-n">15</span><span class="d-rail-label">Defensive posture</span></a><a href="#detection" data-section="detection"><span class="d-rail-n">16</span><span class="d-rail-label">Detection opportunities</span></a><a href="#gaps" data-section="gaps"><span class="d-rail-n">17</span><span class="d-rail-label">Intelligence gaps</span></a><a href="#sources" data-section="sources"><span class="d-rail-n">18</span><span class="d-rail-label">Sources</span></a></div></nav><div class="d-docmain"><section id="bluf">
   <div class="d-sechead"><div class="d-secnum">01</div><h2>Key judgements</h2></div>
   <p class="d-lead">ShinyHunters is best understood as a <strong>monetisation brand</strong> rather than a fixed organisation. The name is used by several distinct intrusion clusters and by actors who may never have met. Judgements about "what ShinyHunters did" should therefore be decomposed into three separate questions: who gained access, who took the data, and who ran the extortion.</p>
 
@@ -1865,7 +1908,46 @@ a.xcard .xm{display:block;font-family:var(--d-mono);font-size:8.5px;letter-spaci
 
   <p style="font-size:12.5px;color:var(--dim);margin-top:26px">Access to some sources requires a subscription. Where a report was available only as a summary or was quoted extensively in secondary reporting, that secondary reporting is listed. No source has been paraphrased beyond what its text supports.</p>
 </section>
-<div class="d-thread"><div class="d-thread-head"><span>The file continues</span><em>linked from this dossier</em></div><div class="d-thread-grid"><a class="xcard" href="../briefings/shinyhunters-court-record.html"><span class="xk">Dossier</span><span class="xt">ShinyHunters — what the court record says</span><span class="xp">Ten findings from the primary legal record behind the 28 November dossier — and four corrections it imposes.</span><span class="xm">6600 words · 18 sources</span></a><a class="xcard" href="../wiki/vulnerabilities/cve-2026-35273.html"><span class="xk">Vulnerability note</span><span class="xt">CVE-2026-35273</span><span class="xp">An unauthenticated remote code execution vulnerability in Oracle PeopleSoft Enterprise PeopleTools, the middleware layer behind PeopleSoft HR, finance, campus and…</span><span class="xm">4 sources · high confidence</span></a><a class="xcard" href="../wiki/entities/scattered-spider.html"><span class="xk">Actor / entity file</span><span class="xt">Scattered Spider</span><span class="xp">Prolific cybercrime group; Flowers &amp; Jubair sentenced 5.5 years for TfL hack (£29M); $115M+ in ransoms</span><span class="xm">1 source · high confidence</span></a><a class="xcard" href="../wiki/entities/lapsus.html"><span class="xk">Actor / entity file</span><span class="xt">LAPSUS$ — Criminal Threat Actor</span><span class="xp">Teenage crew; helpdesk social engineering, MFA fatigue and extortion without ransomware — the model ShinyHunters industrialised (ATT&amp;CK G1004)</span><span class="xm">1 source · medium confidence</span></a></div><div class="d-cited"><b>Cited in</b> <a href="../briefings/shinyhunters-court-record.html">ShinyHunters — what the court record says</a></div></div><script src="../assets/xref.js?v=1aeef53493" data-xrefs="../data/xref.json"></script>
+</div></div><div class="d-thread"><div class="d-thread-head"><span>The file continues</span><em>linked from this dossier</em></div><div class="d-thread-grid"><a class="xcard" href="../briefings/shinyhunters-court-record.html"><span class="xk">Dossier</span><span class="xt">ShinyHunters — what the court record says</span><span class="xp">Ten findings from the primary legal record behind the 28 November dossier — and four corrections it imposes.</span><span class="xm">6600 words · 18 sources</span></a><a class="xcard" href="../wiki/vulnerabilities/cve-2026-35273.html"><span class="xk">Vulnerability note</span><span class="xt">CVE-2026-35273</span><span class="xp">An unauthenticated remote code execution vulnerability in Oracle PeopleSoft Enterprise PeopleTools, the middleware layer behind PeopleSoft HR, finance, campus and…</span><span class="xm">4 sources · high confidence</span></a><a class="xcard" href="../wiki/entities/scattered-spider.html"><span class="xk">Actor / entity file</span><span class="xt">Scattered Spider</span><span class="xp">Prolific cybercrime group; Flowers &amp; Jubair sentenced 5.5 years for TfL hack (£29M); $115M+ in ransoms</span><span class="xm">1 source · high confidence</span></a><a class="xcard" href="../wiki/entities/lapsus.html"><span class="xk">Actor / entity file</span><span class="xt">LAPSUS$ — Criminal Threat Actor</span><span class="xp">Teenage crew; helpdesk social engineering, MFA fatigue and extortion without ransomware — the model ShinyHunters industrialised (ATT&amp;CK G1004)</span><span class="xm">1 source · medium confidence</span></a></div><div class="d-cited"><b>Cited in</b> <a href="../briefings/shinyhunters-court-record.html">ShinyHunters — what the court record says</a></div></div><script>
+(function(){
+var nav=document.getElementById('dossier-toc');if(!nav)return;
+var btn=document.getElementById('dossier-toc-toggle');
+function narrow(){return window.matchMedia('(max-width:1079px)').matches;}
+function setToc(open){if(!btn)return;nav.classList.toggle('toc-collapsed',!open);
+btn.setAttribute('aria-expanded',open?'true':'false');}
+if(btn){
+setToc(!narrow());
+btn.addEventListener('click',function(){setToc(nav.classList.contains('toc-collapsed'));});
+/* Collapsing the block above the content would shift the target by its own
+   height, cancelling the browser's anchor scroll: close, force reflow, then
+   navigate (same fix the daily rail uses). Desktop stays native. */
+Array.prototype.forEach.call(nav.querySelectorAll('#dossier-toc-list a'),function(a){
+a.addEventListener('click',function(e){
+if(!narrow())return;
+var id=(a.getAttribute('href')||'').slice(1);
+var el=id&&document.getElementById(id);if(!el)return;
+e.preventDefault();setToc(false);void nav.offsetHeight;
+if(location.hash==='#'+id){el.scrollIntoView();}else{location.hash='#'+id;}
+});
+});
+}
+var secs=[].slice.call(document.querySelectorAll('.d-docmain section[id]'));
+var links=[].slice.call(nav.querySelectorAll('#dossier-toc-list a'));
+function spy(){
+var cur=secs.length?secs[0].id:'';
+secs.forEach(function(s){if(s.getBoundingClientRect().top<150)cur=s.id;});
+links.forEach(function(l){
+var on=l.getAttribute('data-section')===cur;
+if(on!==l.classList.contains('active')){
+l.classList.toggle('active',on);
+if(on){l.setAttribute('aria-current','location');}else{l.removeAttribute('aria-current');}
+}});
+}
+window.addEventListener('scroll',spy,{passive:true});
+spy();
+})();
+</script>
+<script src="../assets/xref.js?v=1aeef53493" data-xrefs="../data/xref.json"></script>
 </main>
 <div class="footer">
   <div class="links">

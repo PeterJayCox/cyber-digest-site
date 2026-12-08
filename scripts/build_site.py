@@ -3662,6 +3662,89 @@ def build_reports(reports):
 # copied through to docs/briefings/assets/.
 BRIEFINGS_SUB = "Wiki/briefings"
 
+# A rendered dossier opens with its own <header class="d-hero">, then (formerly)
+# a hand-maintained .d-tocstrip, then one <section id="..."> per numbered part.
+# The rail is generated from those sections so it cannot drift from the document.
+_DOC_SEC_RE = re.compile(r'<section\s+id="([^"]+)"[^>]*>(.{0,900}?</h2>)', re.S)
+_DOC_STRIP_RE = re.compile(r'<div class="d-tocstrip">.*?</div>\s*', re.S)
+
+DOSSIER_RAIL_JS = """<script>
+(function(){
+var nav=document.getElementById('dossier-toc');if(!nav)return;
+var btn=document.getElementById('dossier-toc-toggle');
+function narrow(){return window.matchMedia('(max-width:1079px)').matches;}
+function setToc(open){if(!btn)return;nav.classList.toggle('toc-collapsed',!open);
+btn.setAttribute('aria-expanded',open?'true':'false');}
+if(btn){
+setToc(!narrow());
+btn.addEventListener('click',function(){setToc(nav.classList.contains('toc-collapsed'));});
+/* Collapsing the block above the content would shift the target by its own
+   height, cancelling the browser's anchor scroll: close, force reflow, then
+   navigate (same fix the daily rail uses). Desktop stays native. */
+Array.prototype.forEach.call(nav.querySelectorAll('#dossier-toc-list a'),function(a){
+a.addEventListener('click',function(e){
+if(!narrow())return;
+var id=(a.getAttribute('href')||'').slice(1);
+var el=id&&document.getElementById(id);if(!el)return;
+e.preventDefault();setToc(false);void nav.offsetHeight;
+if(location.hash==='#'+id){el.scrollIntoView();}else{location.hash='#'+id;}
+});
+});
+}
+var secs=[].slice.call(document.querySelectorAll('.d-docmain section[id]'));
+var links=[].slice.call(nav.querySelectorAll('#dossier-toc-list a'));
+function spy(){
+var cur=secs.length?secs[0].id:'';
+secs.forEach(function(s){if(s.getBoundingClientRect().top<150)cur=s.id;});
+links.forEach(function(l){
+var on=l.getAttribute('data-section')===cur;
+if(on!==l.classList.contains('active')){
+l.classList.toggle('active',on);
+if(on){l.setAttribute('aria-current','location');}else{l.removeAttribute('aria-current');}
+}});
+}
+window.addEventListener('scroll',spy,{passive:true});
+spy();
+})();
+</script>
+"""
+
+
+def _dossier_rail(body):
+    """(pre_sections_html, rail+document wrapper) for a rendered dossier body.
+
+    Everything before the first <section> (the hero, and any intro paragraph a
+    dossier wants full-bleed) stays outside the two-column grid; the numbered
+    sections go in the right-hand column beside the sticky rail. A body with no
+    <section> at all is returned untouched so an unusual dossier still renders.
+    """
+    body = _DOC_STRIP_RE.sub("", body, count=1)
+    first = re.search(r'<section\s+id="', body)
+    if not first:
+        return body, ""
+    pre, rest = body[:first.start()], body[first.start():]
+    items = []
+    for n, m in enumerate(_DOC_SEC_RE.finditer(rest), start=1):
+        sid, head = m.group(1), m.group(2)
+        num_m = re.search(r'class="d-secnum">([^<]*)<', head)
+        h2_m = re.search(r'<h2[^>]*>(.*?)</h2>', head, re.S)
+        num = html.unescape(num_m.group(1)).strip() if num_m else f"{n:02d}"
+        title = html.unescape(re.sub(r'<[^>]+>', '', h2_m.group(1))).strip() if h2_m else sid
+        items.append(
+            f'<a href="#{esc(sid)}" data-section="{esc(sid)}">'
+            f'<span class="d-rail-n">{esc(num)}</span>'
+            f'<span class="d-rail-label">{esc(title)}</span></a>')
+    if not items:
+        return body, ""
+    rail = ('<nav class="d-rail" id="dossier-toc" aria-label="Table of contents">'
+            '<h3>Sections</h3>'
+            '<button type="button" id="dossier-toc-toggle" aria-expanded="true" '
+            'aria-controls="dossier-toc-list"><span>Contents</span>'
+            '<span class="d-rail-chev" aria-hidden="true">\u25be</span></button>'
+            '<div id="dossier-toc-list">' + "".join(items) + '</div></nav>')
+    return pre, (f'<div class="d-docwrap">{rail}'
+                 f'<div class="d-docmain">{rest}</div></div>')
+
 
 def _briefings_load():
     """[{slug, path, fm, body}] for every dossier, newest first."""
@@ -4034,8 +4117,10 @@ def build_briefings(briefings):
                     else f"{title} — {str(fm.get('kind', 'dossier')).replace('-', ' ')}",
                     "reports/", root="../")
         page = page.replace("</head>", f"<style>{css}</style>\n</head>", 1)
-        page += b["body"]
+        pre, docwrap = _dossier_rail(b["body"])
+        page += pre + docwrap
         page += _dossier_thread_html(b, idx, cites)
+        page += DOSSIER_RAIL_JS
         page += (f'<script src="../assets/xref.js?v={_asset_version("assets/xref.js")}" '
                  f'data-xrefs="../data/xref.json"></script>\n')
         page += foot()
