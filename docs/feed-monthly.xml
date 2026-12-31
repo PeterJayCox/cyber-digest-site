@@ -6,7 +6,14 @@
 <description>Aggregated, source-rated monthly analysis of global cybersecurity developments with sector, threat and AU/NZ breakdowns.</description>
   <language>en-au</language>
   <atom:link href="https://cyber.peterjaycox.com/feed-monthly.xml" rel="self" type="application/rss+xml"/>
-  <lastBuildDate>Mon, 30 Nov 2026 00:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Thu, 31 Dec 2026 00:00:00 GMT</lastBuildDate>
+<item>
+  <title>Cyber Digest — December 2026</title>
+  <link>https://cyber.peterjaycox.com/monthly/2026-12.html</link>
+  <guid isPermaLink="true">https://cyber.peterjaycox.com/monthly/2026-12.html</guid>
+  <pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate>
+  <description>&lt;p&gt;NemesIIS, a worm with an Australian target list, and a month in which both an AI operator and a stolen secret outlived the fix.&lt;/p&gt;&lt;p&gt;531 stories.&lt;/p&gt;</description>
+</item>
 <item>
   <title>Cyber Digest — November 2026</title>
   <link>https://cyber.peterjaycox.com/monthly/2026-11.html</link>

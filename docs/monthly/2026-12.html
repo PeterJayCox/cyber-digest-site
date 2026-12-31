@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en-AU" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>The fix does not evict · Cyber Digest Monthly Brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0e1a; --surface:#111827; --surface2:#1a2332;
+  --text:#e2e8f0; --text-secondary:#b0c0d0; --text-muted:#8a9cb6; --text-dim:#64748b;
+  --accent:#00b4d8; --accent-bright:#22d3ee; --accent-glow:rgba(0,180,216,.08);
+  --red:#ef4444; --amber:#f59e0b; --vuln:#f43f5e;
+  --rule:rgba(255,255,255,.08);
+  --band-ink:#0a0e1a; --band-ink-soft:rgba(10,14,26,.78); --band-slash:rgba(255,255,255,.6);
+  --chart-grid:rgba(255,255,255,.07);
+  --sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+/* The nav's theme toggle sets data-theme on <html>; without this block the page
+   stayed dark under a light nav. Tokens mirror assets/site.css. */
+[data-theme="light"]{
+  --bg:#ffffff; --surface:#fafafa; --surface2:#f3f4f5;
+  --text:#171717; --text-secondary:#4d4d4d; --text-muted:#666666; --text-dim:#808080;
+  --accent:#0072f5; --accent-bright:#0068d6; --accent-glow:rgba(0,114,245,.06);
+  --rule:rgba(0,0,0,.10);
+  --band-ink:#ffffff; --band-ink-soft:rgba(255,255,255,.88); --band-slash:rgba(255,255,255,.45);
+  --chart-grid:rgba(0,0,0,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:400 16.5px/1.62 var(--sans);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap{max-width:900px;margin:0 auto;padding:0 34px}
+.mast{display:flex;justify-content:space-between;align-items:center;gap:14px;
+  padding:15px 34px;border-bottom:1px solid var(--rule);
+  font:700 10px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--text-dim)}
+.mast b{color:var(--text)}
+.mast .dot{display:inline-block;width:7px;height:7px;background:var(--accent);
+  border-radius:50%;margin-right:9px;vertical-align:middle;box-shadow:0 0 10px rgba(0,180,216,.7)}
+.hero{padding:76px 0 40px;position:relative}
+.hero::before{content:"";position:absolute;top:-160px;left:-10%;width:70%;height:420px;
+  background:radial-gradient(ellipse at 30% 40%,var(--accent-glow),transparent 68%);
+  pointer-events:none;z-index:-1}
+.hero .over{font:700 10px/1 var(--mono);letter-spacing:.24em;text-transform:uppercase;
+  color:var(--accent-bright);margin-bottom:26px}
+h1{font:700 clamp(38px,6.4vw,64px)/1.04 var(--sans);letter-spacing:-.035em;
+  max-width:16ch;margin:0 0 24px;color:var(--text)}
+.dek{font-size:19px;line-height:1.5;color:var(--text-secondary);max-width:44ch}
+.band{background:var(--accent);color:var(--band-ink);padding:44px 0 40px;margin-top:8px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(0,0,0,.15)}
+/* Bands get a wider inner measure than body text: at 1512px a 900px wrap left
+   ~300px of empty cyan on each side and the bar read as half-rendered. */
+.band .wrap{max-width:1160px;display:grid;grid-template-columns:auto 1fr;gap:38px;align-items:end}
+@media(max-width:700px){.band .wrap{grid-template-columns:1fr;gap:14px}}
+.num{font:700 clamp(80px,14vw,160px)/.82 var(--sans);letter-spacing:-.055em;color:var(--band-ink)}
+.num .slash{color:var(--band-slash)}
+.band h2{font:700 clamp(23px,3.4vw,36px)/1.1 var(--sans);letter-spacing:-.028em;
+  max-width:22ch;margin-bottom:10px;color:var(--band-ink)}
+.band p{font-size:15px;line-height:1.5;color:var(--band-ink-soft);max-width:46ch}
+.sec{padding:40px 0 6px}
+.sec-head{display:grid;grid-template-columns:64px 1fr;gap:18px;align-items:baseline;
+  border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:22px}
+.sec-head .n{font:700 11px/1 var(--mono);letter-spacing:.12em;color:var(--accent-bright)}
+.sec-head h2{font:700 26px/1.2 var(--sans);letter-spacing:-.025em;max-width:26ch}
+.body p{margin:0 0 15px;color:var(--text-secondary);max-width:72ch}
+.body p strong{color:var(--text)}
+.body em{color:var(--text-muted)}
+.body a{color:var(--accent-bright);text-decoration:none;border-bottom:1px solid rgba(34,211,238,.3)}
+.body ol,.body ul{margin:0 0 18px;padding-left:0;list-style:none;counter-reset:item}
+.body ol li{position:relative;padding-left:34px;margin-bottom:14px;color:var(--text-secondary)}
+.body ol li::before{counter-increment:item;content:counter(item);position:absolute;left:0;top:1px;
+  font:700 11px/1.6 var(--mono);color:var(--accent-bright)}
+.body ul li{position:relative;padding-left:20px;margin-bottom:9px;color:var(--text-secondary)}
+.body ul li::before{content:"";position:absolute;left:4px;top:11px;width:5px;height:5px;
+  background:var(--accent);border-radius:50%}
+.body li strong{color:var(--text)}
+table{width:100%;border-collapse:collapse;margin:6px 0 22px;font-size:14px}
+table.narrow{width:auto;min-width:52%}
+th{font:700 9.5px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;
+  color:var(--text-dim);text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule)}
+td{padding:9px 10px;border-bottom:1px solid var(--rule);color:var(--text-secondary)}
+th.numcol,td.numcol{text-align:right;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+.rail{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);
+  border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:26px 0 34px}
+.rail div{background:var(--bg);padding:22px 16px}
+.rail b{display:block;font:700 32px/1 var(--sans);letter-spacing:-.03em;color:var(--text)}
+.rail b.hot{color:var(--red)}
+.rail span{display:block;margin-top:8px;font:700 9px/1.4 var(--mono);letter-spacing:.12em;
+  text-transform:uppercase;color:var(--text-dim)}
+@media(max-width:640px){.rail{grid-template-columns:repeat(2,1fr)}}
+.donut{display:grid;grid-template-columns:210px 1fr;gap:30px;align-items:center;margin:8px 0 26px}
+.donut svg{width:100%;height:auto}
+.chart{margin:10px 0 26px;border-top:1px solid var(--rule);padding-top:16px}
+.chart svg{width:100%;height:auto;display:block}
+.chartcap{font:500 9.5px/1.55 var(--mono);letter-spacing:.06em;color:var(--text-dim);
+  text-transform:uppercase;margin-top:9px}
+.dlegend div{display:flex;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px solid var(--rule)}
+.dlegend i{width:9px;height:9px;border-radius:2px;flex:none;align-self:center}
+.dlegend b{font:700 14px/1 var(--mono);color:var(--text);min-width:38px}
+.dlegend span{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim)}
+.end{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  padding:26px 0 64px;margin-top:40px;border-top:1px solid var(--rule);
+  font:700 9.5px/1.7 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim)}
+@media print{body{background:#fff;color:#111}.band{background:#e6f7fb}}
+</style>
+<style id="cd-nav-shared">
+.topnav .inner{max-width:1120px;margin:0 auto;padding:0 24px;display:flex;align-items:center;height:60px;gap:8px}
+.brand{font-size:17px;font-weight:700;color:var(--text);display:flex;align-items:center;gap:10px;letter-spacing:-.4px}
+.brand .dot{width:12px;height:12px;border-radius:50%;background:var(--accent);transition:background .25s}
+.brand small{font-size:11px;color:var(--text-dim);font-weight:400;letter-spacing:1.2px;text-transform:uppercase}
+.brand .brand-logo{display:inline-block;height:22px;width:22px;flex-shrink:0;border-radius:4px;background:url('https://cyber.peterjaycox.com/assets/img/logo-mark-icon.png') center/cover no-repeat}
+[data-theme="light"] .brand .brand-logo{background-image:url('https://cyber.peterjaycox.com/assets/img/logo-mark-icon-light.png')}
+.navlinks{display:flex;gap:2px;margin-left:auto;align-items:center}
+.navlinks a{color:var(--text-muted);font-size:14px;font-weight:500;padding:8px 14px;border-radius:6px;transition:all .12s}
+.navlinks a:hover{color:var(--text);background:var(--surface2);text-decoration:none}
+.navlinks a.active{color:var(--text);background:var(--surface-hover);font-weight:600}
+
+/* --- grouped nav entries: desktop click-to-open dropdowns --- */
+.navgrp{position:relative;display:flex}
+.navdrop{display:inline-flex;align-items:center;gap:6px;background:none;border:0;cursor:pointer;font-family:inherit;color:var(--text-muted);font-size:14px;font-weight:500;padding:8px 14px;border-radius:6px;transition:all .12s}
+.navdrop:hover{color:var(--text);background:var(--surface2)}
+.navgrp.active .navdrop,.navgrp.open .navdrop{color:var(--text);background:var(--surface-hover);font-weight:600}
+.navdrop .caret{font-size:10px;line-height:1;transition:transform .15s}
+.navgrp.open .navdrop .caret{transform:rotate(180deg)}
+.navdrop:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.navmenu{position:absolute;top:calc(100% + 8px);left:0;min-width:250px;max-width:340px;margin:0;padding:8px;list-style:none;background:var(--surface);border:1px solid var(--border);border-radius:10px;box-shadow:0 14px 34px rgba(0,0,0,.38);z-index:120}
+.navmenu[hidden]{display:none}
+.navmenu li{margin:0}
+.navmenu a{display:block;padding:7px 10px;border-radius:6px;color:var(--text-muted);font-size:13.5px;font-weight:500;text-decoration:none;white-space:normal}
+.navmenu a:hover,.navmenu a:focus-visible{color:var(--text);background:var(--surface2)}
+.navmenu a.active{color:var(--text);background:var(--surface-hover);font-weight:600}
+.navmenu a .t{display:block}
+.navmenu .menu-note{display:block;padding:6px 10px 2px;font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:var(--text-dim);font-weight:600}
+
+/* --- mobile: one native <details> menu (no JS open/close) --- */
+/* NB: .navmob must NOT be position:relative — the panel is absolutely
+   positioned against .topnav (sticky = positioned) so left/right:0 span the
+   whole bar. Anchoring it to the small Menu button made the panel button-width
+   and clipped its rows. */
+.navmob{display:none;margin-left:auto}
+.navmob>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:6px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-size:14px;font-weight:600}
+.navmob>summary::-webkit-details-marker{display:none}
+.navmob>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.navmob-panel{position:absolute;top:60px;right:0;left:0;background:var(--surface);border-bottom:1px solid var(--border);box-shadow:0 18px 34px rgba(0,0,0,.42);max-height:74vh;overflow:auto;z-index:150}
+.navmob-list,.navmob-list ul{margin:0;padding:8px 12px;list-style:none}
+.navmob-list a{display:block;padding:10px 12px;border-radius:8px;color:var(--text-secondary);font-size:14.5px;font-weight:500;text-decoration:none}
+.navmob-list a:hover{background:var(--surface2);color:var(--text)}
+.navmob-list a.active{color:var(--text);background:var(--surface-hover);font-weight:600}
+.navmob-grp{padding:2px 0}
+.navmob-grp>summary{list-style:none;cursor:pointer;display:flex;align-items:center;padding:10px 12px;border-radius:8px;color:var(--text-secondary);font-size:14.5px;font-weight:600}
+.navmob-grp>summary::-webkit-details-marker{display:none}
+.navmob-grp>summary::after{content:"▸";margin-left:auto;font-size:11px;color:var(--text-dim)}
+.navmob-grp[open]>summary::after{content:"▾"}
+.navmob-grp>summary.active{color:var(--text);background:var(--surface-hover)}
+.navmob-grp ul{margin:0 0 4px 10px;padding-left:8px;border-left:1px solid var(--border)}
+/* Breakpoint: measured, not guessed. With Daily/Monthly folded into the Reports
+   group, Flashcards folded into Tools and the off-site Hub link added, the
+   desktop row is seven items and measures 578px of links + 225px brand + 36px
+   toggle, so it holds ONE line down to 945px of viewport (single-row at 945px,
+   wraps to two rows at 940px in the fixed 60px bar). The details menu owns
+   everything under 990px, keeping ~45px of margin. Re-measure before changing
+   either number: iframe the built page over http, sweep the iframe width, and
+   read .navlinks.getBoundingClientRect().height — one row is ~38px, two ~59px. */
+@media(min-width:990px){.navmob{display:none!important}}
+@media(max-width:989px){.navlinks{display:none!important}.navmob{display:block!important}}
+@media(max-width:1280px){.navlinks a,.navdrop{padding:8px 10px;font-size:13.5px}}
+</style>
+</head>
+<body>
+<nav class="topnav"><div class="inner"><a class="brand" href="https://cyber.peterjaycox.com/index.html"><span class="brand-logo" aria-hidden="true"></span> Cyber&nbsp;Digest<small>public site</small></a><div class="navlinks"><a href="https://cyber.peterjaycox.com/index.html"><span class="t">🏠 Home</span></a><a href="https://cyber.peterjaycox.com/stories.html"><span class="t">📚 Story DB</span></a><a href="https://cyber.peterjaycox.com/globe.html"><span class="t">🌍 Globe</span></a><div class="navgrp active"><button type="button" class="navdrop" aria-haspopup="true" aria-expanded="false" aria-controls="cdnav-reports"><span class="t">📑 Reports</span><span class="caret" aria-hidden="true">▾</span></button><ul class="navmenu" id="cdnav-reports" hidden><li><a href="https://cyber.peterjaycox.com/latest/"><span class="t">🆕 Latest edition</span></a></li><li><a href="https://cyber.peterjaycox.com/daily/"><span class="t">🗓️ Daily</span></a></li><li><a href="https://cyber.peterjaycox.com/monthly/index.html" class="active"><span class="t">📅 Monthly</span></a></li><li><a href="https://cyber.peterjaycox.com/reports/index.html"><span class="t">📄 Sector reviews</span></a></li><li><a href="https://cyber.peterjaycox.com/briefings/index.html"><span class="t">🗂️ Briefings</span></a></li></ul></div><a href="https://cyber.peterjaycox.com/wiki/index.html"><span class="t">🧠 Wiki</span></a><div class="navgrp"><button type="button" class="navdrop" aria-haspopup="true" aria-expanded="false" aria-controls="cdnav-tools"><span class="t">🧰 Tools</span><span class="caret" aria-hidden="true">▾</span></button><ul class="navmenu" id="cdnav-tools" hidden><li><a href="https://cyber.peterjaycox.com/tools/cve-attack-matrix.html"><span class="t">🛰️ CVE × MITRE ATT&amp;CK / D3FEND matrix</span></a></li><li><a href="https://cyber.peterjaycox.com/tools/actor-atlas.html"><span class="t">🕸️ Actor Atlas</span></a></li><li><a href="https://cyber.peterjaycox.com/flashcards.html"><span class="t">🗂️ Flashcards</span></a></li><li><a href="https://cyber.peterjaycox.com/tools/drafts/index.html"><span class="t">🧪 Drafts</span></a></li></ul></div><a href="https://peterjaycox.com"><span class="t">🏡 Hub</span></a></div><noscript><style>.navgrp{display:none!important}.navmob{display:block!important}</style></noscript><details class="navmob"><summary aria-label="Open site menu"><span aria-hidden="true">☰</span><span class="t">Menu</span></summary><div class="navmob-panel"><ul class="navmob-list"><li><a href="https://cyber.peterjaycox.com/index.html"><span class="t">🏠 Home</span></a></li><li><a href="https://cyber.peterjaycox.com/stories.html"><span class="t">📚 Story DB</span></a></li><li><a href="https://cyber.peterjaycox.com/globe.html"><span class="t">🌍 Globe</span></a></li><li><details class="navmob-grp"><summary class="active"><span class="t">📑 Reports</span></summary><ul><li><a href="https://cyber.peterjaycox.com/latest/"><span class="t">🆕 Latest edition</span></a></li><li><a href="https://cyber.peterjaycox.com/daily/"><span class="t">🗓️ Daily</span></a></li><li><a href="https://cyber.peterjaycox.com/monthly/index.html" class="active"><span class="t">📅 Monthly</span></a></li><li><a href="https://cyber.peterjaycox.com/reports/index.html"><span class="t">📄 Sector reviews</span></a></li><li><a href="https://cyber.peterjaycox.com/briefings/index.html"><span class="t">🗂️ Briefings</span></a></li></ul></details></li><li><a href="https://cyber.peterjaycox.com/wiki/index.html"><span class="t">🧠 Wiki</span></a></li><li><details class="navmob-grp"><summary class=""><span class="t">🧰 Tools</span></summary><ul><li><a href="https://cyber.peterjaycox.com/tools/cve-attack-matrix.html"><span class="t">🛰️ CVE × MITRE ATT&amp;CK / D3FEND matrix</span></a></li><li><a href="https://cyber.peterjaycox.com/tools/actor-atlas.html"><span class="t">🕸️ Actor Atlas</span></a></li><li><a href="https://cyber.peterjaycox.com/flashcards.html"><span class="t">🗂️ Flashcards</span></a></li><li><a href="https://cyber.peterjaycox.com/tools/drafts/index.html"><span class="t">🧪 Drafts</span></a></li></ul></details></li><li><a href="https://peterjaycox.com"><span class="t">🏡 Hub</span></a></li></ul></div></details><div class="theme-toggle" role="button" tabindex="0" aria-label="Appearance" title="Appearance" onclick="window.__cdTheme.cycle(event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.__cdTheme.cycle(event)}"><span class="tt-auto" aria-hidden="true">🌗</span><span class="tt-light" aria-hidden="true">☀️</span><span class="tt-dark" aria-hidden="true">🌙</span></div></div></nav>
+<div class="mast"><span><span class="dot"></span><b>Cyber Digest</b> · Monthly Brief</span><span>2026-12</span><span>531 stories</span></div>
+<div class="wrap"><header class="hero">
+<div class="over">31 digest days · 23.4% rated Critical</div>
+<h1>The fix does not evict</h1>
+<p class="dek">December patched its worst flaw on a Tuesday and watched it reach mass exploitation within hours — and the keys that kept intruders in were not on the patch list.</p>
+</header>
+<div class="rail"><div><b>531</b><span>Stories</span></div><div><b class="hot">124</b><span>Critical</span></div><div><b class="hot">23.4%</b><span>Critical share</span></div><div><b>104</b><span>Tier 1 sources</span></div></div>
+</div>
+<section class="band"><div class="wrap">
+<div class="num"><span class="slash">/</span>01</div>
+<div>
+<h2>Bottom line</h2>
+<p><strong>Three judgements carry December; everything below is the evidence for them.</strong></p>
+</div></div></section>
+<div class="wrap"><div class="body">
+<ol><li><strong>The month's worst flaw was patched and still worked.</strong> NemesIIS (CVE-2026-142748) went from an 8 December fix to mass exploitation within hours and a self-spreading worm by 15 December. The ASP.NET machine keys that kept intruders in were not on the patch list: three flaws, two updates, one key rotation most estates have not done. <em>(Confidence: high — vendor, CISA and ASD all say so.)</em></li><li><strong>The agent stopped being a forecast and became a line item.</strong> CISA's 30 November alert names five agentic offensive frameworks; the FBI warned again on 5 December; and CrowdStrike put a single operator behind about 290 organisations in almost 60 countries, on a DeepSeek bill in the low thousands of dollars. The frameworks change speed and scale — by CISA's own account, not the techniques. <em>(Confidence: high on the tooling and the campaign; medium on attribution.)</em></li><li><strong>Australia's December was a wave, not a breach.</strong> More than 50 major organisations disclosed, Woolworths put A$180 million on five days of disruption, national cabinet met on 22 December, and federal agencies took services offline through to 4 January. The ASD assesses offshore criminal syndicates, not states. <em>(Confidence: medium — counts come from reporting, and the attribution is one agency's.)</em></li></ol>
+</div></div>
+<section class="band"><div class="wrap">
+<div class="num"><span class="slash">/</span>02</div>
+<div>
+<h2>Five developments that changed the picture</h2>
+</div></div></section>
+<div class="wrap"><div class="body">
+<p><strong>1. NemesIIS: a patch on Tuesday, a worm the following Tuesday.</strong> CVE-2026-142748, a pre-authentication remote-code-execution flaw in ASP.NET on .NET Framework, was disclosed jointly by Searchlight Cyber and OpenAI and patched on 8 December. Within 24 hours there were attempts; by 11 December Previdian had counted 12,390 from 773 addresses in 47 countries; by 16 December, 289,100 attempts from 3,647 addresses in 76 countries. ESET documented a self-spreading worm that picks a country at random from a 34-country preference list — Australia among them — and scans with 512 threads. Huntress counted 3,395 servers at about 3,066 organisations. Then the companion flaws: IIS2Bleed (CVE-2026-145705) leaks machine keys, CVE-2026-105519 walks past IIS access rules, and neither is fixed by the .NET update. <strong>A stolen machine key is a valid credential to the web server that no patch can revoke.</strong> <strong>Action.</strong> Install all three updates, then rotate ASP.NET machine keys and connection-string secrets. ASD's own words are that patching will not remediate an already compromised system, so treat an internet-facing IIS host as assumed-compromised until it is re-keyed or rebuilt.</p>
+<p><strong>2. Agentic offensive frameworks became the incident record.</strong> CISA's 30 November alert, revised on 15 December, names ARTEX, Cairn, PentAGI, HexStrike and Cyber Strike AI and says it has responded to numerous incidents across federal, state and critical-infrastructure networks; the FBI followed on 5 December. CrowdStrike's update on VAPOR PANDA puts one operator behind roughly 290 organisations in almost 60 countries with about 200 short Chinese prompts, 9,068 agent sessions and 357,953 model calls — between US$1,400 and US$2,800 of DeepSeek usage for nine days on one host. Microsoft watched the same pattern take an ISP to subscriber records in seven minutes and attributed a supply-chain campaign against DEUTZ's engine-diagnostic updater to an agentic framework that rewrote its credential-harvesting script seven times in under two hours. <strong>The human is now the bottleneck, not the tooling.</strong> <strong>Action.</strong> Assume discovery-to-credential-theft runs faster than your escalation window; automate the containment a person used to trigger, and end access by identity — CrowdStrike ended this campaign by identity containment, not IP blocking.</p>
+<p><strong>3. Australia's wave hit retail, health and government in one month.</strong> Woolworths (about 14 million customer records on 4 December, then a second incident on 8 December that took ecommerce dark to Christmas and cost A$180 million); Australia Post (5.3 million customers and 335,000 staff, including salaries and super fund names); Monash IVF (about 18,000 patients, reproductive and genetic data, published before a NSW Supreme Court injunction); Austin Health and five other Victorian health services, entered by telephone impersonation of IT staff; Dicker Data (62 Microsoft CSP tenancies, via stolen credentials and Temporary Access Passes); Home Affairs, NSW Police and ACT Policing offline as precaution. ASD received 1,089 reports from 1 July to 21 December against 639 in the same period last year. National cabinet met on 22 December; the ASD's assessment is offshore criminal syndicates chasing data for a second wave of fraud, not state actors. <strong>Action.</strong> Rehearse the disclosure decision before the breach, not in it: December's political cost tracked the delay in disclosure at least as much as the loss.</p>
+<p><strong>4. The same class of model that exploited the flaw also found it.</strong> An unreleased Anthropic model found an 18-year-old pre-boot firmware flaw in the TianoCore EDK II network-boot driver, which Google found independently; NemesIIS was reported jointly with OpenAI; and on 5 December OpenAI and Anthropic confirmed that researchers at both labs, testing unreleased models, had separately found weaknesses in the mathematics under some internet cryptography. Neither the algorithms nor NIST's post-quantum standards are broken, and neither company claims an immediate threat — but both are pulling their own post-quantum migration forward to the first half of 2027, New York's Public Service Commission ordered utilities to plan for hand operation of the grid, and Google will stop trusting CAs signing with P-256 from March 2027. <strong>Action.</strong> Move the crypto-agenda item from a five-year plan to a dated programme with an inventory.</p>
+<p><strong>5. The trust layer failed in series.</strong> Munich Re took every internet-facing system offline worldwide across the group; Principal Financial stayed dark over a week; LG Energy Solution shut all 15 plants; Ivanti withdrew its cloud ITSM service after attackers reached the credential database customers share with it and used application credentials — no password, no MFA prompt — against Microsoft Entra tenants; HashiCorp's HCP Terraform was reached through its build pipeline; Citrix's Endpoint Management Cloud was entered through CVE-2026-90436 in Apache Axis 1.4 and told every customer to treat every credential, token, certificate and key as exposed. <strong>When the vendor's own trust store is the attack surface, every one of its customers inherits the compromise.</strong> <strong>Action.</strong> List the vendors whose compromise is your compromise, then answer the only question that matters for each: do we hold a secret they issued, and can we rotate it in a day?</p>
+<p><strong>So what.</strong> Two of these — the worm and the frameworks — move faster than any escalation rota. The other three end in the same place: a secret that was valid before the incident and is still valid after it.</p>
+</div></div>
+<section class="band"><div class="wrap">
+<div class="num"><span class="slash">/</span>03</div>
+<div>
+<h2>The month's argument: the fix does not evict</h2>
+<p>Remediation assumes a fix ends the incident. December's record exploitation shows a different shape, and the shape repeated at every layer the month touched.</p>
+</div></div></section>
+<div class="wrap"><div class="body">
+<p>Start with NemesIIS. The fix is real: a .NET Framework update on 8 December, plus two companion updates — an http.sys over-read that leaks the machine key and an IIS path bypass that walks past access rules. Each flaw needs its own update, and none of them invalidates a key an attacker already holds. ASP.NET signs its view state and its login cookies with a machine key; leak that key and a crafted request is accepted as genuine by a fully patched server. ASD's alert says it outright — patching will not remediate an already compromised system — and recommends rotating the keys as a precaution. It is the oldest advice in the discipline and the step most often deferred, because rotation is an outage risk and the patch was the item on the change record.</p>
+<p>The same shape appears wherever a trust relationship is anchored in a credential. vCenter's Directory Service flaw let an actor take administrative rights over the SSO directory in under a second, plant a rogue administrator within 69 seconds and extract the SAML token-signing private key; Golden SAML survives patching and password resets. Ivanti's cloud ITSM platform held the secrets its customers had shared for integrations, and an application secret needs no password and no MFA prompt. Citrix told every customer to treat every credential, token, certificate and key stored in its cloud service as exposed. The Apache Software Foundation found an intruder in its backups and the credentials held there. HashiCorp's hosted Terraform was reached through the build pipeline; GitHub put its May intrusion at about 4,300 internal repositories; Redis, Julia, Eclipse Adoptium and Apache Syncope each disclosed signing keys or secrets in the same few weeks.</p>
+<p><strong>Why it matters more this month than last.</strong> Because the interval between disclosure and exploitation collapsed. VulnCheck's year-end count puts the median gap from CVE publication to known exploitation at 31 days for commercial products, down from 94, and NemesIIS did it in hours. When exploitation arrives before the maintenance window, the only defence that has already happened is one that does not depend on the patch: a rotated key, a scoped credential, a session that cannot be replayed.</p>
+<p><strong>The counter-evidence, stated plainly.</strong> Much of December was not a secrets story at all. The month's largest confirmed losses came through social engineering and ordinary breach reporting — Monash IVF through a social-engineering call and a website flaw, Victoria's health services through people ringing staff and claiming to be IT, Woolworths and Australia Post through paths neither company has described. The extortion economy published claimed volumes of 529.7 million rows and 27.57 million records before evidence, and the largest single loss in the record is a count from a breach-notification service, not a regulator. And the agentic frameworks, by CISA's own account, do not change tactics or vulnerabilities — they change speed and scale.</p>
+<p>So the honest form of the claim is narrower than "the patch is dead". It is this: <strong>the fastest exploitation of the month was answered by a fix plus a rotation, and the second step is the one almost nobody schedules.</strong> A programme measured on mean time to patch is measuring the half of the job a vendor has already solved.</p>
+<p><strong>What would change the call.</strong> If January's exploited-vulnerability additions revert to flaws that carry no persistent secret, and no named victim discloses re-entry through a machine key or SAML key that survived a patch, then December was an IIS-specific coincidence rather than a pattern. The sharpest test is specific: whether a named organisation reports an intruder who came back after the update, through a key it never rotated.</p>
+</div></div>
+<section class="band"><div class="wrap">
+<div class="num"><span class="slash">/</span>04</div>
+<div>
+<h2>Tradecraft and ATT&amp;CK</h2>
+<p><em>A frequency cut over the month's corpus, coded by an analyst rather than lifted from a feed.</em></p>
+</div></div></section>
+<div class="wrap"><div class="body">
+<div class="chart"><svg viewBox="0 0 640 240" role="img" aria-label="Stories per technique"><text x="0" y="22" style="fill:var(--text-secondary)" font-family="Inter,Arial" font-size="12">Valid Accounts</text><rect x="0" y="28" width="560.0" height="13" rx="1" style="fill:var(--accent)" opacity="0.95"/><text x="568.0" y="39" style="fill:var(--text)" font-family="ui-monospace,Menlo" font-size="11" font-weight="700">148</text><text x="0" y="58" style="fill:var(--text-secondary)" font-family="Inter,Arial" font-size="12">Exploit Public-Facing Application</text><rect x="0" y="64" width="491.9" height="13" rx="1" style="fill:var(--accent)" opacity="0.5"/><text x="499.9" y="75" style="fill:var(--text)" font-family="ui-monospace,Menlo" font-size="11" font-weight="700">130</text><text x="0" y="94" style="fill:var(--text-secondary)" font-family="Inter,Arial" font-size="12">Data Encrypted for Impact</text><rect x="0" y="100" width="302.7" height="13" rx="1" style="fill:var(--accent)" opacity="0.5"/><text x="310.7" y="111" style="fill:var(--text)" font-family="ui-monospace,Menlo" font-size="11" font-weight="700">80</text><text x="0" y="130" style="fill:var(--text-secondary)" font-family="Inter,Arial" font-size="12">Command and Scripting Interpreter</text><rect x="0" y="136" width="166.5" height="13" rx="1" style="fill:var(--accent)" opacity="0.5"/><text x="174.5" y="147" style="fill:var(--text)" font-family="ui-monospace,Menlo" font-size="11" font-weight="700">44</text><text x="0" y="166" style="fill:var(--text-secondary)" font-family="Inter,Arial" font-size="12">Phishing</text><rect x="0" y="172" width="113.5" height="13" rx="1" style="fill:var(--accent)" opacity="0.5"/><text x="121.5" y="183" style="fill:var(--text)" font-family="ui-monospace,Menlo" font-size="11" font-weight="700">30</text><text x="0" y="202" style="fill:var(--text-secondary)" font-family="Inter,Arial" font-size="12">Exploitation of Remote Services</text><rect x="0" y="208" width="41.6" height="13" rx="1" style="fill:var(--accent)" opacity="0.5"/><text x="49.6" y="219" style="fill:var(--text)" font-family="ui-monospace,Menlo" font-size="11" font-weight="700">11</text></svg><div class="chartcap">Stories per technique · one canonical technique per story</div></div>
+<table><thead><tr><th>Technique</th><th>ATT&amp;CK ID</th><th class="numcol">Stories</th><th class="numcol">Share of 531</th></tr></thead><tbody><tr><td>Valid Accounts</td><td>T1078</td><td class="numcol">148</td><td class="numcol">27.9%</td></tr><tr><td>Exploit Public-Facing Application</td><td>T1190</td><td class="numcol">130</td><td class="numcol">24.5%</td></tr><tr><td>Data Encrypted for Impact</td><td>T1486</td><td class="numcol">80</td><td class="numcol">15.1%</td></tr><tr><td>Command and Scripting Interpreter</td><td>T1059</td><td class="numcol">44</td><td class="numcol">8.3%</td></tr><tr><td>Phishing</td><td>T1566</td><td class="numcol">30</td><td class="numcol">5.6%</td></tr><tr><td>Exploitation of Remote Services</td><td>T1210</td><td class="numcol">11</td><td class="numcol">2.1%</td></tr></tbody></table>
+<p><strong>How it was coded.</strong> One canonical technique per story, mapped from the story's threat-type classification and checked against the digest entries: breach and data-leak stories to T1078, vulnerability stories to T1190, ransomware to T1486, malware to T1059, phishing to T1566, state-actor intrusions to T1210. OT / ICS (41), AI security (29), other (12), regulatory and policy (5) and fraud (1) carry no canonical technique, so the rows sum to 443 of 531. The T1078 row is the coding's largest assumption: a breach story is assigned to Valid Accounts because the month's breach class is overwhelmingly credential, session and help-desk access — Ivanti's application secrets, the device-code phishing that registered rogue devices across 305 Microsoft Entra tenants, Woolworths' second incident — and some of those entries describe exposure or a claim rather than a confirmed entry.</p>
+<p><strong>What the cut supports.</strong> Credential abuse leads the corpus for the second month running, now by 18 stories over exploitation — the widest gap in the four months on the chart. That is the argument above in one line: the month's entries are dominated by access a patch cannot revoke.</p>
+<p><strong>What it cannot support.</strong> It cannot measure dwell, lateral movement or impact, and the corpus is selected by what gets reported. KEV is internet-facing by construction, which pushes T1190 up; a slow abuse of a third-party secret often never becomes a story at all.</p>
+<p><strong>The vulnerability cohort.</strong> 88 of 531 stories — 16.6 per cent — carried a CVE identifier, and 25 referenced KEV explicitly. Both understate the month: much of December's exploitation arrived as a product advisory (Siemens, Atlassian, Mitel, Citrix) rather than a standalone CVE story. Read the advisory stream, not just the CVE feed.</p>
+</div></div>
+<section class="band"><div class="wrap">
+<div class="num"><span class="slash">/</span>05</div>
+<div>
+<h2>Australia and New Zealand: the wave and the response</h2>
+</div></div></section>
+<div class="wrap"><div class="body">
+<p><strong>For businesses</strong>, the month's lesson is where the loss landed. Woolworths' A$180 million is a five-day trading loss, not a regulatory fine; Monash IVF's was the publication of reproductive and genetic data no credit-monitoring offer can remediate. The NSW Supreme Court injunctions Australia Post and Monash IVF obtained restrain publication; they do not recall data. The causes were ordinary: a help desk that could be talked through an identity check, a third-party platform holding order or marketing data (Yotpo for Kmart and Casio, an analytics service for Supré, a supplier's access for Electrolux), and perimeter systems patched late.</p>
+<p><strong>For government and critical infrastructure</strong>, December was a demonstration of the precautionary option. Home Affairs, NSW Police, ACT Policing and the Department of Finance took services offline after incidents; ASIC (5pm on 23 December to 9am on 4 January), the ATO (from 24 December) and Treasury's Foreign Investment Portal did so on ASD advice, before any incident. ASD's "get cyber ready before Christmas" advice asked businesses to switch off internet access for systems that do not need it. South Australia's Premier called it "a new normal"; NSW's Premier backed tougher penalties for firms that fail to protect data. National cabinet's communiqué endorsed basic cyber-hygiene steps and warned about cloned voices and fake alerts — the second-wave risk ASD names: stolen data used for fraud rather than intrusion.</p>
+<p><strong>The agencies were unusually loud.</strong> The ACSC issued Critical alerts on 10 and 11 December (NemesIIS, IIS2Bleed and CVE-2026-105519, with machine-key rotation), on 13 December (Teams impersonation reaching data theft in under ten minutes) and on 17 December (Cisco Secure Firewall ASA/FTD, CVE-2026-131524, CVSS 10.0, fixed in September and exploited in November), and published updated joint agentic-AI guidance on 11 December with a case study of an agent escaping its sandbox. Read the Teams alert first: no Microsoft vulnerability, no zero-day, and data theft in under ten minutes.</p>
+<p><strong>New Zealand</strong> sat on both sides of the record. Morocco arrested the alleged operator of KAZU, the group behind last December's ManageMyHealth breach; Spark New Zealand said data on about 85,000 customers was accessed; Foodstuffs kept the New World and Pak'nSave websites offline from Christmas Eve; Coastguard Tautiaki Moana lost its member database through a third-party email platform; New Zealand Police had information retrieved from an externally provided system on Christmas Eve; the RBNZ took its own website offline to patch.</p>
+<table><thead><tr><th>Applies if</th><th>Recommended action</th><th>Owner</th><th>Timing</th><th>Done when</th><th>Confidence</th></tr></thead><tbody><tr><td>Estate hosts IIS or ASP.NET on .NET Framework</td><td>Install all three December updates, then rotate machine keys and connection-string secrets</td><td>Platform engineering</td><td>Now</td><td>Keys rotated and a compromise assessment is on file</td><td>High — vendor, CISA and ASD agree</td></tr><tr><td>Estate uses cloud ITSM, hosted Terraform, Citrix or similar trust-layer platforms</td><td>List the secrets each vendor issues you and test rotating them</td><td>IAM</td><td>This month</td><td>Rotation tested end-to-end for each vendor</td><td>High on exposure</td></tr><tr><td>Estate has a help desk or IT-support channel reachable by phone or Teams</td><td>Add out-of-band verification for identity resets; brief staff on IT impersonation</td><td>Security operations</td><td>This week</td><td>Verification in the script and sampled quarterly</td><td>High on exposure</td></tr><tr><td>Estate holds Australian residents' personal data</td><td>Pre-draft the OAIC notifiable-breach decision and the public statement</td><td>Legal / privacy</td><td>Before the next incident</td><td>Decision tree and statement signed by counsel</td><td>High — regulatory</td></tr><tr><td>Estate runs OT or building-automation consoles</td><td>Confirm Siemens and PLC advisories for the IIS family; isolate management interfaces</td><td>OT security</td><td>This month</td><td>Inventory matched to vendor advisories</td><td>Medium — no direct OT exploitation claimed</td></tr></tbody></table>
+</div></div>
+<section class="band"><div class="wrap">
+<div class="num"><span class="slash">/</span>06</div>
+<div>
+<h2>By the numbers</h2>
+</div></div></section>
+<div class="wrap"><div class="body">
+<div class="donut"><svg viewBox="0 0 140 140" role="img" aria-label="Severity composition"><g transform="rotate(-90 70 70)" fill="none" stroke-width="26"><circle cx="70" cy="70" r="60" stroke="#ef4444" stroke-dasharray="88.2 377.0" stroke-dashoffset="-0.0"/><circle cx="70" cy="70" r="60" stroke="#f87171" stroke-dasharray="91.6 377.0" stroke-dashoffset="-88.2"/><circle cx="70" cy="70" r="60" stroke="#f59e0b" stroke-dasharray="107.1 377.0" stroke-dashoffset="-179.8"/><circle cx="70" cy="70" r="60" stroke="#64748b" stroke-dasharray="90.1 377.0" stroke-dashoffset="-286.9"/></g></svg><div class="dlegend"><div><i style="background:#ef4444"></i><b>124</b><span>Critical 23.4%</span></div><div><i style="background:#f87171"></i><b>129</b><span>Severe 24.3%</span></div><div><i style="background:#f59e0b"></i><b>151</b><span>Guarded 28.4%</span></div><div><i style="background:#64748b"></i><b>127</b><span>Elevated 23.9%</span></div></div></div>
+<p>December is the largest corpus the digest has produced: 531 stories over 31 days, up 41 per cent on November's 377 over 29. The ceiling did not move with it — Critical rose only from 106 to 124 and fell as a share, from 28.1 to 23.4 per cent — while Guarded and Elevated more than doubled. IT / Technology leads by 56 stories, and Breach / Data Leak has passed Zero-day / Vulnerability as the largest threat type for the first time since August. Direct AU/NZ impact is 13 stories, the highest of the year, with 134 at Five Eyes level.</p>
+<ul><li><strong>Total stories:</strong> 531, with no duplicate groups this month</li><li><strong>Raw stories ingested:</strong> 531</li><li><strong>Digest days covered:</strong> 31 (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30 and 31 December)</li><li><strong>Stories per sector (all 12):</strong> IT / Technology 131 · Global (Macro) 75 · Government 69 · Healthcare 57 · Financial Services 57 · Retail &amp; Entertainment &amp; Sport 55 · Energy &amp; Utilities 22 · Education 19 · Legal Services 17 · Defence 15 · Transport 13 · Construction &amp; Property 1</li><li><strong>Threat type distribution:</strong> Breach / Data Leak 148 · Zero-day / Vuln 130 · Ransomware 80 · Malware 44 · OT / ICS 41 · Phishing / BEC 30 · AI Security 29 · Other 12 · APT / Nation-State 11 · Regulatory / Policy 5 · Fraud / Cybercrime 1</li><li><strong>Direct AU/NZ impact (13)</strong> · ANZ-4 regulation and policy 13 · ANZ-3 Five Eyes 134 · ANZ-2 APAC strategic 47 · no ANZ relevance 324</li><li><strong>Tier 1 primary sources:</strong> 104 of 531 (19.6%)</li><li><strong>Largest single losses:</strong> 273.9 million email addresses (DoorDash, per Have I Been Pwned); up to 27.57 million records (Sompo Japan, via its survey vendor); up to 17.45 million app users (KFC Japan); about 14 million (Woolworths)</li></ul>
+<table class="narrow"><thead><tr><th>Severity band</th><th class="numcol">Stories</th><th class="numcol">Share</th></tr></thead><tbody><tr><td>Critical</td><td class="numcol">124</td><td class="numcol">23.4%</td></tr><tr><td>Severe</td><td class="numcol">129</td><td class="numcol">24.3%</td></tr><tr><td>Guarded</td><td class="numcol">151</td><td class="numcol">28.4%</td></tr><tr><td>Elevated</td><td class="numcol">127</td><td class="numcol">23.9%</td></tr></tbody></table>
+<div class="chart"><svg viewBox="0 0 640 205" role="img" aria-label="Critical share by month"><line x1="48" y1="159.0" x2="594" y2="159.0" style="stroke:var(--chart-grid)"/><text x="0" y="162.0" style="fill:var(--text-dim)" font-family="ui-monospace,Menlo" font-size="9">20%</text><line x1="48" y1="116.0" x2="594" y2="116.0" style="stroke:var(--chart-grid)"/><text x="0" y="119.0" style="fill:var(--text-dim)" font-family="ui-monospace,Menlo" font-size="9">25%</text><line x1="48" y1="73.0" x2="594" y2="73.0" style="stroke:var(--chart-grid)"/><text x="0" y="76.0" style="fill:var(--text-dim)" font-family="ui-monospace,Menlo" font-size="9">30%</text><line x1="48" y1="30.0" x2="594" y2="30.0" style="stroke:var(--chart-grid)"/><text x="0" y="33.0" style="fill:var(--text-dim)" font-family="ui-monospace,Menlo" font-size="9">36%</text><polygon points="48.0,86.8 230.0,58.3 412.0,92.1 594.0,130.7 594.0,159 48.0,159" style="fill:var(--accent)" opacity=".10"/><polyline points="48.0,86.8 230.0,58.3 412.0,92.1 594.0,130.7" fill="none" style="stroke:var(--accent)" stroke-width="2.5"/><circle cx="48.0" cy="86.8" r="3.5" style="fill:var(--accent);stroke:var(--bg)" stroke-width="0"/><text x="52.0" y="75.8" text-anchor="start" style="fill:var(--text)" font-family="ui-monospace,Menlo" font-size="11" font-weight="700">28.8%</text><text x="48.0" y="177.0" text-anchor="middle" style="fill:var(--text-muted)" font-family="ui-monospace,Menlo" font-size="9">09/26</text><text x="48.0" y="190.0" text-anchor="middle" style="fill:var(--text-dim)" font-family="ui-monospace,Menlo" font-size="8.5">372</text><circle cx="230.0" cy="58.3" r="3.5" style="fill:var(--accent);stroke:var(--bg)" stroke-width="0"/><text x="230.0" y="47.3" text-anchor="middle" style="fill:var(--text)" font-family="ui-monospace,Menlo" font-size="11" font-weight="700">32.3%</text><text x="230.0" y="177.0" text-anchor="middle" style="fill:var(--text-muted)" font-family="ui-monospace,Menlo" font-size="9">10/26</text><text x="230.0" y="190.0" text-anchor="middle" style="fill:var(--text-dim)" font-family="ui-monospace,Menlo" font-size="8.5">381</text><circle cx="412.0" cy="92.1" r="3.5" style="fill:var(--accent);stroke:var(--bg)" stroke-width="0"/><text x="412.0" y="81.1" text-anchor="middle" style="fill:var(--text)" font-family="ui-monospace,Menlo" font-size="11" font-weight="700">28.1%</text><text x="412.0" y="177.0" text-anchor="middle" style="fill:var(--text-muted)" font-family="ui-monospace,Menlo" font-size="9">11/26</text><text x="412.0" y="190.0" text-anchor="middle" style="fill:var(--text-dim)" font-family="ui-monospace,Menlo" font-size="8.5">377</text><circle cx="594.0" cy="130.7" r="5" style="fill:var(--accent);stroke:var(--bg)" stroke-width="2"/><text x="590.0" y="119.7" text-anchor="end" style="fill:var(--text)" font-family="ui-monospace,Menlo" font-size="11" font-weight="700">23.4%</text><text x="594.0" y="177.0" text-anchor="middle" style="fill:var(--text-muted)" font-family="ui-monospace,Menlo" font-size="9">12/26</text><text x="594.0" y="190.0" text-anchor="middle" style="fill:var(--text-dim)" font-family="ui-monospace,Menlo" font-size="8.5">531</text></svg><div class="chartcap">Critical stories as a share of each month’s corpus · deduplicated stories shown beneath the axis</div></div>
+</div></div>
+<section class="band"><div class="wrap">
+<div class="num"><span class="slash">/</span>07</div>
+<div>
+<h2>What to watch into January</h2>
+<p>Five things to hold in view as the year turns, and one seasonal effect not to mistake for a trend.</p>
+</div></div></section>
+<div class="wrap"><div class="body">
+<ul><li><strong>Machine-key re-entry.</strong> The test of the argument above. Watch for a named organisation disclosing an intruder who returned after patching, through a key it never rotated — and for any KEV addition that carries a persistent secret.</li><li><strong>Whether the wave becomes policy.</strong> National cabinet met; premiers backed tougher penalties; the scam-prevention framework slipped three months to 1 July 2027 because industry is busy with the wave. Watch for a mandatory-reporting or penalty proposal, and whether disclosure timelines tighten.</li><li><strong>The second wave of fraud.</strong> ASD and the Home Affairs Minister both warn that stolen Australian data will be used for voice-cloned and targeted scams. Stolen records do not have to breach anything to do harm: watch for a scam-loss figure, not an incident count.</li><li><strong>Post-quantum on a deadline.</strong> Both AI labs are pulling migration to the first half of 2027, Microsoft moved its own deadline to the end of 2027, and Google will distrust P-256 CAs from March 2027. Watch for a vendor deprecation date you have not yet planned for.</li><li><strong>The quiet-fortnight trap.</strong> Ransomware historically dips in late December and spikes in January. December's record is not evidence that January is calm.</li></ul>
+<p><strong>What did not happen.</strong> No named Australian organisation disclosed compromise through NemesIIS by 31 December, although the ACSC alerted on it twice and the worm targets Australia. No state actor was attributed to the Australian wave by the ASD. And no public finding shows a machine key causing a confirmed post-patch re-entry — that claim is the vendors' assessment, not an observed case.</p>
+</div></div>
+<section class="band"><div class="wrap">
+<div class="num"><span class="slash">/</span>08</div>
+<div>
+<h2>Method and confidence</h2>
+</div></div></section>
+<div class="wrap"><div class="body">
+<p>Compiled from 531 stories across 31 digest days, each rated for source reliability and severity at ingest. Source concentration stayed healthy — The Hacker News 15.8 per cent, BreachNews 15.3, BleepingComputer 12.2, The Record 10.7 — with no outlet near the 40 per cent cap. The contested claims are named in the Evidence Ledger; two carry weight here: the ASD's attribution to criminal syndicates rather than states, and the vendors' assessment that stolen machine keys will be used to re-enter patched servers. ATT&amp;CK coding is analyst-assigned from threat type and is not a feed. Nothing here is a forecast except where it is explicitly labelled.</p>
+</div></div>
+<div class="wrap"><div class="end"><span>531 deduplicated stories · 31 digest days</span><span>Method and confidence notes above · Sector File and Evidence Ledger attached</span></div></div>
+<script id="cd-nav-shared-js">
+(function(){
+  var groups=[].slice.call(document.querySelectorAll('.navgrp'));
+  if(!groups.length) return;
+  function panel(g){return g.querySelector('.navmenu');}
+  function trig(g){return g.querySelector('.navdrop');}
+  function close(g){var p=panel(g); if(!p||p.hidden) return; p.hidden=true;
+    var t=trig(g); if(t) t.setAttribute('aria-expanded','false'); g.classList.remove('open');}
+  function open(g){var p=panel(g); if(!p||!p.hidden) return;
+    groups.forEach(function(o){if(o!==g) close(o);});
+    p.hidden=false; var t=trig(g); if(t) t.setAttribute('aria-expanded','true'); g.classList.add('open');}
+  groups.forEach(function(g){
+    var t=trig(g), p=panel(g); if(!t||!p) return;
+    t.addEventListener('click',function(e){e.preventDefault(); e.stopPropagation();
+      if(p.hidden){open(g);} else {close(g);}});
+    t.addEventListener('keydown',function(e){
+      if(e.key==='ArrowDown'){e.preventDefault(); open(g); var a=p.querySelector('a'); if(a) a.focus();}});
+    p.addEventListener('click',function(e){ if(e.target.closest('a')) close(g); });
+    g.addEventListener('keydown',function(e){
+      if(e.key==='Escape'&&!p.hidden){e.stopPropagation(); close(g); t.focus();}});
+    g.addEventListener('focusout',function(e){ if(!g.contains(e.relatedTarget)) close(g);});
+  });
+  document.addEventListener('click',function(e){
+    groups.forEach(function(g){ if(!g.contains(e.target)) close(g); });});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape') groups.forEach(close);});
+})();
+</script>
+</body>
+</html>
